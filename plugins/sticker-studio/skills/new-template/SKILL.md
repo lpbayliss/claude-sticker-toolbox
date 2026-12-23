@@ -15,7 +15,7 @@ Her templates live in **Figma**: she designs the card, sheet or sticker there, a
   - `slot-subject` for the pet (`slot-subject-2`, `-3`... for more pets). Any shape; a grey rectangle is fine. The pet is fitted inside it, sitting on its bottom edge. For head-and-shoulders photos (the pet cut off across the chest) on a card or postcard, put the slot's bottom edge on the frame's bottom edge, so the cut runs into the bleed and is trimmed away.
   - `slot-text-<field>` for words, e.g. `slot-text-front`, `slot-text-inside`, `slot-text-name`. Make it a **text layer** set to **Fixed size** (its box is the space the words get) with sample text in the font, size, colour and alignment she wants: the toolbox copies those, and only open-licence fonts installed in the studio work (`fonts_list`; the starter fonts are all in Figma).
   - `slot-art-<field>` for artwork made per order, e.g. `slot-art-backdrop`.
-  - Everything else in the frame (shapes, patterns, her own illustrations, fixed text) is kept exactly as drawn.
+  - Everything else in the frame (shapes, patterns, her own illustrations, fixed text) is kept exactly as drawn, in its layer order: a layer above a slot stays in front of the pet or the words (a blanket over the pet, a frame around it), a layer below stays behind.
 - **Cut-to-shape products** (stickers, shaped bookmarks, sticker pages): the frame must have **no background fill**, so the cut follows the artwork.
 - If the Figma connector is available to you in Claude, you can look at her frame (screenshot, design context) to help, and on a paid Figma seat you can draw or change frames with her. On her free plan, Figma allows about 20 reads a month across the connector and the toolbox, so look sparingly.
 
