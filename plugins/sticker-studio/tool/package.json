@@ -8,7 +8,6 @@
     "test": "node --import tsx --test test/*.test.ts",
     "dev": "tsx src/server.ts"
   },
-  "license": "MIT",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.3",
     "@resvg/resvg-wasm": "^2.6.2",
