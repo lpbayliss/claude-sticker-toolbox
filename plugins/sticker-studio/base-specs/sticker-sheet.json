@@ -1,0 +1,14 @@
+{
+  "kind": "sticker-sheet",
+  "label": "Sticker sheet",
+  "trim_mm": [50, 50],
+  "bleed_mm": 0,
+  "safe_mm": 1.5,
+  "cut": "juliet",
+  "border_mm": 2.5,
+  "border_smooth_mm": 1.5,
+  "repeat": "per-subject",
+  "sides": [{ "id": "front", "file": "front.svg" }],
+  "default_paper": "a4-sticker",
+  "notes": "One sticker per pet in the item, `quantity` copies of each, packed onto A4 or A3 sheets for the Juliet."
+}

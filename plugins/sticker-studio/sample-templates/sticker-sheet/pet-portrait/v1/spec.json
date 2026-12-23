@@ -1,0 +1,10 @@
+{
+  "kind": "sticker-sheet",
+  "name": "pet-portrait",
+  "label": "Pet portrait stickers",
+  "version": 1,
+  "description": "Just the pet, about 50 mm, one sticker per pet with a white cut border.",
+  "slots": {
+    "slot-subject": { "type": "subject", "subject": 0, "fit": "contain", "align": "center" }
+  }
+}

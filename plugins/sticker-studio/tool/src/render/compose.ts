@@ -1,0 +1,175 @@
+import fs from "node:fs";
+import path from "node:path";
+import type { Template } from "../template/store.js";
+import { canvasMm, type TextSlotT, type SubjectSlotT } from "../template/spec.js";
+import { appendToRoot, ensureXlink, escapeXml, removeById, replaceElement, setPhysicalSize, setPixelSize, slotBox, type Box } from "../template/svg.js";
+import { layoutText, type FontLibrary } from "../text/fonts.js";
+import { addBorder, alphaBBox, crop, dataUri, mmToPx, sniffSize, type RGBA } from "../raster/image.js";
+import { renderSvg } from "../raster/resvg.js";
+import { pluginRoot, within } from "../core/paths.js";
+
+export interface FillValues {
+  /** PNG (or JPEG) bytes for each of the item's subjects, in order. */
+  subjects: Uint8Array[];
+  /** Text by field name. */
+  text: Record<string, string | undefined>;
+}
+
+export interface SlotReport {
+  slot: string;
+  side: string;
+  type: "text" | "subject";
+  /** text */
+  size_pt?: number;
+  lines?: string[];
+  overflow?: boolean;
+  empty?: boolean;
+  font?: string;
+  /** subject: pixels per inch the pet ends up printed at. */
+  effective_dpi?: number;
+}
+
+export interface SideRender {
+  side: string;
+  image: RGBA;
+  /** Physical size of the image in mm (includes bleed, or the sticker border). */
+  size_mm: [number, number];
+  slots: SlotReport[];
+}
+
+export function placeholderPet(): Uint8Array {
+  return fs.readFileSync(path.join(pluginRoot(), "assets", "placeholder-pet.png"));
+}
+
+/** Values that make a test render: placeholder pet in every subject slot, sample text in every text slot. */
+export function sampleValues(t: Template, pet?: Uint8Array): FillValues {
+  const img = pet ?? placeholderPet();
+  const maxSubject = Math.max(0, ...Object.values(t.spec.slots).filter((s): s is SubjectSlotT => s.type === "subject").map((s) => s.subject));
+  const text: Record<string, string> = {};
+  for (const s of Object.values(t.spec.slots)) if (s.type === "text") text[s.field] = s.sample ?? `[${s.field}]`;
+  return { subjects: Array.from({ length: maxSubject + 1 }, () => img), text };
+}
+
+function inlineAssets(svg: string, dir: string): string {
+  return svg.replace(/((?:xlink:)?href\s*=\s*)(["'])([^"'#][^"']*)\2/g, (all, attr: string, q: string, href: string) => {
+    if (href.startsWith("data:") || /^[a-z]+:/i.test(href)) return all;
+    const file = within(dir, href);
+    return `${attr}${q}${dataUri(fs.readFileSync(file))}${q}`;
+  });
+}
+
+function subjectMarkup(id: string, slot: SubjectSlotT, box: Box, img: Uint8Array): { markup: string; dpi: number } {
+  const { width: iw, height: ih } = sniffSize(img);
+  const scale = slot.fit === "cover" ? Math.max(box.width / iw, box.height / ih) : Math.min(box.width / iw, box.height / ih);
+  const w = iw * scale;
+  const h = ih * scale;
+  const x = box.x + (box.width - w) / 2;
+  const y = slot.align === "top" ? box.y : slot.align === "bottom" ? box.y + box.height - h : box.y + (box.height - h) / 2;
+  const dpi = Math.round(iw / (w / 25.4));
+  const image = `<image x="${x.toFixed(3)}" y="${y.toFixed(3)}" width="${w.toFixed(3)}" height="${h.toFixed(3)}" preserveAspectRatio="none" xlink:href="${dataUri(img)}"/>`;
+  if (slot.fit === "cover") {
+    const clip = `${id}-clip`;
+    return {
+      markup: `<g id="${id}"><clipPath id="${clip}"><rect x="${box.x}" y="${box.y}" width="${box.width}" height="${box.height}"/></clipPath><g clip-path="url(#${clip})">${image}</g></g>`,
+      dpi,
+    };
+  }
+  return { markup: `<g id="${id}">${image}</g>`, dpi };
+}
+
+function textMarkup(id: string, slot: TextSlotT, box: Box, value: string, fonts: FontLibrary) {
+  const face = fonts.find(slot.font, slot.font_style);
+  const res = layoutText(face.font, value, box, slot);
+  return { markup: `<g id="${id}"><path fill="${escapeXml(slot.color)}" d="${res.d}"/></g>`, res };
+}
+
+export interface GuideOptions {
+  slots?: boolean;
+}
+
+/** Trim (black), bleed edge (red), safe zone (blue), fold (green), slot boxes (grey). */
+export function guidesMarkup(t: Template, svg: string, opts: GuideOptions = {}): string {
+  const [cw, ch] = canvasMm(t.spec);
+  const b = t.spec.bleed_mm;
+  const s = t.spec.safe_mm;
+  const [tw, th] = t.spec.trim_mm;
+  const sw = Math.max(cw, ch) / 600;
+  const parts = [
+    `<rect x="${sw / 2}" y="${sw / 2}" width="${cw - sw}" height="${ch - sw}" fill="none" stroke="#e5484d" stroke-width="${sw}" stroke-dasharray="${sw * 6} ${sw * 4}"/>`,
+    `<rect x="${b}" y="${b}" width="${tw}" height="${th}" fill="none" stroke="#111" stroke-width="${sw}"/>`,
+    `<rect x="${b + s}" y="${b + s}" width="${tw - 2 * s}" height="${th - 2 * s}" fill="none" stroke="#3e63dd" stroke-width="${sw}" stroke-dasharray="${sw * 3} ${sw * 3}"/>`,
+  ];
+  if (t.spec.fold) {
+    const f = t.spec.fold;
+    parts.push(
+      f.axis === "x"
+        ? `<line x1="${b + f.at_mm}" y1="0" x2="${b + f.at_mm}" y2="${ch}" stroke="#30a46c" stroke-width="${sw}" stroke-dasharray="${sw * 8} ${sw * 4}"/>`
+        : `<line x1="0" y1="${b + f.at_mm}" x2="${cw}" y2="${b + f.at_mm}" stroke="#30a46c" stroke-width="${sw}" stroke-dasharray="${sw * 8} ${sw * 4}"/>`,
+    );
+  }
+  if (opts.slots) {
+    for (const id of Object.keys(t.spec.slots)) {
+      try {
+        const box = slotBox(svg, id);
+        parts.push(`<rect x="${box.x}" y="${box.y}" width="${box.width}" height="${box.height}" fill="none" stroke="#8b8d98" stroke-width="${sw}" stroke-dasharray="${sw} ${sw * 2}"/>`);
+      } catch { /* slot on another side */ }
+    }
+  }
+  return `<g id="__guides">${parts.join("")}</g>`;
+}
+
+/** Fill one side's slots and return the finished SVG text. */
+export function fillSide(t: Template, sideId: string, values: FillValues, fonts: FontLibrary, opts: { guides?: boolean } = {}): { svg: string; slots: SlotReport[] } {
+  const source = t.svgs[sideId];
+  if (source === undefined) throw new Error(`Template ${t.name} has no side "${sideId}"`);
+  let svg = ensureXlink(removeById(source, "guide"));
+  const slots: SlotReport[] = [];
+  const original = svg;
+  for (const [id, slot] of Object.entries(t.spec.slots)) {
+    if (!new RegExp(`\\bid\\s*=\\s*["']${id}["']`).test(original)) continue;
+    const box = slotBox(original, id);
+    if (slot.type === "subject") {
+      const img = values.subjects[slot.subject];
+      if (!img) throw new Error(`${id} needs subject #${slot.subject + 1}, but the item has ${values.subjects.length}`);
+      const { markup, dpi } = subjectMarkup(id, slot, box, img);
+      svg = replaceElement(svg, id, markup);
+      slots.push({ slot: id, side: sideId, type: "subject", effective_dpi: dpi });
+    } else {
+      const value = values.text[slot.field];
+      if (!value || !value.trim()) {
+        if (!slot.optional) throw new Error(`${id} needs text "${slot.field}", and the order has none`);
+        svg = replaceElement(svg, id, `<g id="${id}"/>`);
+        slots.push({ slot: id, side: sideId, type: "text", empty: true });
+        continue;
+      }
+      const { markup, res } = textMarkup(id, slot, box, value, fonts);
+      svg = replaceElement(svg, id, markup);
+      slots.push({ slot: id, side: sideId, type: "text", size_pt: res.size_pt, lines: res.lines, overflow: res.overflow, font: `${slot.font} ${slot.font_style}` });
+    }
+  }
+  svg = inlineAssets(svg, t.dir);
+  const [cw, ch] = canvasMm(t.spec);
+  svg = setPhysicalSize(svg, cw, ch);
+  if (opts.guides) svg = appendToRoot(svg, guidesMarkup(t, original, { slots: true }));
+  return { svg, slots };
+}
+
+/** Render one side at print resolution. Juliet pieces get their white border here. */
+export async function renderSide(t: Template, sideId: string, values: FillValues, fonts: FontLibrary, dpi: number, opts: { guides?: boolean; noBorder?: boolean } = {}): Promise<SideRender> {
+  const { svg, slots } = fillSide(t, sideId, values, fonts, opts);
+  const [cw, ch] = canvasMm(t.spec);
+  const pw = mmToPx(cw, dpi);
+  let image = await renderSvg(setPixelSize(svg, pw, mmToPx(ch, dpi)), { width: pw, fontBuffers: fonts.buffers() });
+  let size: [number, number] = [cw, ch];
+  if (t.spec.cut === "juliet" && t.spec.border_mm > 0 && !opts.noBorder) {
+    image = addBorder(image, (t.spec.border_mm / 25.4) * dpi, (t.spec.border_smooth_mm / 25.4) * dpi);
+    // keep a thin clear margin (0.5 mm) around the border, no more, so sheets pack tightly
+    const box = alphaBBox(image, 0);
+    if (box) {
+      const m = Math.max(3, Math.round((0.5 / 25.4) * dpi));
+      image = crop(image, box.x - m, box.y - m, box.width + 2 * m, box.height + 2 * m);
+    }
+    size = [(image.width / dpi) * 25.4, (image.height / dpi) * 25.4];
+  }
+  return { side: sideId, image, size_mm: size, slots };
+}

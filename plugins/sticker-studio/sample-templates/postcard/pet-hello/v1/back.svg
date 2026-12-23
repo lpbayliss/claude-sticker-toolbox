@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 154 111">
+  <rect width="154" height="111" fill="#ffffff"/>
+  <line x1="77" y1="16" x2="77" y2="96" stroke="#c9c9c9" stroke-width="0.4"/>
+  <rect x="120" y="12" width="22" height="26" fill="none" stroke="#c9c9c9" stroke-width="0.4" stroke-dasharray="1.2 1"/>
+  <line x1="84" y1="58" x2="142" y2="58" stroke="#c9c9c9" stroke-width="0.35"/>
+  <line x1="84" y1="70" x2="142" y2="70" stroke="#c9c9c9" stroke-width="0.35"/>
+  <line x1="84" y1="82" x2="142" y2="82" stroke="#c9c9c9" stroke-width="0.35"/>
+  <line x1="84" y1="94" x2="142" y2="94" stroke="#c9c9c9" stroke-width="0.35"/>
+  <rect id="slot-text-message" x="12" y="14" width="60" height="82" fill="#bbbbbb"/>
+</svg>

@@ -1,0 +1,14 @@
+{
+  "name": "sticker-toolbox",
+  "owner": { "name": "lpbayliss" },
+  "metadata": {
+    "description": "Tools for a small custom sticker and card business: pet orders to print-ready files."
+  },
+  "plugins": [
+    {
+      "name": "sticker-studio",
+      "source": "./plugins/sticker-studio",
+      "description": "Turns customer pet orders into print-ready stickers, cards, postcards and bookmarks for the Siser Juliet and the guillotine."
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 70">
+  <rect id="name-pill" x="6" y="50" width="48" height="17" rx="8.5" fill="#ffd6e0"/>
+  <rect id="slot-subject" x="5" y="2" width="50" height="50" fill="#dddddd"/>
+  <rect id="slot-text-name" x="9" y="52" width="42" height="13" fill="#bbbbbb"/>
+</svg>

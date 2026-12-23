@@ -1,0 +1,11 @@
+{
+  "kind": "bookmark",
+  "label": "Bookmark, straight edges",
+  "trim_mm": [50, 150],
+  "bleed_mm": 3,
+  "safe_mm": 4,
+  "cut": "guillotine",
+  "sides": [{ "id": "front", "file": "front.svg" }],
+  "default_paper": "a4-plain",
+  "notes": "Add a second side (back.svg) in a template for two-sided bookmarks."
+}

@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "sticker": {
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/tool/dist/server.mjs"],
+      "env": {
+        "STICKER_OPENAI_API_KEY": "${user_config.openai_api_key}",
+        "STICKER_FAL_KEY": "${user_config.fal_api_key}"
+      }
+    }
+  }
+}

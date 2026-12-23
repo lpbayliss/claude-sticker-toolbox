@@ -1,0 +1,12 @@
+{
+  "kind": "greeting-card",
+  "name": "birthday-confetti",
+  "label": "Birthday confetti card",
+  "version": 1,
+  "description": "Folded A6 card: greeting above the pet on the front, confetti, message inside on the right.",
+  "slots": {
+    "slot-text-front": { "type": "text", "field": "front", "font": "Pacifico", "size_pt": 30, "min_size_pt": 16, "color": "#d6336c", "max_lines": 2, "line_height": 1.05, "sample": "Happy Birthday!" },
+    "slot-subject": { "type": "subject", "subject": 0, "fit": "contain", "align": "bottom" },
+    "slot-text-inside": { "type": "text", "field": "inside", "font": "Patrick Hand", "size_pt": 24, "min_size_pt": 12, "color": "#333333", "max_lines": 7, "line_height": 1.25, "sample": "Love from Biscuit" }
+  }
+}

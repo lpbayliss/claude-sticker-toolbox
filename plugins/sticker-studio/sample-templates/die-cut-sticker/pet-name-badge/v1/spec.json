@@ -1,0 +1,12 @@
+{
+  "kind": "die-cut-sticker",
+  "name": "pet-name-badge",
+  "label": "Pet with name badge",
+  "version": 1,
+  "description": "A pet above a soft pink name badge. 60 x 70 mm before the white cut border.",
+  "trim_mm": [60, 70],
+  "slots": {
+    "slot-subject": { "type": "subject", "subject": 0, "fit": "contain", "align": "bottom" },
+    "slot-text-name": { "type": "text", "field": "name", "font": "Sniglet", "font_style": "ExtraBold", "size_pt": 26, "min_size_pt": 12, "color": "#5b2a3a", "max_lines": 1, "sample": "Biscuit" }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "kind": "shaped-bookmark",
+  "label": "Shaped bookmark (Juliet cut)",
+  "trim_mm": [50, 170],
+  "bleed_mm": 0,
+  "safe_mm": 2,
+  "cut": "juliet",
+  "border_mm": 2,
+  "border_smooth_mm": 2,
+  "sides": [{ "id": "front", "file": "front.svg" }],
+  "default_paper": "a4-plain",
+  "notes": "The outline follows the artwork, for example a pet's head on top of the strip. Printed on card and cut on the Juliet."
+}

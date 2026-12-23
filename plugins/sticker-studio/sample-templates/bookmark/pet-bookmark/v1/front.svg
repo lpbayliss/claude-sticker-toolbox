@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 156">
+  <rect width="56" height="156" fill="#fdf0d5"/>
+  <g fill="#f8e1b0"><rect x="0" y="0" width="56" height="8"/><rect x="0" y="148" width="56" height="8"/></g>
+  <rect id="slot-subject" x="9" y="16" width="38" height="66" fill="#dddddd"/>
+  <rect id="slot-text-name" x="9" y="88" width="38" height="16" fill="#bbbbbb"/>
+  <rect id="slot-text-quote" x="9" y="108" width="38" height="34" fill="#bbbbbb"/>
+</svg>

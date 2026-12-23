@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 440" width="400" height="440">
+  <!-- Placeholder pet for test renders and template previews. Drawn for this project. -->
+  <g stroke="#3b2f2a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M300 330 q70 -10 60 -80 q-4 -20 -18 -10 q4 50 -46 62 z" fill="#e8b27a"/>
+    <path d="M110 420 q-20 -150 90 -170 q110 20 90 170 z" fill="#f1c48f"/>
+    <path d="M150 300 q50 40 100 0 q10 60 -50 80 q-60 -20 -50 -80 z" fill="#fff6ea"/>
+    <ellipse cx="150" cy="418" rx="38" ry="18" fill="#f1c48f"/>
+    <ellipse cx="250" cy="418" rx="38" ry="18" fill="#f1c48f"/>
+    <path d="M90 120 q-40 20 -30 110 q30 30 50 -10 q10 -60 -20 -100 z" fill="#b97a45"/>
+    <path d="M310 120 q40 20 30 110 q-30 30 -50 -10 q-10 -60 20 -100 z" fill="#b97a45"/>
+    <ellipse cx="200" cy="170" rx="115" ry="105" fill="#f1c48f"/>
+    <path d="M120 120 q20 -40 60 -30 q10 40 -20 70 q-30 0 -40 -40 z" fill="#ffffff"/>
+    <ellipse cx="200" cy="215" rx="58" ry="42" fill="#fff6ea"/>
+  </g>
+  <circle cx="155" cy="160" r="15" fill="#2a1f1b"/>
+  <circle cx="245" cy="160" r="15" fill="#2a1f1b"/>
+  <circle cx="160" cy="154" r="5" fill="#fff"/>
+  <circle cx="250" cy="154" r="5" fill="#fff"/>
+  <ellipse cx="200" cy="198" rx="20" ry="14" fill="#2a1f1b"/>
+  <path d="M200 212 v14 M200 226 q-18 16 -32 2 M200 226 q18 16 32 2" stroke="#2a1f1b" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M188 238 q12 26 24 0 z" fill="#e5737a"/>
+</svg>

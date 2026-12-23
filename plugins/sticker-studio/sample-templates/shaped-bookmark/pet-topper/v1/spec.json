@@ -1,0 +1,11 @@
+{
+  "kind": "shaped-bookmark",
+  "name": "pet-topper",
+  "label": "Pet topper bookmark",
+  "version": 1,
+  "description": "A pet sitting on top of a blue bookmark strip, with the name at the bottom. Cut on the Juliet around the outline.",
+  "slots": {
+    "slot-subject": { "type": "subject", "subject": 0, "fit": "contain", "align": "bottom" },
+    "slot-text-name": { "type": "text", "field": "name", "font": "Sniglet", "font_style": "ExtraBold", "size_pt": 16, "min_size_pt": 7, "color": "#1c4f82", "max_lines": 2, "sample": "Biscuit" }
+  }
+}

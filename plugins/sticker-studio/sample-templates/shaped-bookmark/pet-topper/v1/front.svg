@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 170">
+  <rect id="strip" x="10" y="44" width="30" height="124" rx="4" fill="#cfe8ff"/>
+  <rect id="slot-subject" x="2" y="2" width="46" height="56" fill="#dddddd"/>
+  <rect id="slot-text-name" x="12" y="136" width="26" height="26" fill="#bbbbbb"/>
+</svg>

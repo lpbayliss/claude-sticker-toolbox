@@ -1,0 +1,35 @@
+{
+  "name": "sticker-studio",
+  "displayName": "Sticker Studio",
+  "version": "0.1.0",
+  "description": "Turns customer pet orders into print-ready stickers, cards, postcards and bookmarks: pets drawn by an image model, everything else from templates, cut files for the Siser Juliet and crop-marked PDFs for the guillotine.",
+  "author": {
+    "name": "lpbayliss"
+  },
+  "repository": "https://github.com/lpbayliss/claude-sticker-toolbox",
+  "license": "MIT",
+  "keywords": [
+    "stickers",
+    "cards",
+    "print",
+    "siser",
+    "juliet",
+    "leonardo",
+    "pets"
+  ],
+  "icon": "./.claude-plugin/icon.png",
+  "userConfig": {
+    "openai_api_key": {
+      "type": "string",
+      "title": "OpenAI API key",
+      "description": "Used to turn pet photos into artwork. Make one at platform.openai.com (API keys). It's kept in Claude's credential store, not in any file.",
+      "sensitive": true
+    },
+    "fal_api_key": {
+      "type": "string",
+      "title": "fal API key (optional)",
+      "description": "Optional. Gives cleaner fur cut-outs and enlarges small photos. Leave empty to skip.",
+      "sensitive": true
+    }
+  }
+}

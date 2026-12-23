@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 216 154">
+  <rect width="216" height="154" fill="#fff8ef"/>
+  <g id="confetti">
+    <circle cx="114" cy="12" r="2.2" fill="#f783ac"/><circle cx="130" cy="8" r="1.6" fill="#74c0fc"/>
+    <circle cx="150" cy="11" r="2" fill="#ffd43b"/><circle cx="176" cy="7" r="1.8" fill="#63e6be"/>
+    <circle cx="198" cy="13" r="2.4" fill="#f783ac"/><circle cx="208" cy="40" r="1.7" fill="#74c0fc"/>
+    <circle cx="112" cy="60" r="1.6" fill="#ffd43b"/><circle cx="206" cy="84" r="2.1" fill="#63e6be"/>
+    <circle cx="113" cy="112" r="2.3" fill="#74c0fc"/><circle cx="207" cy="128" r="1.9" fill="#f783ac"/>
+    <circle cx="140" cy="146" r="1.8" fill="#ffd43b"/><circle cx="186" cy="147" r="2.2" fill="#74c0fc"/>
+    <rect x="160" y="141" width="4" height="1.6" rx="0.8" fill="#f783ac" transform="rotate(30 162 142)"/>
+    <rect x="120" y="30" width="4" height="1.6" rx="0.8" fill="#63e6be" transform="rotate(-25 122 31)"/>
+    <rect x="200" y="62" width="4" height="1.6" rx="0.8" fill="#ffd43b" transform="rotate(50 202 63)"/>
+  </g>
+  <rect id="slot-text-front" x="116" y="14" width="84" height="26" fill="#bbbbbb"/>
+  <rect id="slot-subject" x="118" y="42" width="80" height="100" fill="#dddddd"/>
+  <g id="back-mark">
+    <circle cx="55.5" cy="128" r="4" fill="#f3d9c4"/>
+    <text x="55.5" y="140" font-family="Poppins" font-size="3.2" fill="#9a7b66" text-anchor="middle">made with love</text>
+  </g>
+</svg>

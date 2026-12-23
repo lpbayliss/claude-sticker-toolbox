@@ -1,0 +1,12 @@
+{
+  "kind": "bookmark",
+  "name": "pet-bookmark",
+  "label": "Pet bookmark",
+  "version": 1,
+  "description": "50 x 150 mm bookmark: pet, name and an optional short quote.",
+  "slots": {
+    "slot-subject": { "type": "subject", "subject": 0, "fit": "contain", "align": "bottom" },
+    "slot-text-name": { "type": "text", "field": "name", "font": "Sniglet", "font_style": "ExtraBold", "size_pt": 22, "min_size_pt": 10, "color": "#7a4b1e", "max_lines": 1, "sample": "Biscuit" },
+    "slot-text-quote": { "type": "text", "field": "quote", "font": "Patrick Hand", "size_pt": 13, "min_size_pt": 8, "color": "#7a4b1e", "max_lines": 5, "optional": true, "sample": "So many books, so little time" }
+  }
+}
