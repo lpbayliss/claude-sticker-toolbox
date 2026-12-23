@@ -88,6 +88,7 @@ export async function createOrder(cfg: Config, orderId: string, fonts: FontLibra
           slots.push({ ...s, item: n, label: g.label });
           if (s.overflow) problems.push(`Item ${n}: the text in ${s.slot} doesn't fit, even at ${s.size_pt} pt`);
           if (s.effective_dpi !== undefined && s.effective_dpi < 150) problems.push(`Item ${n}: the pet in ${s.slot} prints at only ${s.effective_dpi} dpi and will look blurry`);
+          for (const e of s.visible_cut_edges ?? []) problems.push(`Item ${n} (${side.id}): the pet's picture is cut off at the ${e}, so the straight cut shows; move the ${s.slot} slot in the template so that edge reaches the canvas edge`);
         }
       }
       if (t.spec.cut === "contour" && t.spec.layout === "page") {

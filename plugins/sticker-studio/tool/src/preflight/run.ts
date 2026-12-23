@@ -72,6 +72,8 @@ export async function preflightOrder(cfg: Config, orderId: string, fonts: FontLi
       if (s.effective_dpi < 150) add("fail", "Pet sharpness", `Item ${s.item} ${s.slot}: ${s.effective_dpi} dpi, will look blurry`);
       else if (s.effective_dpi < 250) add("warn", "Pet sharpness", `Item ${s.item} ${s.slot}: ${s.effective_dpi} dpi, may look slightly soft up close`);
       else add("pass", "Pet sharpness", `Item ${s.item} ${s.slot}: ${s.effective_dpi} dpi`);
+      if (s.visible_cut_edges?.length) add("fail", "Pet edges", `Item ${s.item} ${s.slot}: the picture is cut off at the ${s.visible_cut_edges.join("; ")}, and that straight cut shows`);
+      else add("pass", "Pet edges", `Item ${s.item} ${s.slot}: no cut-off edge shows`);
     }
   }
 

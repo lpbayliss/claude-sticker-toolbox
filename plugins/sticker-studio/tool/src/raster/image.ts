@@ -230,12 +230,53 @@ export function crop(img: RGBA, x: number, y: number, w: number, h: number): RGB
   return out;
 }
 
-/** Trim to the visible pixels plus a margin (fraction of the larger edge). */
+export type Edge = "top" | "bottom" | "left" | "right";
+
+/**
+ * Edges where the picture is cut off by the image border (e.g. a head-and-shoulders photo cut
+ * straight across the chest): solid pixels along that border, not just a wisp of fur touching it.
+ */
+export function cutEdges(img: RGBA, opaque = 200, minShare = 0.03): Edge[] {
+  const { width: w, height: h, data } = img;
+  const solid = (x: number, y: number) => data[(y * w + x) * 4 + 3] >= opaque;
+  const count = (n: number, at: (i: number) => boolean) => {
+    let c = 0;
+    for (let i = 0; i < n; i++) if (at(i)) c++;
+    return c;
+  };
+  const out: Edge[] = [];
+  if (count(w, (i) => solid(i, 0)) >= Math.max(3, w * minShare)) out.push("top");
+  if (count(w, (i) => solid(i, h - 1)) >= Math.max(3, w * minShare)) out.push("bottom");
+  if (count(h, (i) => solid(0, i)) >= Math.max(3, h * minShare)) out.push("left");
+  if (count(h, (i) => solid(w - 1, i)) >= Math.max(3, h * minShare)) out.push("right");
+  return out;
+}
+
+/** Cut-off edges of a PNG given as bytes (none for other formats, or if it can't be read). */
+export function cutEdgesOf(buf: Uint8Array): Edge[] {
+  if (sniffKind(buf) !== "png") return [];
+  try {
+    const png = PNG.sync.read(Buffer.from(buf));
+    return cutEdges({ width: png.width, height: png.height, data: new Uint8Array(png.data) });
+  } catch {
+    return [];
+  }
+}
+
+/**
+ * Trim to the visible pixels plus a margin (fraction of the larger edge). No margin goes on an edge
+ * where the picture is cut off, so that edge stays flush and can be lined up with the edge of a card.
+ */
 export function trimToContent(img: RGBA, marginFrac = 0.02): RGBA {
   const b = alphaBBox(img);
   if (!b) return img;
   const m = Math.round(Math.max(b.width, b.height) * marginFrac);
-  return crop(img, b.x - m, b.y - m, b.width + 2 * m, b.height + 2 * m);
+  const cut = cutEdges(img);
+  const top = cut.includes("top") && b.y === 0 ? 0 : m;
+  const bottom = cut.includes("bottom") && b.y + b.height === img.height ? 0 : m;
+  const left = cut.includes("left") && b.x === 0 ? 0 : m;
+  const right = cut.includes("right") && b.x + b.width === img.width ? 0 : m;
+  return crop(img, b.x - left, b.y - top, b.width + left + right, b.height + top + bottom);
 }
 
 /** True if a ring of `ring` pixels around the edge is fully transparent. */

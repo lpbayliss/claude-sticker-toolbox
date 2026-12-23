@@ -4,7 +4,7 @@ import type { Template } from "../template/store.js";
 import { canvasMm, type TextSlotT, type SubjectSlotT, type ArtSlotT } from "../template/spec.js";
 import { appendToRoot, ensureXlink, escapeXml, removeById, replaceElement, setPhysicalSize, setPixelSize, slotBox, type Box } from "../template/svg.js";
 import { layoutText, type FontLibrary } from "../text/fonts.js";
-import { addBorder, alphaBBox, crop, dataUri, mmToPx, sniffSize, type RGBA } from "../raster/image.js";
+import { addBorder, alphaBBox, crop, cutEdgesOf, dataUri, mmToPx, sniffSize, type RGBA } from "../raster/image.js";
 import { renderSvg } from "../raster/resvg.js";
 import { pluginRoot, within } from "../core/paths.js";
 
@@ -29,6 +29,8 @@ export interface SlotReport {
   font?: string;
   /** subject: pixels per inch the pet ends up printed at. */
   effective_dpi?: number;
+  /** subject: edges where the pet's picture is cut off and that cut shows on the finished piece. */
+  visible_cut_edges?: string[];
 }
 
 export interface SideRender {
@@ -69,13 +71,33 @@ function inlineAssets(svg: string, dir: string): string {
   });
 }
 
-function subjectMarkup(id: string, slot: Pick<SubjectSlotT, "fit" | "align">, box: Box, img: Uint8Array, upm: number): { markup: string; dpi: number } {
+/**
+ * Where a cut-off edge of the picture (a photo cropped across the chest, say) lands on a straight-cut
+ * piece. It only hides if it reaches the canvas edge (the outer bleed edge). Returns the cut edges that
+ * would show. Cut-to-shape pieces are left alone: a flat-bottomed bust is a normal sticker shape.
+ */
+function visibleCutEdges(img: Uint8Array, placed: Box, canvas: { w: number; h: number }, upm: number, contour: boolean): string[] {
+  const tol = 0.5 * upm; // half a millimetre
+  const out: string[] = [];
+  for (const e of cutEdgesOf(img)) {
+    const mm = (v: number) => Math.round((v / upm) * 10) / 10;
+    if (contour) continue;
+    if (e === "bottom" && placed.y + placed.height < canvas.h - tol) out.push(`bottom, ${mm(canvas.h - placed.y - placed.height)} mm above the bottom edge of the canvas`);
+    if (e === "top" && placed.y > tol) out.push(`top, ${mm(placed.y)} mm below the top edge of the canvas`);
+    if (e === "left" && placed.x > tol) out.push(`left, ${mm(placed.x)} mm in from the left edge of the canvas`);
+    if (e === "right" && placed.x + placed.width < canvas.w - tol) out.push(`right, ${mm(canvas.w - placed.x - placed.width)} mm in from the right edge of the canvas`);
+  }
+  return out;
+}
+
+function subjectMarkup(id: string, slot: Pick<SubjectSlotT, "fit" | "align">, box: Box, img: Uint8Array, upm: number): { markup: string; dpi: number; placed: Box } {
   const { width: iw, height: ih } = sniffSize(img);
   const scale = slot.fit === "cover" ? Math.max(box.width / iw, box.height / ih) : Math.min(box.width / iw, box.height / ih);
   const w = iw * scale;
   const h = ih * scale;
   const x = box.x + (box.width - w) / 2;
   const y = slot.align === "top" ? box.y : slot.align === "bottom" ? box.y + box.height - h : box.y + (box.height - h) / 2;
+  const placed = slot.fit === "cover" ? box : { x, y, width: w, height: h };
   const dpi = Math.round(iw / (w / upm / 25.4));
   const image = `<image x="${x.toFixed(3)}" y="${y.toFixed(3)}" width="${w.toFixed(3)}" height="${h.toFixed(3)}" preserveAspectRatio="none" xlink:href="${dataUri(img)}"/>`;
   if (slot.fit === "cover") {
@@ -83,9 +105,10 @@ function subjectMarkup(id: string, slot: Pick<SubjectSlotT, "fit" | "align">, bo
     return {
       markup: `<g id="${id}"><clipPath id="${clip}"><rect x="${box.x}" y="${box.y}" width="${box.width}" height="${box.height}"/></clipPath><g clip-path="url(#${clip})">${image}</g></g>`,
       dpi,
+      placed,
     };
   }
-  return { markup: `<g id="${id}">${image}</g>`, dpi };
+  return { markup: `<g id="${id}">${image}</g>`, dpi, placed };
 }
 
 function textMarkup(id: string, slot: TextSlotT, box: Box, value: string, fonts: FontLibrary, upm: number) {
@@ -149,9 +172,11 @@ export function fillSide(t: Template, sideId: string, values: FillValues, fonts:
       const n = values.subjects.length;
       const img = t.spec.cycle_subjects && n ? values.subjects[slot.subject % n] : values.subjects[slot.subject];
       if (!img) throw new Error(`${id} needs subject #${slot.subject + 1}, but the item has ${n}`);
-      const { markup, dpi } = subjectMarkup(id, slot, box, img, upm);
+      const { markup, dpi, placed } = subjectMarkup(id, slot, box, img, upm);
       svg = replaceElement(svg, id, markup);
-      slots.push({ slot: id, side: sideId, type: "subject", effective_dpi: dpi });
+      const [cwMm, chMm] = canvasMm(t.spec);
+      const cuts = visibleCutEdges(img, placed, { w: cwMm * upm, h: chMm * upm }, upm, t.spec.cut === "contour");
+      slots.push({ slot: id, side: sideId, type: "subject", effective_dpi: dpi, ...(cuts.length ? { visible_cut_edges: cuts } : {}) });
     } else if (slot.type === "art") {
       const img = values.art?.[slot.field] ?? sampleArt(t, slot);
       if (!img) {

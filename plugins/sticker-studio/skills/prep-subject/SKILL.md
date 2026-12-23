@@ -24,7 +24,7 @@ This is the heart of the toolbox: a customer's photo in, a high-quality illustra
 
 ## If she already has the artwork
 
-If she made the pet elsewhere (ChatGPT, by hand), use `subject_import` with the file. It removes a plain background if there is one. Check and approve as above, or refine it with `from_variant`.
+If she made the pet elsewhere (ChatGPT, by hand, or a photo she cut out herself), use `subject_import` with the file. It removes a plain background if there is one, and keeps an edge where the picture is cut off (e.g. across the chest) flush, so the template can line it up with the edge of the card. Check and approve as above, or refine it with `from_variant`.
 
 ## Notes
 

@@ -30914,6 +30914,8 @@ __export(image_exports, {
   alphaBBox: () => alphaBBox,
   blank: () => blank,
   crop: () => crop,
+  cutEdges: () => cutEdges,
+  cutEdgesOf: () => cutEdgesOf,
   dataUri: () => dataUri,
   decodeImage: () => decodeImage,
   distanceTo: () => distanceTo,
@@ -31116,11 +31118,40 @@ function crop(img, x, y, w, h) {
   }
   return out;
 }
+function cutEdges(img, opaque = 200, minShare = 0.03) {
+  const { width: w, height: h, data } = img;
+  const solid = (x, y) => data[(y * w + x) * 4 + 3] >= opaque;
+  const count = (n, at) => {
+    let c = 0;
+    for (let i = 0; i < n; i++) if (at(i)) c++;
+    return c;
+  };
+  const out = [];
+  if (count(w, (i) => solid(i, 0)) >= Math.max(3, w * minShare)) out.push("top");
+  if (count(w, (i) => solid(i, h - 1)) >= Math.max(3, w * minShare)) out.push("bottom");
+  if (count(h, (i) => solid(0, i)) >= Math.max(3, h * minShare)) out.push("left");
+  if (count(h, (i) => solid(w - 1, i)) >= Math.max(3, h * minShare)) out.push("right");
+  return out;
+}
+function cutEdgesOf(buf) {
+  if (sniffKind(buf) !== "png") return [];
+  try {
+    const png = import_pngjs.PNG.sync.read(Buffer.from(buf));
+    return cutEdges({ width: png.width, height: png.height, data: new Uint8Array(png.data) });
+  } catch {
+    return [];
+  }
+}
 function trimToContent(img, marginFrac = 0.02) {
   const b = alphaBBox(img);
   if (!b) return img;
   const m = Math.round(Math.max(b.width, b.height) * marginFrac);
-  return crop(img, b.x - m, b.y - m, b.width + 2 * m, b.height + 2 * m);
+  const cut = cutEdges(img);
+  const top = cut.includes("top") && b.y === 0 ? 0 : m;
+  const bottom = cut.includes("bottom") && b.y + b.height === img.height ? 0 : m;
+  const left = cut.includes("left") && b.x === 0 ? 0 : m;
+  const right = cut.includes("right") && b.x + b.width === img.width ? 0 : m;
+  return crop(img, b.x - left, b.y - top, b.width + left + right, b.height + top + bottom);
 }
 function edgeIsClear(img, ring = 2, threshold = 2) {
   const { width: w, height: h, data } = img;
@@ -38659,6 +38690,19 @@ function inlineAssets(svg, dir) {
     return `${attr}${q}${dataUri(fs13.readFileSync(file))}${q}`;
   });
 }
+function visibleCutEdges(img, placed, canvas, upm, contour) {
+  const tol = 0.5 * upm;
+  const out = [];
+  for (const e of cutEdgesOf(img)) {
+    const mm = (v) => Math.round(v / upm * 10) / 10;
+    if (contour) continue;
+    if (e === "bottom" && placed.y + placed.height < canvas.h - tol) out.push(`bottom, ${mm(canvas.h - placed.y - placed.height)} mm above the bottom edge of the canvas`);
+    if (e === "top" && placed.y > tol) out.push(`top, ${mm(placed.y)} mm below the top edge of the canvas`);
+    if (e === "left" && placed.x > tol) out.push(`left, ${mm(placed.x)} mm in from the left edge of the canvas`);
+    if (e === "right" && placed.x + placed.width < canvas.w - tol) out.push(`right, ${mm(canvas.w - placed.x - placed.width)} mm in from the right edge of the canvas`);
+  }
+  return out;
+}
 function subjectMarkup(id, slot, box, img, upm) {
   const { width: iw, height: ih } = sniffSize(img);
   const scale = slot.fit === "cover" ? Math.max(box.width / iw, box.height / ih) : Math.min(box.width / iw, box.height / ih);
@@ -38666,16 +38710,18 @@ function subjectMarkup(id, slot, box, img, upm) {
   const h = ih * scale;
   const x = box.x + (box.width - w) / 2;
   const y = slot.align === "top" ? box.y : slot.align === "bottom" ? box.y + box.height - h : box.y + (box.height - h) / 2;
+  const placed = slot.fit === "cover" ? box : { x, y, width: w, height: h };
   const dpi = Math.round(iw / (w / upm / 25.4));
   const image = `<image x="${x.toFixed(3)}" y="${y.toFixed(3)}" width="${w.toFixed(3)}" height="${h.toFixed(3)}" preserveAspectRatio="none" xlink:href="${dataUri(img)}"/>`;
   if (slot.fit === "cover") {
     const clip2 = `${id}-clip`;
     return {
       markup: `<g id="${id}"><clipPath id="${clip2}"><rect x="${box.x}" y="${box.y}" width="${box.width}" height="${box.height}"/></clipPath><g clip-path="url(#${clip2})">${image}</g></g>`,
-      dpi
+      dpi,
+      placed
     };
   }
-  return { markup: `<g id="${id}">${image}</g>`, dpi };
+  return { markup: `<g id="${id}">${image}</g>`, dpi, placed };
 }
 function textMarkup(id, slot, box, value, fonts2, upm) {
   const face = fonts2.find(slot.font, slot.font_style);
@@ -38728,9 +38774,11 @@ function fillSide(t, sideId, values, fonts2, opts = {}) {
       const n = values.subjects.length;
       const img = t.spec.cycle_subjects && n ? values.subjects[slot.subject % n] : values.subjects[slot.subject];
       if (!img) throw new Error(`${id} needs subject #${slot.subject + 1}, but the item has ${n}`);
-      const { markup, dpi } = subjectMarkup(id, slot, box, img, upm);
+      const { markup, dpi, placed } = subjectMarkup(id, slot, box, img, upm);
       svg = replaceElement(svg, id, markup);
-      slots.push({ slot: id, side: sideId, type: "subject", effective_dpi: dpi });
+      const [cwMm, chMm] = canvasMm(t.spec);
+      const cuts = visibleCutEdges(img, placed, { w: cwMm * upm, h: chMm * upm }, upm, t.spec.cut === "contour");
+      slots.push({ slot: id, side: sideId, type: "subject", effective_dpi: dpi, ...cuts.length ? { visible_cut_edges: cuts } : {} });
     } else if (slot.type === "art") {
       const img = values.art?.[slot.field] ?? sampleArt(t, slot);
       if (!img) {
@@ -72785,6 +72833,7 @@ async function createOrder(cfg, orderId, fonts2) {
           slots.push({ ...s, item: n, label: g.label });
           if (s.overflow) problems.push(`Item ${n}: the text in ${s.slot} doesn't fit, even at ${s.size_pt} pt`);
           if (s.effective_dpi !== void 0 && s.effective_dpi < 150) problems.push(`Item ${n}: the pet in ${s.slot} prints at only ${s.effective_dpi} dpi and will look blurry`);
+          for (const e of s.visible_cut_edges ?? []) problems.push(`Item ${n} (${side.id}): the pet's picture is cut off at the ${e}, so the straight cut shows; move the ${s.slot} slot in the template so that edge reaches the canvas edge`);
         }
       }
       if (t.spec.cut === "contour" && t.spec.layout === "page") {
@@ -72904,6 +72953,8 @@ async function preflightOrder(cfg, orderId, fonts2) {
       if (s.effective_dpi < 150) add("fail", "Pet sharpness", `Item ${s.item} ${s.slot}: ${s.effective_dpi} dpi, will look blurry`);
       else if (s.effective_dpi < 250) add("warn", "Pet sharpness", `Item ${s.item} ${s.slot}: ${s.effective_dpi} dpi, may look slightly soft up close`);
       else add("pass", "Pet sharpness", `Item ${s.item} ${s.slot}: ${s.effective_dpi} dpi`);
+      if (s.visible_cut_edges?.length) add("fail", "Pet edges", `Item ${s.item} ${s.slot}: the picture is cut off at the ${s.visible_cut_edges.join("; ")}, and that straight cut shows`);
+      else add("pass", "Pet edges", `Item ${s.item} ${s.slot}: no cut-off edge shows`);
     }
   }
   const usedFonts = /* @__PURE__ */ new Set();
