@@ -71868,8 +71868,11 @@ function buildSide(svg, frame, upm, cut) {
       svg = svg.replace(/<\/svg>\s*$/, `${rect}</svg>`);
       notes.push(`couldn't find layer "${n.name}" in the export, so its slot is drawn on top of everything`);
     }
-    if (kind.type === "subject") slots[id] = { type: "subject", subject: kind.index, fit: "contain", align: "bottom" };
-    else if (kind.type === "art") slots[id] = { type: "art", field: kind.field, fit: "cover" };
+    if (kind.type === "subject") {
+      const tol = 0.5 * upm;
+      const toEdge = box.x <= tol || box.y <= tol || box.x + box.width >= fb.width - tol || box.y + box.height >= fb.height - tol;
+      slots[id] = { type: "subject", subject: kind.index, fit: "contain", align: "bottom", ...toEdge ? { allow_bleed: true } : {} };
+    } else if (kind.type === "art") slots[id] = { type: "art", field: kind.field, fit: "cover" };
     else if (n.type === "TEXT") slots[id] = textSlotFromNode(n, kind.field, upm, box.height);
     else {
       slots[id] = { type: "text", field: kind.field, font: "Poppins", size_pt: Math.round(box.height / upm / 2 * 72 / 25.4 * 10) / 10 };
@@ -71986,8 +71989,11 @@ async function importFigmaSvgFiles(cfg, input, fonts2) {
       const a = parseAttrs(svg.slice(el.start, el.end));
       const box = { x: parseFloat(a.x ?? "0"), y: parseFloat(a.y ?? "0"), width: parseFloat(a.width), height: parseFloat(a.height) };
       svg = replaceElement(svg, rawId, `<rect id="${id}" x="${box.x}" y="${box.y}" width="${box.width}" height="${box.height}" fill="#cccccc"/>`);
-      if (kind.type === "subject") slots[id] = { type: "subject", subject: kind.index, fit: "contain", align: "bottom" };
-      else if (kind.type === "art") slots[id] = { type: "art", field: kind.field, fit: "cover" };
+      if (kind.type === "subject") {
+        const tol = 0.5 * upm;
+        const toEdge = box.x <= tol || box.y <= tol || box.x + box.width >= vb[2] - tol || box.y + box.height >= vb[3] - tol;
+        slots[id] = { type: "subject", subject: kind.index, fit: "contain", align: "bottom", ...toEdge ? { allow_bleed: true } : {} };
+      } else if (kind.type === "art") slots[id] = { type: "art", field: kind.field, fit: "cover" };
       else slots[id] = { type: "text", field: kind.field, font: "Poppins", size_pt: Math.round(box.height / u / 2 * 72 / 25.4 * 10) / 10 };
     }
     built[side.id] = { svg, slots, notes };
