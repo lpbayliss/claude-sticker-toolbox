@@ -137,7 +137,7 @@ function crc32(buf: Uint8Array): number {
   return (c ^ 0xffffffff) >>> 0;
 }
 
-/** PNG with a pHYs chunk so printers and Leonardo read the right physical size. */
+/** PNG with a pHYs chunk so other programs read the right physical size. */
 export function encodePng(img: RGBA, dpi?: number): Buffer {
   const png = new PNG({ width: img.width, height: img.height });
   png.data = Buffer.from(img.data.buffer, img.data.byteOffset, img.data.byteLength);
@@ -299,7 +299,7 @@ export function distanceTo(mask: Uint8Array, w: number, h: number): Float32Array
 }
 
 /**
- * Add a solid border around the visible shape, for a clean Leonardo trace.
+ * Add a solid border around the visible shape, so there is a smooth line to cut around.
  * The outline is rounded (a "closing" with radius `smoothPx`) so fur and small gaps don't make a jagged cut.
  * The canvas grows so the border never touches the edge.
  */

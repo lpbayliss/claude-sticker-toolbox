@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { Template } from "../template/store.js";
-import { canvasMm, type TextSlotT, type SubjectSlotT } from "../template/spec.js";
+import { canvasMm, type TextSlotT, type SubjectSlotT, type ArtSlotT } from "../template/spec.js";
 import { appendToRoot, ensureXlink, escapeXml, removeById, replaceElement, setPhysicalSize, setPixelSize, slotBox, type Box } from "../template/svg.js";
 import { layoutText, type FontLibrary } from "../text/fonts.js";
 import { addBorder, alphaBBox, crop, dataUri, mmToPx, sniffSize, type RGBA } from "../raster/image.js";
@@ -13,12 +13,14 @@ export interface FillValues {
   subjects: Uint8Array[];
   /** Text by field name. */
   text: Record<string, string | undefined>;
+  /** Generated artwork (PNG/JPEG bytes) by art field name. */
+  art?: Record<string, Uint8Array | undefined>;
 }
 
 export interface SlotReport {
   slot: string;
   side: string;
-  type: "text" | "subject";
+  type: "text" | "subject" | "art";
   /** text */
   size_pt?: number;
   lines?: string[];
@@ -41,13 +43,22 @@ export function placeholderPet(): Uint8Array {
   return fs.readFileSync(path.join(pluginRoot(), "assets", "placeholder-pet.png"));
 }
 
+function sampleArt(t: Template, slot: ArtSlotT): Uint8Array | undefined {
+  if (!slot.sample) return undefined;
+  return fs.readFileSync(within(t.dir, slot.sample));
+}
+
 /** Values that make a test render: placeholder pet in every subject slot, sample text in every text slot. */
 export function sampleValues(t: Template, pet?: Uint8Array): FillValues {
   const img = pet ?? placeholderPet();
   const maxSubject = Math.max(0, ...Object.values(t.spec.slots).filter((s): s is SubjectSlotT => s.type === "subject").map((s) => s.subject));
   const text: Record<string, string> = {};
-  for (const s of Object.values(t.spec.slots)) if (s.type === "text") text[s.field] = s.sample ?? `[${s.field}]`;
-  return { subjects: Array.from({ length: maxSubject + 1 }, () => img), text };
+  const art: Record<string, Uint8Array> = {};
+  for (const s of Object.values(t.spec.slots)) {
+    if (s.type === "text") text[s.field] = s.sample ?? `[${s.field}]`;
+    if (s.type === "art" && !s.sample) art[s.field] = fs.readFileSync(path.join(pluginRoot(), "assets", "placeholder-art.png"));
+  }
+  return { subjects: Array.from({ length: maxSubject + 1 }, () => img), text, art };
 }
 
 function inlineAssets(svg: string, dir: string): string {
@@ -58,14 +69,14 @@ function inlineAssets(svg: string, dir: string): string {
   });
 }
 
-function subjectMarkup(id: string, slot: SubjectSlotT, box: Box, img: Uint8Array): { markup: string; dpi: number } {
+function subjectMarkup(id: string, slot: Pick<SubjectSlotT, "fit" | "align">, box: Box, img: Uint8Array, upm: number): { markup: string; dpi: number } {
   const { width: iw, height: ih } = sniffSize(img);
   const scale = slot.fit === "cover" ? Math.max(box.width / iw, box.height / ih) : Math.min(box.width / iw, box.height / ih);
   const w = iw * scale;
   const h = ih * scale;
   const x = box.x + (box.width - w) / 2;
   const y = slot.align === "top" ? box.y : slot.align === "bottom" ? box.y + box.height - h : box.y + (box.height - h) / 2;
-  const dpi = Math.round(iw / (w / 25.4));
+  const dpi = Math.round(iw / (w / upm / 25.4));
   const image = `<image x="${x.toFixed(3)}" y="${y.toFixed(3)}" width="${w.toFixed(3)}" height="${h.toFixed(3)}" preserveAspectRatio="none" xlink:href="${dataUri(img)}"/>`;
   if (slot.fit === "cover") {
     const clip = `${id}-clip`;
@@ -77,10 +88,13 @@ function subjectMarkup(id: string, slot: SubjectSlotT, box: Box, img: Uint8Array
   return { markup: `<g id="${id}">${image}</g>`, dpi };
 }
 
-function textMarkup(id: string, slot: TextSlotT, box: Box, value: string, fonts: FontLibrary) {
+function textMarkup(id: string, slot: TextSlotT, box: Box, value: string, fonts: FontLibrary, upm: number) {
   const face = fonts.find(slot.font, slot.font_style);
-  const res = layoutText(face.font, value, box, slot);
-  return { markup: `<g id="${id}"><path fill="${escapeXml(slot.color)}" d="${res.d}"/></g>`, res };
+  // lay out in millimetres, then scale into the template's own units
+  const mmBox = { x: box.x / upm, y: box.y / upm, width: box.width / upm, height: box.height / upm };
+  const res = layoutText(face.font, value, mmBox, slot);
+  const t = upm === 1 ? "" : ` transform="scale(${upm})"`;
+  return { markup: `<g id="${id}"><path${t} fill="${escapeXml(slot.color)}" d="${res.d}"/></g>`, res };
 }
 
 export interface GuideOptions {
@@ -110,12 +124,14 @@ export function guidesMarkup(t: Template, svg: string, opts: GuideOptions = {}):
   if (opts.slots) {
     for (const id of Object.keys(t.spec.slots)) {
       try {
-        const box = slotBox(svg, id);
+        const raw = slotBox(svg, id);
+        const box = { x: raw.x / t.spec.units_per_mm, y: raw.y / t.spec.units_per_mm, width: raw.width / t.spec.units_per_mm, height: raw.height / t.spec.units_per_mm };
         parts.push(`<rect x="${box.x}" y="${box.y}" width="${box.width}" height="${box.height}" fill="none" stroke="#8b8d98" stroke-width="${sw}" stroke-dasharray="${sw} ${sw * 2}"/>`);
       } catch { /* slot on another side */ }
     }
   }
-  return `<g id="__guides">${parts.join("")}</g>`;
+  const u = t.spec.units_per_mm;
+  return `<g id="__guides"${u === 1 ? "" : ` transform="scale(${u})"`}>${parts.join("")}</g>`;
 }
 
 /** Fill one side's slots and return the finished SVG text. */
@@ -128,12 +144,25 @@ export function fillSide(t: Template, sideId: string, values: FillValues, fonts:
   for (const [id, slot] of Object.entries(t.spec.slots)) {
     if (!new RegExp(`\\bid\\s*=\\s*["']${id}["']`).test(original)) continue;
     const box = slotBox(original, id);
+    const upm = t.spec.units_per_mm;
     if (slot.type === "subject") {
-      const img = values.subjects[slot.subject];
-      if (!img) throw new Error(`${id} needs subject #${slot.subject + 1}, but the item has ${values.subjects.length}`);
-      const { markup, dpi } = subjectMarkup(id, slot, box, img);
+      const n = values.subjects.length;
+      const img = t.spec.cycle_subjects && n ? values.subjects[slot.subject % n] : values.subjects[slot.subject];
+      if (!img) throw new Error(`${id} needs subject #${slot.subject + 1}, but the item has ${n}`);
+      const { markup, dpi } = subjectMarkup(id, slot, box, img, upm);
       svg = replaceElement(svg, id, markup);
       slots.push({ slot: id, side: sideId, type: "subject", effective_dpi: dpi });
+    } else if (slot.type === "art") {
+      const img = values.art?.[slot.field] ?? sampleArt(t, slot);
+      if (!img) {
+        if (!slot.optional) throw new Error(`${id} needs artwork "${slot.field}"; make it with the design-art skill`);
+        svg = replaceElement(svg, id, `<g id="${id}"/>`);
+        slots.push({ slot: id, side: sideId, type: "art", empty: true });
+        continue;
+      }
+      const { markup, dpi } = subjectMarkup(id, slot, box, img, upm);
+      svg = replaceElement(svg, id, markup);
+      slots.push({ slot: id, side: sideId, type: "art", effective_dpi: dpi });
     } else {
       const value = values.text[slot.field];
       if (!value || !value.trim()) {
@@ -142,7 +171,7 @@ export function fillSide(t: Template, sideId: string, values: FillValues, fonts:
         slots.push({ slot: id, side: sideId, type: "text", empty: true });
         continue;
       }
-      const { markup, res } = textMarkup(id, slot, box, value, fonts);
+      const { markup, res } = textMarkup(id, slot, box, value, fonts, upm);
       svg = replaceElement(svg, id, markup);
       slots.push({ slot: id, side: sideId, type: "text", size_pt: res.size_pt, lines: res.lines, overflow: res.overflow, font: `${slot.font} ${slot.font_style}` });
     }
@@ -154,17 +183,26 @@ export function fillSide(t: Template, sideId: string, values: FillValues, fonts:
   return { svg, slots };
 }
 
-/** Render one side at print resolution. Juliet pieces get their white border here. */
+function hexColor(hex: string): [number, number, number] {
+  const m = /^#?([0-9a-f]{6})$/i.exec(hex.trim());
+  if (!m) return [255, 255, 255];
+  const n = parseInt(m[1], 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+}
+
+/** Render one side at print resolution. Contour pieces get their border here. */
 export async function renderSide(t: Template, sideId: string, values: FillValues, fonts: FontLibrary, dpi: number, opts: { guides?: boolean; noBorder?: boolean } = {}): Promise<SideRender> {
   const { svg, slots } = fillSide(t, sideId, values, fonts, opts);
   const [cw, ch] = canvasMm(t.spec);
   const pw = mmToPx(cw, dpi);
   let image = await renderSvg(setPixelSize(svg, pw, mmToPx(ch, dpi)), { width: pw, fontBuffers: fonts.buffers() });
   let size: [number, number] = [cw, ch];
-  if (t.spec.cut === "juliet" && t.spec.border_mm > 0 && !opts.noBorder) {
-    image = addBorder(image, (t.spec.border_mm / 25.4) * dpi, (t.spec.border_smooth_mm / 25.4) * dpi);
-    // keep a thin clear margin (0.5 mm) around the border, no more, so sheets pack tightly
-    const box = alphaBBox(image, 0);
+  if (t.spec.cut === "contour" && t.spec.border_mm > 0 && !opts.noBorder) {
+    image = addBorder(image, (t.spec.border_mm / 25.4) * dpi, (t.spec.border_smooth_mm / 25.4) * dpi, hexColor(t.spec.border_color));
+    // keep a thin clear margin (0.5 mm) around the border, no more, so sheets pack tightly.
+    // A whole-page design keeps its page size.
+    const box = t.spec.layout === "page" ? null : alphaBBox(image, 0);
+    if (t.spec.layout === "page") image = crop(image, Math.round((image.width - mmToPx(cw, dpi)) / 2), Math.round((image.height - mmToPx(ch, dpi)) / 2), mmToPx(cw, dpi), mmToPx(ch, dpi));
     if (box) {
       const m = Math.max(3, Math.round((0.5 / 25.4) * dpi));
       image = crop(image, box.x - m, box.y - m, box.width + 2 * m, box.height + 2 * m);

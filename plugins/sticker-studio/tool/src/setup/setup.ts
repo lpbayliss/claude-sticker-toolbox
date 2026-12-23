@@ -1,6 +1,5 @@
 import fs from "node:fs";
 import path from "node:path";
-import { execFileSync } from "node:child_process";
 import { configExists, defaultStudioDir, loadConfig, newConfig, saveConfig, studio, type Config } from "../core/config.js";
 import { configPath, dataDir, expandHome, pluginRoot } from "../core/paths.js";
 import { secretSource } from "../core/secrets.js";
@@ -9,6 +8,7 @@ import { FontLibrary } from "../text/fonts.js";
 import { listTemplates } from "../template/store.js";
 import { listStyles } from "../style/store.js";
 import { openaiKeyWorks } from "../subject/apis.js";
+import { figmaReadsThisMonth } from "../template/figma.js";
 
 export interface DoctorCheck {
   name: string;
@@ -16,14 +16,6 @@ export interface DoctorCheck {
   optional?: boolean;
   detail: string;
   fix?: string;
-}
-
-function run(cmd: string, args: string[]): string | null {
-  try {
-    return execFileSync(cmd, args, { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], timeout: 8000 }).trim();
-  } catch {
-    return null;
-  }
 }
 
 export function fontDirs(cfg?: Config): string[] {
@@ -83,16 +75,15 @@ export async function doctor(opts: { check_key_online?: boolean } = {}): Promise
   const fal = secretSource("fal");
   checks.push({ name: "fal key", ok: fal !== "missing", optional: true, detail: fal === "missing" ? "Not set (optional: better fur cut-outs and enlarging small photos)" : `Found (from ${fal})` });
 
-  if (process.platform === "darwin") {
-    const def = run("lpstat", ["-d"]);
-    const printers = run("lpstat", ["-p"]) ?? "";
-    const epson = /8550/.test(printers);
-    checks.push({ name: "Printer", ok: epson, optional: true, detail: `${def ?? "No default printer"}${epson ? "; the ET-8550 is installed" : "; no ET-8550 found"}`, fix: epson ? undefined : "Add the Epson ET-8550 in System Settings > Printers & Scanners" });
-    const apps = fs.existsSync("/Applications") ? fs.readdirSync("/Applications").filter((a) => /leonardo|siser/i.test(a)) : [];
-    checks.push({ name: "Leonardo", ok: apps.length > 0, optional: true, detail: apps.length ? `Found ${apps.join(", ")}` : "Leonardo Design Studio isn't in Applications", fix: apps.length ? undefined : "Install Leonardo Design Studio from Siser" });
-  } else {
-    checks.push({ name: "Computer", ok: true, optional: true, detail: `${process.platform}: printer and Leonardo checks only run on a Mac` });
-  }
+  const figma = secretSource("figma");
+  const reads = cfg ? figmaReadsThisMonth(cfg) : 0;
+  checks.push({
+    name: "Figma token",
+    ok: figma !== "missing",
+    optional: true,
+    detail: figma === "missing" ? "Not set: needed to import templates straight from Figma links (hand-exported SVGs work without it)" : `Found (from ${figma}); ${reads} Figma read${reads === 1 ? "" : "s"} used this month (the free plan allows about 20)`,
+    fix: figma === "missing" ? "Make a personal access token in Figma (Settings > Security) and add it in the plugin settings; see the README" : undefined,
+  });
   return checks;
 }
 

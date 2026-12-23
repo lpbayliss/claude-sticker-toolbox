@@ -1,14 +1,21 @@
 {
   "kind": "die-cut-sticker",
   "label": "Die-cut sticker",
-  "trim_mm": [60, 60],
+  "trim_mm": [
+    60,
+    60
+  ],
   "bleed_mm": 0,
   "safe_mm": 1.5,
-  "cut": "juliet",
+  "cut": "contour",
   "border_mm": 2.5,
   "border_smooth_mm": 1.5,
   "repeat": "per-item",
-  "sides": [{ "id": "front", "file": "front.svg" }],
-  "default_paper": "a4-sticker",
-  "notes": "Size is per design. The tool adds the white border around the shape, so Leonardo traces a smooth cut line."
+  "sides": [
+    {
+      "id": "front",
+      "file": "front.svg"
+    }
+  ],
+  "notes": "Size is per design. The tool adds a border around the shape, so there's a smooth line to cut around."
 }

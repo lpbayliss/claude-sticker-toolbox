@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import type { Config, Paper } from "../core/config.js";
+import type { Config, Page } from "../core/config.js";
 import { dataUri, mmToPx, sniffSize, pxToMm, writePng } from "../raster/image.js";
 import { renderSvg } from "../raster/resvg.js";
 import { setPixelSize } from "../template/svg.js";
@@ -34,28 +34,15 @@ export interface SheetPlan {
 
 const overlaps = (a: Rect, b: Rect) => a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
 
-/** Where stickers may go: inside the print-and-cut area, away from the reg-mark corners. */
-export function julietArea(cfg: Config, paper: Paper, pageMm: [number, number]): { area: Rect; keepouts: Rect[] } {
-  let area: Rect;
-  if (paper.print_and_cut_mm) area = { ...paper.print_and_cut_mm };
-  else {
-    const m = paper.margins_mm;
-    const e = cfg.juliet.edge_margin_mm;
-    area = { x: m.left + e, y: m.top + e, width: pageMm[0] - m.left - m.right - 2 * e, height: pageMm[1] - m.top - m.bottom - 2 * e };
-  }
-  const k = cfg.juliet.corner_keepout_mm;
-  const keepouts = [
-    { x: area.x, y: area.y, width: k, height: k },
-    { x: area.x + area.width - k, y: area.y, width: k, height: k },
-    { x: area.x, y: area.y + area.height - k, width: k, height: k },
-    { x: area.x + area.width - k, y: area.y + area.height - k, width: k, height: k },
-  ];
-  return { area, keepouts };
+/** Where pieces may go: the page inside its margins. */
+export function sheetArea(page: Page, pageMm: [number, number]): { area: Rect; keepouts: Rect[] } {
+  const m = page.margins_mm;
+  return { area: { x: m.left, y: m.top, width: pageMm[0] - m.left - m.right, height: pageMm[1] - m.top - m.bottom }, keepouts: [] };
 }
 
 /**
- * Bottom-left packing: each sticker goes at the highest, then leftmost, spot where it fits without
- * touching another sticker (plus the gap) or a reg-mark corner. Earlier sheets are filled first.
+ * Bottom-left packing: each piece goes at the highest, then leftmost, spot where it fits without
+ * touching another piece (plus the gap) or a keep-out area. Earlier sheets are filled first.
  */
 export function packSheets(pieces: (Piece & { width_mm: number; height_mm: number })[], area: Rect, keepouts: Rect[], gap: number, pageMm: [number, number]): SheetPlan {
   type P = Piece & { width_mm: number; height_mm: number };
@@ -97,7 +84,7 @@ function packOnce(sorted: (Piece & { width_mm: number; height_mm: number })[], a
   };
 
   for (const p of sorted) {
-    if (p.width_mm > area.width || p.height_mm > area.height) { unplaced.push(`${p.label} (${p.width_mm.toFixed(0)} x ${p.height_mm.toFixed(0)} mm is bigger than the cut area)`); continue; }
+    if (p.width_mm > area.width || p.height_mm > area.height) { unplaced.push(`${p.label} (${p.width_mm.toFixed(0)} x ${p.height_mm.toFixed(0)} mm is bigger than the page area)`); continue; }
     let done = false;
     for (const sheet of [...sheets, []]) {
       const r = tryPlace(sheet, p.width_mm, p.height_mm);
@@ -107,13 +94,13 @@ function packOnce(sorted: (Piece & { width_mm: number; height_mm: number })[], a
       done = true;
       break;
     }
-    if (!done) unplaced.push(`${p.label} (doesn't fit around the reg-mark corners)`);
+    if (!done) unplaced.push(`${p.label} (doesn't fit on the page)`);
   }
   return { page_mm: pageMm, area, keepouts, sheets, unplaced };
 }
 
-/** Write one transparent, full-page PNG per sheet for Leonardo, plus a small preview with the cut area drawn on. */
-export async function writeJulietSheets(plan: SheetPlan, dpi: number, outDir: string, baseName: string): Promise<{ sheets: string[]; previews: string[]; manifest: string }> {
+/** Write one transparent, full-page PNG per sheet, plus a small preview with the usable area drawn on. */
+export async function writeSheets(plan: SheetPlan, dpi: number, outDir: string, baseName: string): Promise<{ sheets: string[]; previews: string[]; manifest: string }> {
   fs.mkdirSync(outDir, { recursive: true });
   const [pw, ph] = plan.page_mm;
   const sheets: string[] = [];
@@ -141,7 +128,7 @@ export async function writeJulietSheets(plan: SheetPlan, dpi: number, outDir: st
   const manifest = path.join(outDir, `${baseName}-sheets.json`);
   fs.writeFileSync(
     manifest,
-    JSON.stringify({ page_mm: plan.page_mm, cut_area_mm: plan.area, sheets: plan.sheets.map((s, i) => ({ file: path.basename(sheets[i]), stickers: s.map((p) => ({ label: p.label, x_mm: +p.x_mm.toFixed(2), y_mm: +p.y_mm.toFixed(2), width_mm: +p.width_mm.toFixed(2), height_mm: +p.height_mm.toFixed(2) })) })), unplaced: plan.unplaced }, null, 2) + "\n",
+    JSON.stringify({ page_mm: plan.page_mm, area_mm: plan.area, sheets: plan.sheets.map((s, i) => ({ file: path.basename(sheets[i]), pieces: s.map((p) => ({ label: p.label, x_mm: +p.x_mm.toFixed(2), y_mm: +p.y_mm.toFixed(2), width_mm: +p.width_mm.toFixed(2), height_mm: +p.height_mm.toFixed(2) })) })), unplaced: plan.unplaced }, null, 2) + "\n",
   );
   return { sheets, previews, manifest };
 }
@@ -149,29 +136,4 @@ export async function writeJulietSheets(plan: SheetPlan, dpi: number, outDir: st
 export function pieceSize(file: string, dpi: number): { width_mm: number; height_mm: number } {
   const { width, height } = sniffSize(fs.readFileSync(file));
   return { width_mm: pxToMm(width, dpi), height_mm: pxToMm(height, dpi) };
-}
-
-/** A page with mm rulers and corner boxes, to print once and measure what Leonardo allows. */
-export async function calibrationSheet(pageMm: [number, number], dpi: number, out: string, fontBuffers: Uint8Array[]): Promise<string> {
-  const [pw, ph] = pageMm;
-  const ticks: string[] = [];
-  for (let x = 0; x <= pw; x += 5) {
-    const l = x % 10 === 0 ? 6 : 3;
-    ticks.push(`<line x1="${x}" y1="0" x2="${x}" y2="${l}" stroke="#000" stroke-width="0.2"/><line x1="${x}" y1="${ph}" x2="${x}" y2="${ph - l}" stroke="#000" stroke-width="0.2"/>`);
-    if (x % 20 === 0 && x > 0 && x < pw) ticks.push(`<text x="${x}" y="10" font-size="2.6" text-anchor="middle" font-family="Poppins">${x}</text>`);
-  }
-  for (let y = 0; y <= ph; y += 5) {
-    const l = y % 10 === 0 ? 6 : 3;
-    ticks.push(`<line x1="0" y1="${y}" x2="${l}" y2="${y}" stroke="#000" stroke-width="0.2"/><line x1="${pw}" y1="${y}" x2="${pw - l}" y2="${y}" stroke="#000" stroke-width="0.2"/>`);
-    if (y % 20 === 0 && y > 0 && y < ph) ticks.push(`<text x="9" y="${y + 1}" font-size="2.6" font-family="Poppins">${y}</text>`);
-  }
-  for (let inset = 5; inset <= 25; inset += 5) {
-    ticks.push(`<rect x="${inset}" y="${inset}" width="${pw - 2 * inset}" height="${ph - 2 * inset}" fill="none" stroke="#3e63dd" stroke-width="0.2" stroke-dasharray="1 1"/>`);
-    ticks.push(`<text x="${pw / 2}" y="${inset + 3}" font-size="2.4" text-anchor="middle" font-family="Poppins" fill="#3e63dd">${inset} mm</text>`);
-  }
-  ticks.push(`<text x="${pw / 2}" y="${ph / 2}" font-size="5" text-anchor="middle" font-family="Poppins">Calibration sheet ${pw} x ${ph} mm</text>`);
-  ticks.push(`<text x="${pw / 2}" y="${ph / 2 + 8}" font-size="3.2" text-anchor="middle" font-family="Poppins">Open in Leonardo, note the largest blue box it accepts for print and cut</text>`);
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${pw}mm" height="${ph}mm" viewBox="0 0 ${pw} ${ph}"><rect width="${pw}" height="${ph}" fill="#fff"/>${ticks.join("")}</svg>`;
-  writePng(out, await renderSvg(setPixelSize(svg, mmToPx(pw, dpi), mmToPx(ph, dpi)), { width: mmToPx(pw, dpi), fontBuffers }), dpi);
-  return out;
 }

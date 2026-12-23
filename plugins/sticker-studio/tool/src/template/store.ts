@@ -121,6 +121,7 @@ export function validateTemplate(t: Template, fonts: FontLibrary): Problem[] {
   const warn = (message: string) => problems.push({ level: "warning", message });
   const { spec } = t;
   const [cw, ch] = canvasMm(spec);
+  const u = spec.units_per_mm;
   const b = spec.bleed_mm;
   const safe = { x: b + spec.safe_mm, y: b + spec.safe_mm, w: spec.trim_mm[0] - 2 * spec.safe_mm, h: spec.trim_mm[1] - 2 * spec.safe_mm };
   const slotSide = new Map<string, string>();
@@ -134,8 +135,9 @@ export function validateTemplate(t: Template, fonts: FontLibrary): Problem[] {
       err(`${side.file}: ${(e as Error).message}`);
       continue;
     }
-    if (Math.abs(vb[0]) > 0.01 || Math.abs(vb[1]) > 0.01 || Math.abs(vb[2] - cw) > 0.05 || Math.abs(vb[3] - ch) > 0.05) {
-      err(`${side.file}: viewBox should be "0 0 ${cw} ${ch}" (trim ${spec.trim_mm.join(" x ")} mm plus ${b} mm bleed each side), found "${vb.join(" ")}"`);
+    const ew = cw * u, eh = ch * u;
+    if (Math.abs(vb[0]) > 0.01 * u || Math.abs(vb[1]) > 0.01 * u || Math.abs(vb[2] - ew) > 0.5 * u || Math.abs(vb[3] - eh) > 0.5 * u) {
+      err(`${side.file}: the design is ${(vb[2] / u).toFixed(1)} x ${(vb[3] / u).toFixed(1)} mm but should be ${cw} x ${ch} mm (trim ${spec.trim_mm.join(" x ")} mm plus ${b} mm bleed each side)`);
     }
     const all = ids(svg);
     const dupes = all.filter((id, i) => all.indexOf(id) !== i);
@@ -165,7 +167,8 @@ export function validateTemplate(t: Template, fonts: FontLibrary): Problem[] {
     if (!sideId) { err(`${id} is in spec.json but in none of the SVG files`); continue; }
     let box;
     try {
-      box = slotBox(t.svgs[sideId], id);
+      const raw = slotBox(t.svgs[sideId], id);
+      box = { x: raw.x / u, y: raw.y / u, width: raw.width / u, height: raw.height / u };
       const el = findElement(t.svgs[sideId], id);
       if (el && el.tag !== "rect") err(`${id} must be a <rect>, found <${el.tag}>`);
     } catch (e) {
@@ -176,8 +179,8 @@ export function validateTemplate(t: Template, fonts: FontLibrary): Problem[] {
     if (!inCanvas) err(`${id} runs off the canvas`);
     const inSafe = box.x >= safe.x - 0.01 && box.y >= safe.y - 0.01 && box.x + box.width <= safe.x + safe.w + 0.01 && box.y + box.height <= safe.y + safe.h + 0.01;
     if (slot.type === "text") {
-      if (!inSafe && spec.cut === "guillotine") err(`${id} (text) is outside the safe zone, so the guillotine could clip it`);
-      if (!inSafe && spec.cut === "juliet") warn(`${id} (text) is outside the safe zone`);
+      if (!inSafe && spec.cut === "straight") err(`${id} (text) is outside the safe zone, so it could be cut off`);
+      if (!inSafe && spec.cut === "contour") warn(`${id} (text) is outside the safe zone`);
       if (!fonts.has(slot.font)) err(`${id} uses font "${slot.font}", which isn't in the fonts folder`);
       else {
         const face = fonts.find(slot.font, slot.font_style);
@@ -185,7 +188,12 @@ export function validateTemplate(t: Template, fonts: FontLibrary): Problem[] {
         if (face.style.toLowerCase() !== slot.font_style.toLowerCase()) warn(`${id}: "${slot.font}" has no ${slot.font_style} style; ${face.style} will be used`);
       }
       if (!slot.sample) warn(`${id} has no sample text, so previews show the field name`);
-    } else if (!slot.allow_bleed && !inSafe && spec.cut === "guillotine") {
+    } else if (slot.type === "art") {
+      if (slot.sample) {
+        try { if (!fs.existsSync(within(t.dir, slot.sample))) err(`${id}: sample art ${slot.sample} is missing from the template folder`); } catch { err(`${id}: sample art must be inside the template folder`); }
+      }
+      if (!slot.brief) warn(`${id} (art) has no brief, so each order's artwork needs describing from scratch`);
+    } else if (!slot.allow_bleed && !inSafe && spec.cut === "straight") {
       warn(`${id} (pet) reaches outside the safe zone; set allow_bleed if that's on purpose`);
     }
   }
@@ -193,7 +201,7 @@ export function validateTemplate(t: Template, fonts: FontLibrary): Problem[] {
     const max = spec.fold.axis === "x" ? spec.trim_mm[0] : spec.trim_mm[1];
     if (spec.fold.at_mm <= 0 || spec.fold.at_mm >= max) err(`fold.at_mm must be inside the trim (0 to ${max})`);
   }
-  if (spec.cut === "juliet" && spec.bleed_mm > 0) warn("Juliet templates normally have no bleed; Leonardo traces the border instead");
+  if (spec.cut === "contour" && spec.bleed_mm > 0) warn("Contour-cut templates normally have no bleed; the border around the shape does that job");
   return problems;
 }
 

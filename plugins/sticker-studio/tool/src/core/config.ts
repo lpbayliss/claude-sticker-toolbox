@@ -18,42 +18,32 @@ const Margins = z.object({
   left: z.number().min(0),
 });
 
-export const PaperSchema = z.object({
+export const PageSchema = z.object({
   page: z.enum(["A3", "A4", "A5", "Letter"]).default("A4"),
-  /** What the paper is, in her words, e.g. "Matte sticker vinyl". */
+  /** What it's for, in her words, e.g. "A4 sticker paper". */
   description: z.string().default(""),
-  /** Area the printer can't print on, per edge. */
-  margins_mm: Margins.default({ top: 5, right: 5, bottom: 5, left: 5 }),
-  /** Juliet only: the largest print-and-cut area Leonardo allows on this page, if measured. */
-  print_and_cut_mm: z
-    .object({ x: z.number(), y: z.number(), width: z.number(), height: z.number() })
-    .optional(),
+  /** Space kept clear at each edge of the page. */
+  margins_mm: Margins.default({ top: 10, right: 10, bottom: 10, left: 10 }),
 });
-export type Paper = z.infer<typeof PaperSchema>;
+export type Page = z.infer<typeof PageSchema>;
 
 export const ConfigSchema = z.object({
   studio_dir: z.string(),
   dpi: z.number().int().min(150).max(1200).default(300),
-  printer: z
-    .object({ name: z.string().default("Epson ET-8550"), system_name: z.string().optional() })
-    .default({ name: "Epson ET-8550" }),
-  default_paper: z.string().default("a4-plain"),
-  papers: z.record(z.string(), PaperSchema).default({
-    "a4-plain": { page: "A4", description: "A4 plain or card stock", margins_mm: { top: 5, right: 5, bottom: 5, left: 5 } },
-    "a3-plain": { page: "A3", description: "A3 plain or card stock", margins_mm: { top: 5, right: 5, bottom: 5, left: 5 } },
-    "a4-sticker": { page: "A4", description: "A4 sticker paper for the Juliet", margins_mm: { top: 5, right: 5, bottom: 5, left: 5 } },
+  default_page: z.string().default("a4"),
+  pages: z.record(z.string(), PageSchema).default({
+    a4: { page: "A4", description: "A4", margins_mm: { top: 10, right: 10, bottom: 10, left: 10 } },
+    a3: { page: "A3", description: "A3", margins_mm: { top: 10, right: 10, bottom: 10, left: 10 } },
   }),
-  juliet: z
+  /** Contour-cut pieces (stickers, shaped bookmarks) packed onto sheets. */
+  sheet: z
     .object({
-      /** Square kept clear in each corner for Leonardo's registration marks. */
-      corner_keepout_mm: z.number().default(20),
-      /** Space kept clear inside the paper margins for the reg-mark frame. */
-      edge_margin_mm: z.number().default(10),
-      /** Gap between stickers so the blade has room. */
+      /** Gap between pieces. */
       gap_mm: z.number().default(3),
     })
     .default({}),
-  guillotine: z
+  /** Straight-cut pieces (cards, postcards, bookmarks) laid out in a grid. */
+  grid: z
     .object({
       crop_mark_length_mm: z.number().default(5),
       crop_mark_offset_mm: z.number().default(2),
@@ -74,6 +64,12 @@ export const ConfigSchema = z.object({
       cutout_endpoint: z.string().default("fal-ai/bria/background/remove"),
       upscale_endpoint: z.string().default("fal-ai/topaz/upscale/image"),
       upscale_input: z.record(z.string(), z.unknown()).default({ upscale_factor: 2 }),
+    })
+    .default({}),
+  figma: z
+    .object({
+      /** The Figma file her templates live in, if there is one main file. */
+      file_url: z.string().optional(),
     })
     .default({}),
 });
@@ -107,11 +103,11 @@ export function newConfig(studioDir: string): Config {
   return ConfigSchema.parse({ studio_dir: studioDir });
 }
 
-export function paper(cfg: Config, name?: string): { name: string; paper: Paper; size_mm: [number, number] } {
-  const key = name ?? cfg.default_paper;
-  const p = cfg.papers[key];
-  if (!p) throw new Error(`No paper preset called "${key}". Known: ${Object.keys(cfg.papers).join(", ")}`);
-  return { name: key, paper: p, size_mm: PAGE_SIZES_MM[p.page] };
+export function page(cfg: Config, name?: string): { name: string; page: Page; size_mm: [number, number] } {
+  const key = name ?? cfg.default_page;
+  const p = cfg.pages[key];
+  if (!p) throw new Error(`No page preset called "${key}". Known: ${Object.keys(cfg.pages).join(", ")}`);
+  return { name: key, page: p, size_mm: PAGE_SIZES_MM[p.page] };
 }
 
 export const studio = {

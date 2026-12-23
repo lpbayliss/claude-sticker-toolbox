@@ -8,3 +8,6 @@ const svg = fs.readFileSync(path.join(assets, "placeholder-pet.svg"), "utf8");
 const img = await renderSvg(svg, { width: 1400 });
 writePng(path.join(assets, "placeholder-pet.png"), trimToContent(img, 0.01));
 console.log("ok");
+const art = fs.readFileSync(path.join(assets, "placeholder-art.svg"), "utf8");
+writePng(path.join(assets, "placeholder-art.png"), await renderSvg(art, { width: 1600 }));
+console.log("art ok");

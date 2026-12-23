@@ -461,8 +461,8 @@ var init_parseUtil = __esm({
     init_errors();
     init_en();
     makeIssue = (params) => {
-      const { data, path: path20, errorMaps, issueData } = params;
-      const fullPath = [...path20, ...issueData.path || []];
+      const { data, path: path22, errorMaps, issueData } = params;
+      const fullPath = [...path22, ...issueData.path || []];
       const fullIssue = {
         ...issueData,
         path: fullPath
@@ -770,11 +770,11 @@ var init_types = __esm({
     init_parseUtil();
     init_util();
     ParseInputLazyPath = class {
-      constructor(parent, value, path20, key) {
+      constructor(parent, value, path22, key) {
         this._cachedPath = [];
         this.parent = parent;
         this.data = value;
-        this._path = path20;
+        this._path = path22;
         this._key = key;
       }
       get path() {
@@ -7376,8 +7376,8 @@ var require_utils = __commonJS({
       }
       return ind;
     }
-    function removeDotSegments(path20) {
-      let input = path20;
+    function removeDotSegments(path22) {
+      let input = path22;
       const output = [];
       let nextSlash = -1;
       let len = 0;
@@ -7451,11 +7451,11 @@ var require_utils = __commonJS({
       }
       return output.join("");
     }
-    function removeDotSegmentsRelative(path20) {
-      if (path20 === "" || path20[0] === "/") {
-        return removeDotSegments(path20);
+    function removeDotSegmentsRelative(path22) {
+      if (path22 === "" || path22[0] === "/") {
+        return removeDotSegments(path22);
       }
-      const segments = path20.split("/");
+      const segments = path22.split("/");
       const last = segments.length - 1;
       const output = [];
       let trailingDirectory = false;
@@ -7497,9 +7497,9 @@ var require_utils = __commonJS({
       let output = "";
       for (let i = 0; i < input.length; i++) {
         if (input[i] === "%" && i + 2 < input.length) {
-          const hex = input.slice(i + 1, i + 3);
-          if (isHexPair(hex)) {
-            const normalizedHex = hex.toUpperCase();
+          const hex2 = input.slice(i + 1, i + 3);
+          if (isHexPair(hex2)) {
+            const normalizedHex = hex2.toUpperCase();
             const decoded = String.fromCharCode(parseInt(normalizedHex, 16));
             if (decodeUnreserved && isUnreserved(decoded)) {
               output += decoded;
@@ -7519,9 +7519,9 @@ var require_utils = __commonJS({
       for (let i = 0; i < input.length; i++) {
         const ch = input[i];
         if (ch === "%" && i + 2 < input.length) {
-          const hex = input.slice(i + 1, i + 3);
-          if (isHexPair(hex)) {
-            const normalizedHex = hex.toUpperCase();
+          const hex2 = input.slice(i + 1, i + 3);
+          if (isHexPair(hex2)) {
+            const normalizedHex = hex2.toUpperCase();
             const decoded = String.fromCharCode(parseInt(normalizedHex, 16));
             if (decoded !== "." && isUnreserved(decoded)) {
               output += decoded;
@@ -7561,9 +7561,9 @@ var require_utils = __commonJS({
       for (let i = 0; i < input.length; i++) {
         const ch = input[i];
         if (ch === "%" && i + 2 < input.length) {
-          const hex = input.slice(i + 1, i + 3);
-          if (isHexPair(hex)) {
-            output += "%" + hex.toUpperCase();
+          const hex2 = input.slice(i + 1, i + 3);
+          if (isHexPair(hex2)) {
+            output += "%" + hex2.toUpperCase();
             i += 2;
             continue;
           }
@@ -7599,9 +7599,9 @@ var require_utils = __commonJS({
       for (let i = 0; i < input.length; i++) {
         const ch = input[i];
         if (ch === "%" && i + 2 < input.length) {
-          const hex = input.slice(i + 1, i + 3);
-          if (isHexPair(hex)) {
-            output += "%" + hex.toUpperCase();
+          const hex2 = input.slice(i + 1, i + 3);
+          if (isHexPair(hex2)) {
+            output += "%" + hex2.toUpperCase();
             i += 2;
             continue;
           }
@@ -7646,9 +7646,9 @@ var require_utils = __commonJS({
       for (let i = 0; i < input.length; i++) {
         const ch = input[i];
         if (ch === "%" && i + 2 < input.length) {
-          const hex = input.slice(i + 1, i + 3);
-          if (isHexPair(hex)) {
-            const normalizedHex = hex.toUpperCase();
+          const hex2 = input.slice(i + 1, i + 3);
+          if (isHexPair(hex2)) {
+            const normalizedHex = hex2.toUpperCase();
             const decoded = String.fromCharCode(parseInt(normalizedHex, 16));
             if (isUnreserved(decoded)) {
               output += decoded;
@@ -7686,9 +7686,9 @@ var require_utils = __commonJS({
       let output = "";
       for (let i = 0; i < input.length; i++) {
         if (input[i] === "%" && i + 2 < input.length) {
-          const hex = input.slice(i + 1, i + 3);
-          if (isHexPair(hex)) {
-            output += "%" + hex.toUpperCase();
+          const hex2 = input.slice(i + 1, i + 3);
+          if (isHexPair(hex2)) {
+            output += "%" + hex2.toUpperCase();
             i += 2;
             continue;
           }
@@ -7818,8 +7818,8 @@ var require_schemes = __commonJS({
       }
       if (wsComponent.resourceName) {
         const queryIndex = wsComponent.resourceName.indexOf("?");
-        const path20 = queryIndex === -1 ? wsComponent.resourceName : wsComponent.resourceName.slice(0, queryIndex);
-        wsComponent.path = path20 && path20 !== "/" ? path20 : void 0;
+        const path22 = queryIndex === -1 ? wsComponent.resourceName : wsComponent.resourceName.slice(0, queryIndex);
+        wsComponent.path = path22 && path22 !== "/" ? path22 : void 0;
         wsComponent.query = queryIndex === -1 ? void 0 : wsComponent.resourceName.slice(queryIndex + 1);
         wsComponent.resourceName = void 0;
       }
@@ -11356,12 +11356,12 @@ var require_dist = __commonJS({
         throw new Error(`Unknown format "${name2}"`);
       return f;
     };
-    function addFormats(ajv, list, fs20, exportName) {
+    function addFormats(ajv, list, fs22, exportName) {
       var _a;
       var _b;
       (_a = (_b = ajv.opts.code).formats) !== null && _a !== void 0 ? _a : _b.formats = (0, codegen_1._)`require("ajv-formats/dist/formats").${exportName}`;
       for (const f of list)
-        ajv.addFormat(f, fs20[f]);
+        ajv.addFormat(f, fs22[f]);
     }
     module.exports = exports = formatsPlugin;
     Object.defineProperty(exports, "__esModule", { value: true });
@@ -12027,9 +12027,9 @@ var require_opentype = __commonJS({
         }
         return this;
       };
-      Path.fromSVG = function(path20, options) {
+      Path.fromSVG = function(path22, options) {
         const newPath = new Path();
-        return newPath.fromSVG(path20, options);
+        return newPath.fromSVG(path22, options);
       };
       Path.prototype.moveTo = function(x, y) {
         this.commands.push({
@@ -17206,8 +17206,8 @@ var require_opentype = __commonJS({
         }
       }
       var cpal_default = { parse: parseCpalTable, make: makeCpalTable, getPaletteColor, parseColor, formatColor };
-      function getPathDefinition(glyph, path20) {
-        let _path = path20 || new path_default();
+      function getPathDefinition(glyph, path22) {
+        let _path = path22 || new path_default();
         return {
           configurable: true,
           get: function() {
@@ -17435,8 +17435,8 @@ var require_opentype = __commonJS({
       };
       Glyph.prototype.draw = function(ctx, x, y, fontSize, options, font) {
         options = Object.assign({}, font && font.defaultRenderOptions, options);
-        const path20 = this.getPath(x, y, fontSize, options, font);
-        path20.draw(ctx);
+        const path22 = this.getPath(x, y, fontSize, options, font);
+        path22.draw(ctx);
       };
       Glyph.prototype.drawPoints = function(ctx, x, y, fontSize, options, font) {
         options = Object.assign({}, font && font.defaultRenderOptions, options);
@@ -17465,8 +17465,8 @@ var require_opentype = __commonJS({
         const scale = 1 / this.path.unitsPerEm * fontSize;
         const blueCircles = [];
         const redCircles = [];
-        const path20 = this.path;
-        let commands = path20.commands;
+        const path22 = this.path;
+        let commands = path22.commands;
         if (font && font.variation) {
           commands = font.variation.getTransform(this, options.variation).path.commands;
         }
@@ -17613,9 +17613,9 @@ var require_opentype = __commonJS({
           const glyph = new glyph_default({ index, font });
           glyph.path = function() {
             parseGlyph2(glyph, data, position);
-            const path20 = buildPath2(font.glyphs, glyph);
-            path20.unitsPerEm = font.unitsPerEm;
-            return path20;
+            const path22 = buildPath2(font.glyphs, glyph);
+            path22.unitsPerEm = font.unitsPerEm;
+            return path22;
           };
           defineDependentProperty(glyph, "numberOfContours", "_numberOfContours");
           defineDependentProperty(glyph, "xMin", "_xMin");
@@ -17630,9 +17630,9 @@ var require_opentype = __commonJS({
         return function() {
           const glyph = new glyph_default({ index, font });
           glyph.path = function() {
-            const path20 = parseCFFCharstring2(font, glyph, charstring, version2);
-            path20.unitsPerEm = font.unitsPerEm;
-            return path20;
+            const path22 = parseCFFCharstring2(font, glyph, charstring, version2);
+            path22.unitsPerEm = font.unitsPerEm;
+            return path22;
           };
           return glyph;
         };
@@ -18105,12 +18105,12 @@ var require_opentype = __commonJS({
           operands.pop();
         }
       }
-      function applyPaintType(font, path20) {
+      function applyPaintType(font, path22) {
         const paintType = font.tables.cff && font.tables.cff.topDict && font.tables.cff.topDict.paintType || 0;
         if (paintType === 2) {
-          path20.fill = null;
-          path20.stroke = "black";
-          path20.strokeWidth = font.tables.cff.topDict.strokeWidth || 0;
+          path22.fill = null;
+          path22.stroke = "black";
+          path22.strokeWidth = font.tables.cff.topDict.strokeWidth || 0;
         }
         return paintType;
       }
@@ -18873,16 +18873,16 @@ var require_opentype = __commonJS({
       }
       function glyphToOps(glyph, version2) {
         const ops = [];
-        const path20 = glyph.path;
+        const path22 = glyph.path;
         if (version2 < 2) {
           ops.push({ name: "width", type: "NUMBER", value: glyph.advanceWidth });
         }
         let x = 0;
         let y = 0;
-        for (let i = 0; i < path20.commands.length; i += 1) {
+        for (let i = 0; i < path22.commands.length; i += 1) {
           let dx;
           let dy;
-          let cmd = path20.commands[i];
+          let cmd = path22.commands[i];
           if (cmd.type === "Q") {
             const _13 = 1 / 3;
             const _23 = 2 / 3;
@@ -27023,8 +27023,8 @@ var require_opentype = __commonJS({
         });
       };
       Font.prototype.draw = function(ctx, text2, x, y, fontSize, options) {
-        const path20 = this.getPath(text2, x, y, fontSize, options);
-        path20.draw(ctx);
+        const path22 = this.getPath(text2, x, y, fontSize, options);
+        path22.draw(ctx);
       };
       Font.prototype.drawPoints = function(ctx, text2, x, y, fontSize, options) {
         options = Object.assign({}, this.defaultRenderOptions, options);
@@ -27922,14 +27922,14 @@ var init_fonts = __esm({
       constructor(dirs) {
         for (const root2 of dirs) {
           if (!fs3.existsSync(root2)) continue;
-          const walk = (dir) => {
+          const walk2 = (dir) => {
             for (const entry of fs3.readdirSync(dir, { withFileTypes: true })) {
               const p = path3.join(dir, entry.name);
-              if (entry.isDirectory()) walk(p);
+              if (entry.isDirectory()) walk2(p);
               else if (FONT_RE.test(entry.name)) this.add(p, root2);
             }
           };
-          walk(root2);
+          walk2(root2);
         }
       }
       add(file, root2) {
@@ -28616,7 +28616,7 @@ var init_resvg = __esm({
 function canvasMm(spec) {
   return [spec.trim_mm[0] + 2 * spec.bleed_mm, spec.trim_mm[1] + 2 * spec.bleed_mm];
 }
-var SubjectSlot, TextSlot, Slot, BaseSpec, TemplateSpec;
+var SubjectSlot, TextSlot, ArtSlot, Slot, BaseSpec, TemplateSpec;
 var init_spec = __esm({
   "src/template/spec.ts"() {
     "use strict";
@@ -28650,23 +28650,43 @@ var init_spec = __esm({
       /** Placeholder used for test renders and previews. */
       sample: external_exports.string().optional()
     });
-    Slot = external_exports.discriminatedUnion("type", [SubjectSlot, TextSlot]);
+    ArtSlot = external_exports.object({
+      type: external_exports.literal("art"),
+      /** Key in the order item's art map, e.g. "backdrop". */
+      field: external_exports.string(),
+      fit: external_exports.enum(["contain", "cover"]).default("cover"),
+      align: external_exports.enum(["center", "top", "bottom"]).default("center"),
+      allow_bleed: external_exports.boolean().default(true),
+      /** What the artwork should be, used when generating it, e.g. "soft watercolour confetti border, clear centre for the pet". */
+      brief: external_exports.string().default(""),
+      /** Image in the template folder used for previews and when an order has no art of its own. */
+      sample: external_exports.string().optional(),
+      /** Leave blank if the order has no art and there's no sample. */
+      optional: external_exports.boolean().default(false)
+    });
+    Slot = external_exports.discriminatedUnion("type", [SubjectSlot, TextSlot, ArtSlot]);
     BaseSpec = external_exports.object({
       kind: external_exports.string(),
       label: external_exports.string(),
       trim_mm: external_exports.tuple([external_exports.number().positive(), external_exports.number().positive()]),
       bleed_mm: external_exports.number().min(0),
       safe_mm: external_exports.number().min(0),
-      cut: external_exports.enum(["juliet", "guillotine"]),
-      /** Juliet: white border added around the shape for Leonardo to trace. */
+      /** contour: cut around the shape (transparent PNG with a border). straight: cut on straight lines (PDF with bleed and crop marks). */
+      cut: external_exports.enum(["contour", "straight"]),
+      /** contour: solid border added around the shape so the cut line is smooth. */
       border_mm: external_exports.number().min(0).default(0),
+      border_color: external_exports.string().default("#ffffff"),
       border_smooth_mm: external_exports.number().min(0).default(1.5),
       /** sticker-sheet: one sticker per subject, `quantity` copies of each. */
       repeat: external_exports.enum(["per-item", "per-subject"]).default("per-item"),
+      /** pack: pieces are packed onto pages. page: the design is already a whole page (a sheet designed in Figma). */
+      layout: external_exports.enum(["pack", "page"]).default("pack"),
+      /** Fill subject slots by going round the item's pets again (slot 4 with 3 pets gets the first pet). */
+      cycle_subjects: external_exports.boolean().default(false),
       sides: external_exports.array(external_exports.object({ id: external_exports.string(), file: external_exports.string(), label: external_exports.string().optional() })).min(1),
       fold: external_exports.object({ axis: external_exports.enum(["x", "y"]), at_mm: external_exports.number() }).optional(),
       duplex: external_exports.enum(["long-edge", "short-edge"]).optional(),
-      default_paper: external_exports.string().optional(),
+      default_page: external_exports.string().optional(),
       notes: external_exports.string().optional()
     });
     TemplateSpec = BaseSpec.extend({
@@ -28677,6 +28697,16 @@ var init_spec = __esm({
       /** Style preset used for the pets on this template, if it has a usual one. */
       style: external_exports.string().optional(),
       slots: external_exports.record(external_exports.string().regex(/^slot-[a-z0-9-]+$/), Slot),
+      /** SVG units per millimetre. 1 for templates drawn in mm; Figma frames keep their own pixel units. */
+      units_per_mm: external_exports.number().positive().default(1),
+      /** Where the design came from in Figma, so it can be pulled again after a change. */
+      figma: external_exports.object({
+        file_key: external_exports.string(),
+        nodes: external_exports.record(external_exports.string(), external_exports.string()),
+        file_name: external_exports.string().optional(),
+        last_modified: external_exports.string().optional(),
+        imported_at: external_exports.string().optional()
+      }).optional(),
       created_at: external_exports.string().optional(),
       change_note: external_exports.string().optional()
     });
@@ -30877,6 +30907,32 @@ var require_png = __commonJS({
 });
 
 // src/raster/image.ts
+var image_exports = {};
+__export(image_exports, {
+  MM_PER_INCH: () => MM_PER_INCH,
+  addBorder: () => addBorder,
+  alphaBBox: () => alphaBBox,
+  blank: () => blank,
+  crop: () => crop,
+  dataUri: () => dataUri,
+  decodeImage: () => decodeImage,
+  distanceTo: () => distanceTo,
+  edgeIsClear: () => edgeIsClear,
+  encodePng: () => encodePng,
+  hasTransparency: () => hasTransparency,
+  mmToPx: () => mmToPx,
+  pngDpi: () => pngDpi,
+  pxToMm: () => pxToMm,
+  readImage: () => readImage,
+  readPngRaw: () => readPngRaw,
+  removePlainBackground: () => removePlainBackground,
+  resize: () => resize,
+  sniffKind: () => sniffKind,
+  sniffSize: () => sniffSize,
+  toReadableImage: () => toReadableImage,
+  trimToContent: () => trimToContent,
+  writePng: () => writePng
+});
 import fs7 from "node:fs";
 import os3 from "node:os";
 import path7 from "node:path";
@@ -31314,17 +31370,17 @@ var require_visit = __commonJS({
     visit.BREAK = BREAK;
     visit.SKIP = SKIP;
     visit.REMOVE = REMOVE;
-    function visit_(key, node, visitor, path20) {
-      const ctrl = callVisitor(key, node, visitor, path20);
+    function visit_(key, node, visitor, path22) {
+      const ctrl = callVisitor(key, node, visitor, path22);
       if (identity.isNode(ctrl) || identity.isPair(ctrl)) {
-        replaceNode(key, path20, ctrl);
-        return visit_(key, ctrl, visitor, path20);
+        replaceNode(key, path22, ctrl);
+        return visit_(key, ctrl, visitor, path22);
       }
       if (typeof ctrl !== "symbol") {
         if (identity.isCollection(node)) {
-          path20 = Object.freeze(path20.concat(node));
+          path22 = Object.freeze(path22.concat(node));
           for (let i = 0; i < node.items.length; ++i) {
-            const ci = visit_(i, node.items[i], visitor, path20);
+            const ci = visit_(i, node.items[i], visitor, path22);
             if (typeof ci === "number")
               i = ci - 1;
             else if (ci === BREAK)
@@ -31335,13 +31391,13 @@ var require_visit = __commonJS({
             }
           }
         } else if (identity.isPair(node)) {
-          path20 = Object.freeze(path20.concat(node));
-          const ck = visit_("key", node.key, visitor, path20);
+          path22 = Object.freeze(path22.concat(node));
+          const ck = visit_("key", node.key, visitor, path22);
           if (ck === BREAK)
             return BREAK;
           else if (ck === REMOVE)
             node.key = null;
-          const cv = visit_("value", node.value, visitor, path20);
+          const cv = visit_("value", node.value, visitor, path22);
           if (cv === BREAK)
             return BREAK;
           else if (cv === REMOVE)
@@ -31362,17 +31418,17 @@ var require_visit = __commonJS({
     visitAsync.BREAK = BREAK;
     visitAsync.SKIP = SKIP;
     visitAsync.REMOVE = REMOVE;
-    async function visitAsync_(key, node, visitor, path20) {
-      const ctrl = await callVisitor(key, node, visitor, path20);
+    async function visitAsync_(key, node, visitor, path22) {
+      const ctrl = await callVisitor(key, node, visitor, path22);
       if (identity.isNode(ctrl) || identity.isPair(ctrl)) {
-        replaceNode(key, path20, ctrl);
-        return visitAsync_(key, ctrl, visitor, path20);
+        replaceNode(key, path22, ctrl);
+        return visitAsync_(key, ctrl, visitor, path22);
       }
       if (typeof ctrl !== "symbol") {
         if (identity.isCollection(node)) {
-          path20 = Object.freeze(path20.concat(node));
+          path22 = Object.freeze(path22.concat(node));
           for (let i = 0; i < node.items.length; ++i) {
-            const ci = await visitAsync_(i, node.items[i], visitor, path20);
+            const ci = await visitAsync_(i, node.items[i], visitor, path22);
             if (typeof ci === "number")
               i = ci - 1;
             else if (ci === BREAK)
@@ -31383,13 +31439,13 @@ var require_visit = __commonJS({
             }
           }
         } else if (identity.isPair(node)) {
-          path20 = Object.freeze(path20.concat(node));
-          const ck = await visitAsync_("key", node.key, visitor, path20);
+          path22 = Object.freeze(path22.concat(node));
+          const ck = await visitAsync_("key", node.key, visitor, path22);
           if (ck === BREAK)
             return BREAK;
           else if (ck === REMOVE)
             node.key = null;
-          const cv = await visitAsync_("value", node.value, visitor, path20);
+          const cv = await visitAsync_("value", node.value, visitor, path22);
           if (cv === BREAK)
             return BREAK;
           else if (cv === REMOVE)
@@ -31416,23 +31472,23 @@ var require_visit = __commonJS({
       }
       return visitor;
     }
-    function callVisitor(key, node, visitor, path20) {
+    function callVisitor(key, node, visitor, path22) {
       if (typeof visitor === "function")
-        return visitor(key, node, path20);
+        return visitor(key, node, path22);
       if (identity.isMap(node))
-        return visitor.Map?.(key, node, path20);
+        return visitor.Map?.(key, node, path22);
       if (identity.isSeq(node))
-        return visitor.Seq?.(key, node, path20);
+        return visitor.Seq?.(key, node, path22);
       if (identity.isPair(node))
-        return visitor.Pair?.(key, node, path20);
+        return visitor.Pair?.(key, node, path22);
       if (identity.isScalar(node))
-        return visitor.Scalar?.(key, node, path20);
+        return visitor.Scalar?.(key, node, path22);
       if (identity.isAlias(node))
-        return visitor.Alias?.(key, node, path20);
+        return visitor.Alias?.(key, node, path22);
       return void 0;
     }
-    function replaceNode(key, path20, node) {
-      const parent = path20[path20.length - 1];
+    function replaceNode(key, path22, node) {
+      const parent = path22[path22.length - 1];
       if (identity.isCollection(parent)) {
         parent.items[key] = node;
       } else if (identity.isPair(parent)) {
@@ -32044,10 +32100,10 @@ var require_Collection = __commonJS({
     var createNode = require_createNode();
     var identity = require_identity();
     var Node = require_Node();
-    function collectionFromPath(schema, path20, value) {
+    function collectionFromPath(schema, path22, value) {
       let v = value;
-      for (let i = path20.length - 1; i >= 0; --i) {
-        const k = path20[i];
+      for (let i = path22.length - 1; i >= 0; --i) {
+        const k = path22[i];
         if (typeof k === "number" && Number.isInteger(k) && k >= 0) {
           const a = [];
           a[k] = v;
@@ -32066,7 +32122,7 @@ var require_Collection = __commonJS({
         sourceObjects: /* @__PURE__ */ new Map()
       });
     }
-    var isEmptyPath = (path20) => path20 == null || typeof path20 === "object" && !!path20[Symbol.iterator]().next().done;
+    var isEmptyPath = (path22) => path22 == null || typeof path22 === "object" && !!path22[Symbol.iterator]().next().done;
     var Collection = class extends Node.NodeBase {
       constructor(type, schema) {
         super(type);
@@ -32096,11 +32152,11 @@ var require_Collection = __commonJS({
        * be a Pair instance or a `{ key, value }` object, which may not have a key
        * that already exists in the map.
        */
-      addIn(path20, value) {
-        if (isEmptyPath(path20))
+      addIn(path22, value) {
+        if (isEmptyPath(path22))
           this.add(value);
         else {
-          const [key, ...rest] = path20;
+          const [key, ...rest] = path22;
           const node = this.get(key, true);
           if (identity.isCollection(node))
             node.addIn(rest, value);
@@ -32114,8 +32170,8 @@ var require_Collection = __commonJS({
        * Removes a value from the collection.
        * @returns `true` if the item was found and removed.
        */
-      deleteIn(path20) {
-        const [key, ...rest] = path20;
+      deleteIn(path22) {
+        const [key, ...rest] = path22;
         if (rest.length === 0)
           return this.delete(key);
         const node = this.get(key, true);
@@ -32129,8 +32185,8 @@ var require_Collection = __commonJS({
        * scalar values from their surrounding node; to disable set `keepScalar` to
        * `true` (collections are always returned intact).
        */
-      getIn(path20, keepScalar) {
-        const [key, ...rest] = path20;
+      getIn(path22, keepScalar) {
+        const [key, ...rest] = path22;
         const node = this.get(key, true);
         if (rest.length === 0)
           return !keepScalar && identity.isScalar(node) ? node.value : node;
@@ -32148,8 +32204,8 @@ var require_Collection = __commonJS({
       /**
        * Checks if the collection includes a value with the key `key`.
        */
-      hasIn(path20) {
-        const [key, ...rest] = path20;
+      hasIn(path22) {
+        const [key, ...rest] = path22;
         if (rest.length === 0)
           return this.has(key);
         const node = this.get(key, true);
@@ -32159,8 +32215,8 @@ var require_Collection = __commonJS({
        * Sets a value in this collection. For `!!set`, `value` needs to be a
        * boolean to add/remove the item from the set.
        */
-      setIn(path20, value) {
-        const [key, ...rest] = path20;
+      setIn(path22, value) {
+        const [key, ...rest] = path22;
         if (rest.length === 0) {
           this.set(key, value);
         } else {
@@ -34675,9 +34731,9 @@ var require_Document = __commonJS({
           this.contents.add(value);
       }
       /** Adds a value to the document. */
-      addIn(path20, value) {
+      addIn(path22, value) {
         if (assertCollection(this.contents))
-          this.contents.addIn(path20, value);
+          this.contents.addIn(path22, value);
       }
       /**
        * Create a new `Alias` node, ensuring that the target `node` has the required anchor.
@@ -34752,14 +34808,14 @@ var require_Document = __commonJS({
        * Removes a value from the document.
        * @returns `true` if the item was found and removed.
        */
-      deleteIn(path20) {
-        if (Collection.isEmptyPath(path20)) {
+      deleteIn(path22) {
+        if (Collection.isEmptyPath(path22)) {
           if (this.contents == null)
             return false;
           this.contents = null;
           return true;
         }
-        return assertCollection(this.contents) ? this.contents.deleteIn(path20) : false;
+        return assertCollection(this.contents) ? this.contents.deleteIn(path22) : false;
       }
       /**
        * Returns item at `key`, or `undefined` if not found. By default unwraps
@@ -34774,10 +34830,10 @@ var require_Document = __commonJS({
        * scalar values from their surrounding node; to disable set `keepScalar` to
        * `true` (collections are always returned intact).
        */
-      getIn(path20, keepScalar) {
-        if (Collection.isEmptyPath(path20))
+      getIn(path22, keepScalar) {
+        if (Collection.isEmptyPath(path22))
           return !keepScalar && identity.isScalar(this.contents) ? this.contents.value : this.contents;
-        return identity.isCollection(this.contents) ? this.contents.getIn(path20, keepScalar) : void 0;
+        return identity.isCollection(this.contents) ? this.contents.getIn(path22, keepScalar) : void 0;
       }
       /**
        * Checks if the document includes a value with the key `key`.
@@ -34788,10 +34844,10 @@ var require_Document = __commonJS({
       /**
        * Checks if the document includes a value at `path`.
        */
-      hasIn(path20) {
-        if (Collection.isEmptyPath(path20))
+      hasIn(path22) {
+        if (Collection.isEmptyPath(path22))
           return this.contents !== void 0;
-        return identity.isCollection(this.contents) ? this.contents.hasIn(path20) : false;
+        return identity.isCollection(this.contents) ? this.contents.hasIn(path22) : false;
       }
       /**
        * Sets a value in this document. For `!!set`, `value` needs to be a
@@ -34808,13 +34864,13 @@ var require_Document = __commonJS({
        * Sets a value in this document. For `!!set`, `value` needs to be a
        * boolean to add/remove the item from the set.
        */
-      setIn(path20, value) {
-        if (Collection.isEmptyPath(path20)) {
+      setIn(path22, value) {
+        if (Collection.isEmptyPath(path22)) {
           this.contents = value;
         } else if (this.contents == null) {
-          this.contents = Collection.collectionFromPath(this.schema, Array.from(path20), value);
+          this.contents = Collection.collectionFromPath(this.schema, Array.from(path22), value);
         } else if (assertCollection(this.contents)) {
-          this.contents.setIn(path20, value);
+          this.contents.setIn(path22, value);
         }
       }
       /**
@@ -36775,9 +36831,9 @@ var require_cst_visit = __commonJS({
     visit.BREAK = BREAK;
     visit.SKIP = SKIP;
     visit.REMOVE = REMOVE;
-    visit.itemAtPath = (cst, path20) => {
+    visit.itemAtPath = (cst, path22) => {
       let item = cst;
-      for (const [field, index] of path20) {
+      for (const [field, index] of path22) {
         const tok = item?.[field];
         if (tok && "items" in tok) {
           item = tok.items[index];
@@ -36786,23 +36842,23 @@ var require_cst_visit = __commonJS({
       }
       return item;
     };
-    visit.parentCollection = (cst, path20) => {
-      const parent = visit.itemAtPath(cst, path20.slice(0, -1));
-      const field = path20[path20.length - 1][0];
+    visit.parentCollection = (cst, path22) => {
+      const parent = visit.itemAtPath(cst, path22.slice(0, -1));
+      const field = path22[path22.length - 1][0];
       const coll = parent?.[field];
       if (coll && "items" in coll)
         return coll;
       throw new Error("Parent collection not found");
     };
-    function _visit(path20, item, visitor) {
-      let ctrl = visitor(item, path20);
+    function _visit(path22, item, visitor) {
+      let ctrl = visitor(item, path22);
       if (typeof ctrl === "symbol")
         return ctrl;
       for (const field of ["key", "value"]) {
         const token = item[field];
         if (token && "items" in token) {
           for (let i = 0; i < token.items.length; ++i) {
-            const ci = _visit(Object.freeze(path20.concat([[field, i]])), token.items[i], visitor);
+            const ci = _visit(Object.freeze(path22.concat([[field, i]])), token.items[i], visitor);
             if (typeof ci === "number")
               i = ci - 1;
             else if (ci === BREAK)
@@ -36813,10 +36869,10 @@ var require_cst_visit = __commonJS({
             }
           }
           if (typeof ctrl === "function" && field === "key")
-            ctrl = ctrl(item, path20);
+            ctrl = ctrl(item, path22);
         }
       }
-      return typeof ctrl === "function" ? ctrl(item, path20) : ctrl;
+      return typeof ctrl === "function" ? ctrl(item, path22) : ctrl;
     }
     exports.visit = visit;
   }
@@ -38118,14 +38174,14 @@ var require_parser2 = __commonJS({
             case "scalar":
             case "single-quoted-scalar":
             case "double-quoted-scalar": {
-              const fs20 = this.flowScalar(this.type);
+              const fs22 = this.flowScalar(this.type);
               if (atNextItem || it.value) {
-                map.items.push({ start, key: fs20, sep: [] });
+                map.items.push({ start, key: fs22, sep: [] });
                 this.onKeyLine = true;
               } else if (it.sep) {
-                this.stack.push(fs20);
+                this.stack.push(fs22);
               } else {
-                Object.assign(it, { key: fs20, sep: [] });
+                Object.assign(it, { key: fs22, sep: [] });
                 this.onKeyLine = true;
               }
               return;
@@ -38253,13 +38309,13 @@ var require_parser2 = __commonJS({
             case "scalar":
             case "single-quoted-scalar":
             case "double-quoted-scalar": {
-              const fs20 = this.flowScalar(this.type);
+              const fs22 = this.flowScalar(this.type);
               if (!it || it.value)
-                fc.items.push({ start: [], key: fs20, sep: [] });
+                fc.items.push({ start: [], key: fs22, sep: [] });
               else if (it.sep)
-                this.stack.push(fs20);
+                this.stack.push(fs22);
               else
-                Object.assign(it, { key: fs20, sep: [] });
+                Object.assign(it, { key: fs22, sep: [] });
               return;
             }
             case "flow-map-end":
@@ -38576,33 +38632,41 @@ __export(compose_exports, {
   renderSide: () => renderSide,
   sampleValues: () => sampleValues
 });
-import fs12 from "node:fs";
-import path12 from "node:path";
+import fs13 from "node:fs";
+import path13 from "node:path";
 function placeholderPet() {
-  return fs12.readFileSync(path12.join(pluginRoot(), "assets", "placeholder-pet.png"));
+  return fs13.readFileSync(path13.join(pluginRoot(), "assets", "placeholder-pet.png"));
+}
+function sampleArt(t, slot) {
+  if (!slot.sample) return void 0;
+  return fs13.readFileSync(within(t.dir, slot.sample));
 }
 function sampleValues(t, pet) {
   const img = pet ?? placeholderPet();
   const maxSubject = Math.max(0, ...Object.values(t.spec.slots).filter((s) => s.type === "subject").map((s) => s.subject));
   const text2 = {};
-  for (const s of Object.values(t.spec.slots)) if (s.type === "text") text2[s.field] = s.sample ?? `[${s.field}]`;
-  return { subjects: Array.from({ length: maxSubject + 1 }, () => img), text: text2 };
+  const art = {};
+  for (const s of Object.values(t.spec.slots)) {
+    if (s.type === "text") text2[s.field] = s.sample ?? `[${s.field}]`;
+    if (s.type === "art" && !s.sample) art[s.field] = fs13.readFileSync(path13.join(pluginRoot(), "assets", "placeholder-art.png"));
+  }
+  return { subjects: Array.from({ length: maxSubject + 1 }, () => img), text: text2, art };
 }
 function inlineAssets(svg, dir) {
   return svg.replace(/((?:xlink:)?href\s*=\s*)(["'])([^"'#][^"']*)\2/g, (all, attr, q, href) => {
     if (href.startsWith("data:") || /^[a-z]+:/i.test(href)) return all;
     const file = within(dir, href);
-    return `${attr}${q}${dataUri(fs12.readFileSync(file))}${q}`;
+    return `${attr}${q}${dataUri(fs13.readFileSync(file))}${q}`;
   });
 }
-function subjectMarkup(id, slot, box, img) {
+function subjectMarkup(id, slot, box, img, upm) {
   const { width: iw, height: ih } = sniffSize(img);
   const scale = slot.fit === "cover" ? Math.max(box.width / iw, box.height / ih) : Math.min(box.width / iw, box.height / ih);
   const w = iw * scale;
   const h = ih * scale;
   const x = box.x + (box.width - w) / 2;
   const y = slot.align === "top" ? box.y : slot.align === "bottom" ? box.y + box.height - h : box.y + (box.height - h) / 2;
-  const dpi = Math.round(iw / (w / 25.4));
+  const dpi = Math.round(iw / (w / upm / 25.4));
   const image = `<image x="${x.toFixed(3)}" y="${y.toFixed(3)}" width="${w.toFixed(3)}" height="${h.toFixed(3)}" preserveAspectRatio="none" xlink:href="${dataUri(img)}"/>`;
   if (slot.fit === "cover") {
     const clip2 = `${id}-clip`;
@@ -38613,10 +38677,12 @@ function subjectMarkup(id, slot, box, img) {
   }
   return { markup: `<g id="${id}">${image}</g>`, dpi };
 }
-function textMarkup(id, slot, box, value, fonts2) {
+function textMarkup(id, slot, box, value, fonts2, upm) {
   const face = fonts2.find(slot.font, slot.font_style);
-  const res = layoutText(face.font, value, box, slot);
-  return { markup: `<g id="${id}"><path fill="${escapeXml(slot.color)}" d="${res.d}"/></g>`, res };
+  const mmBox = { x: box.x / upm, y: box.y / upm, width: box.width / upm, height: box.height / upm };
+  const res = layoutText(face.font, value, mmBox, slot);
+  const t = upm === 1 ? "" : ` transform="scale(${upm})"`;
+  return { markup: `<g id="${id}"><path${t} fill="${escapeXml(slot.color)}" d="${res.d}"/></g>`, res };
 }
 function guidesMarkup(t, svg, opts = {}) {
   const [cw, ch] = canvasMm(t.spec);
@@ -38638,13 +38704,15 @@ function guidesMarkup(t, svg, opts = {}) {
   if (opts.slots) {
     for (const id of Object.keys(t.spec.slots)) {
       try {
-        const box = slotBox(svg, id);
+        const raw = slotBox(svg, id);
+        const box = { x: raw.x / t.spec.units_per_mm, y: raw.y / t.spec.units_per_mm, width: raw.width / t.spec.units_per_mm, height: raw.height / t.spec.units_per_mm };
         parts.push(`<rect x="${box.x}" y="${box.y}" width="${box.width}" height="${box.height}" fill="none" stroke="#8b8d98" stroke-width="${sw}" stroke-dasharray="${sw} ${sw * 2}"/>`);
       } catch {
       }
     }
   }
-  return `<g id="__guides">${parts.join("")}</g>`;
+  const u = t.spec.units_per_mm;
+  return `<g id="__guides"${u === 1 ? "" : ` transform="scale(${u})"`}>${parts.join("")}</g>`;
 }
 function fillSide(t, sideId, values, fonts2, opts = {}) {
   const source = t.svgs[sideId];
@@ -38655,12 +38723,25 @@ function fillSide(t, sideId, values, fonts2, opts = {}) {
   for (const [id, slot] of Object.entries(t.spec.slots)) {
     if (!new RegExp(`\\bid\\s*=\\s*["']${id}["']`).test(original)) continue;
     const box = slotBox(original, id);
+    const upm = t.spec.units_per_mm;
     if (slot.type === "subject") {
-      const img = values.subjects[slot.subject];
-      if (!img) throw new Error(`${id} needs subject #${slot.subject + 1}, but the item has ${values.subjects.length}`);
-      const { markup, dpi } = subjectMarkup(id, slot, box, img);
+      const n = values.subjects.length;
+      const img = t.spec.cycle_subjects && n ? values.subjects[slot.subject % n] : values.subjects[slot.subject];
+      if (!img) throw new Error(`${id} needs subject #${slot.subject + 1}, but the item has ${n}`);
+      const { markup, dpi } = subjectMarkup(id, slot, box, img, upm);
       svg = replaceElement(svg, id, markup);
       slots.push({ slot: id, side: sideId, type: "subject", effective_dpi: dpi });
+    } else if (slot.type === "art") {
+      const img = values.art?.[slot.field] ?? sampleArt(t, slot);
+      if (!img) {
+        if (!slot.optional) throw new Error(`${id} needs artwork "${slot.field}"; make it with the design-art skill`);
+        svg = replaceElement(svg, id, `<g id="${id}"/>`);
+        slots.push({ slot: id, side: sideId, type: "art", empty: true });
+        continue;
+      }
+      const { markup, dpi } = subjectMarkup(id, slot, box, img, upm);
+      svg = replaceElement(svg, id, markup);
+      slots.push({ slot: id, side: sideId, type: "art", effective_dpi: dpi });
     } else {
       const value = values.text[slot.field];
       if (!value || !value.trim()) {
@@ -38669,7 +38750,7 @@ function fillSide(t, sideId, values, fonts2, opts = {}) {
         slots.push({ slot: id, side: sideId, type: "text", empty: true });
         continue;
       }
-      const { markup, res } = textMarkup(id, slot, box, value, fonts2);
+      const { markup, res } = textMarkup(id, slot, box, value, fonts2, upm);
       svg = replaceElement(svg, id, markup);
       slots.push({ slot: id, side: sideId, type: "text", size_pt: res.size_pt, lines: res.lines, overflow: res.overflow, font: `${slot.font} ${slot.font_style}` });
     }
@@ -38680,15 +38761,22 @@ function fillSide(t, sideId, values, fonts2, opts = {}) {
   if (opts.guides) svg = appendToRoot(svg, guidesMarkup(t, original, { slots: true }));
   return { svg, slots };
 }
+function hexColor(hex2) {
+  const m = /^#?([0-9a-f]{6})$/i.exec(hex2.trim());
+  if (!m) return [255, 255, 255];
+  const n = parseInt(m[1], 16);
+  return [n >> 16 & 255, n >> 8 & 255, n & 255];
+}
 async function renderSide(t, sideId, values, fonts2, dpi, opts = {}) {
   const { svg, slots } = fillSide(t, sideId, values, fonts2, opts);
   const [cw, ch] = canvasMm(t.spec);
   const pw = mmToPx(cw, dpi);
   let image = await renderSvg(setPixelSize(svg, pw, mmToPx(ch, dpi)), { width: pw, fontBuffers: fonts2.buffers() });
   let size = [cw, ch];
-  if (t.spec.cut === "juliet" && t.spec.border_mm > 0 && !opts.noBorder) {
-    image = addBorder(image, t.spec.border_mm / 25.4 * dpi, t.spec.border_smooth_mm / 25.4 * dpi);
-    const box = alphaBBox(image, 0);
+  if (t.spec.cut === "contour" && t.spec.border_mm > 0 && !opts.noBorder) {
+    image = addBorder(image, t.spec.border_mm / 25.4 * dpi, t.spec.border_smooth_mm / 25.4 * dpi, hexColor(t.spec.border_color));
+    const box = t.spec.layout === "page" ? null : alphaBBox(image, 0);
+    if (t.spec.layout === "page") image = crop(image, Math.round((image.width - mmToPx(cw, dpi)) / 2), Math.round((image.height - mmToPx(ch, dpi)) / 2), mmToPx(cw, dpi), mmToPx(ch, dpi));
     if (box) {
       const m = Math.max(3, Math.round(0.5 / 25.4 * dpi));
       image = crop(image, box.x - m, box.y - m, box.width + 2 * m, box.height + 2 * m);
@@ -39126,8 +39214,8 @@ var require_strings = __commonJS({
     exports.charFromCode = function(code) {
       return String.fromCharCode(code);
     };
-    exports.charFromHexCode = function(hex) {
-      return exports.charFromCode(parseInt(hex, 16));
+    exports.charFromHexCode = function(hex2) {
+      return exports.charFromCode(parseInt(hex2, 16));
     };
     exports.padStart = function(value, length, padChar) {
       var padding = "";
@@ -45339,8 +45427,8 @@ var require_PDFName = __commonJS({
     var Irregular_1 = require_Irregular();
     var utils_1 = require_utils3();
     var decodeName = function(name2) {
-      return name2.replace(/#([\dABCDEF]{2})/g, function(_, hex) {
-        return utils_1.charFromHexCode(hex);
+      return name2.replace(/#([\dABCDEF]{2})/g, function(_, hex2) {
+        return utils_1.charFromHexCode(hex2);
       });
     };
     var isRegularChar = function(charCode) {
@@ -45368,7 +45456,7 @@ var require_PDFName = __commonJS({
         }
         PDFName2.prototype.asBytes = function() {
           var bytes = [];
-          var hex = "";
+          var hex2 = "";
           var escaped = false;
           var pushByte = function(byte2) {
             if (byte2 !== void 0)
@@ -45386,10 +45474,10 @@ var require_PDFName = __commonJS({
                 pushByte(byte);
             } else {
               if (byte >= CharCodes_1.default.Zero && byte <= CharCodes_1.default.Nine || byte >= CharCodes_1.default.a && byte <= CharCodes_1.default.f || byte >= CharCodes_1.default.A && byte <= CharCodes_1.default.F) {
-                hex += char;
-                if (hex.length === 2 || !(nextChar >= "0" && nextChar <= "9" || nextChar >= "a" && nextChar <= "f" || nextChar >= "A" && nextChar <= "F")) {
-                  pushByte(parseInt(hex, 16));
-                  hex = "";
+                hex2 += char;
+                if (hex2.length === 2 || !(nextChar >= "0" && nextChar <= "9" || nextChar >= "a" && nextChar <= "f" || nextChar >= "A" && nextChar <= "F")) {
+                  pushByte(parseInt(hex2, 16));
+                  hex2 = "";
                 }
               } else {
                 pushByte(byte);
@@ -47468,13 +47556,13 @@ var require_PDFHexString = __commonJS({
           return _this;
         }
         PDFHexString2.prototype.asBytes = function() {
-          var hex = this.value + (this.value.length % 2 === 1 ? "0" : "");
-          var hexLength = hex.length;
-          var bytes = new Uint8Array(hex.length / 2);
+          var hex2 = this.value + (this.value.length % 2 === 1 ? "0" : "");
+          var hexLength = hex2.length;
+          var bytes = new Uint8Array(hex2.length / 2);
           var hexOffset = 0;
           var bytesOffset = 0;
           while (hexOffset < hexLength) {
-            var byte = parseInt(hex.substring(hexOffset, hexOffset + 2), 16);
+            var byte = parseInt(hex2.substring(hexOffset, hexOffset + 2), 16);
             bytes[bytesOffset] = byte;
             hexOffset += 2;
             bytesOffset += 1;
@@ -47517,11 +47605,11 @@ var require_PDFHexString = __commonJS({
         };
         PDFHexString2.fromText = function(value) {
           var encoded = utils_1.utf16Encode(value);
-          var hex = "";
+          var hex2 = "";
           for (var idx = 0, len = encoded.length; idx < len; idx++) {
-            hex += utils_1.toHexStringOfMinLength(encoded[idx], 4);
+            hex2 += utils_1.toHexStringOfMinLength(encoded[idx], 4);
           }
-          return new PDFHexString2(hex);
+          return new PDFHexString2(hex2);
         };
         return PDFHexString2;
       })(PDFObject_1.default)
@@ -47665,8 +47753,8 @@ var require_CMap = __commonJS({
         var ls = unicode_1.lowSurrogate(codePoint);
         return "" + cmapHexString(hs) + cmapHexString(ls);
       }
-      var hex = utils_1.toHexString(codePoint);
-      var msg = "0x" + hex + " is not a valid UTF-8 or UTF-16 codepoint.";
+      var hex2 = utils_1.toHexString(codePoint);
+      var msg = "0x" + hex2 + " is not a valid UTF-8 or UTF-16 codepoint.";
       throw new Error(msg);
     };
   }
@@ -51521,8 +51609,8 @@ var require_PDFPageEmbedder = __commonJS({
     var PDFContentStream_1 = tslib_1.__importDefault(require_PDFContentStream());
     var CharCodes_1 = tslib_1.__importDefault(require_CharCodes());
     var utils_1 = require_utils3();
-    var fullPageBoundingBox = function(page) {
-      var mediaBox = page.MediaBox();
+    var fullPageBoundingBox = function(page2) {
+      var mediaBox = page2.MediaBox();
       var width = mediaBox.lookup(2, PDFNumber_1.default).asNumber() - mediaBox.lookup(0, PDFNumber_1.default).asNumber();
       var height = mediaBox.lookup(3, PDFNumber_1.default).asNumber() - mediaBox.lookup(1, PDFNumber_1.default).asNumber();
       return { left: 0, bottom: 0, right: width, top: height };
@@ -51533,18 +51621,18 @@ var require_PDFPageEmbedder = __commonJS({
     var PDFPageEmbedder = (
       /** @class */
       (function() {
-        function PDFPageEmbedder2(page, boundingBox, transformationMatrix) {
-          this.page = page;
-          var bb = boundingBox !== null && boundingBox !== void 0 ? boundingBox : fullPageBoundingBox(page);
+        function PDFPageEmbedder2(page2, boundingBox, transformationMatrix) {
+          this.page = page2;
+          var bb = boundingBox !== null && boundingBox !== void 0 ? boundingBox : fullPageBoundingBox(page2);
           this.width = bb.right - bb.left;
           this.height = bb.top - bb.bottom;
           this.boundingBox = bb;
           this.transformationMatrix = transformationMatrix !== null && transformationMatrix !== void 0 ? transformationMatrix : boundingBoxAdjustedMatrix(bb);
         }
-        PDFPageEmbedder2.for = function(page, boundingBox, transformationMatrix) {
+        PDFPageEmbedder2.for = function(page2, boundingBox, transformationMatrix) {
           return tslib_1.__awaiter(this, void 0, void 0, function() {
             return tslib_1.__generator(this, function(_a) {
-              return [2, new PDFPageEmbedder2(page, boundingBox, transformationMatrix)];
+              return [2, new PDFPageEmbedder2(page2, boundingBox, transformationMatrix)];
             });
           });
         };
@@ -52337,8 +52425,8 @@ var require_PDFWidgetAnnotation = __commonJS({
             return P;
           return void 0;
         };
-        PDFWidgetAnnotation2.prototype.setP = function(page) {
-          this.dict.set(PDFName_1.default.of("P"), page);
+        PDFWidgetAnnotation2.prototype.setP = function(page2) {
+          this.dict.set(PDFName_1.default.of("P"), page2);
         };
         PDFWidgetAnnotation2.prototype.setDefaultAppearance = function(appearance) {
           this.dict.set(PDFName_1.default.of("DA"), PDFString_1.default.of(appearance));
@@ -55346,14 +55434,14 @@ var require_svgPath = __commonJS({
       ["Z", 0],
       ["z", 0]
     ]);
-    var parse3 = function(path20) {
+    var parse3 = function(path22) {
       var cmd;
       var ret = [];
       var args = [];
       var curArg = "";
       var foundDecimal = false;
       var params = 0;
-      for (var _i = 0, path_1 = path20; _i < path_1.length; _i++) {
+      for (var _i = 0, path_1 = path22; _i < path_1.length; _i++) {
         var c = path_1[_i];
         if (parameters.has(c)) {
           params = parameters.get(c);
@@ -55667,8 +55755,8 @@ var require_svgPath = __commonJS({
       ];
       return result;
     };
-    exports.svgPathToOperators = function(path20) {
-      return apply(parse3(path20));
+    exports.svgPathToOperators = function(path22) {
+      return apply(parse3(path22));
     };
   }
 });
@@ -55851,7 +55939,7 @@ var require_operations = __commonJS({
         operators_1.popGraphicsState()
       ]).filter(Boolean);
     };
-    exports.drawSvgPath = function(path20, options) {
+    exports.drawSvgPath = function(path22, options) {
       var _a, _b, _c;
       return tslib_1.__spreadArrays([
         operators_1.pushGraphicsState(),
@@ -55865,7 +55953,7 @@ var require_operations = __commonJS({
         options.borderWidth && operators_1.setLineWidth(options.borderWidth),
         options.borderLineCap && operators_1.setLineCap(options.borderLineCap),
         operators_1.setDashPattern((_b = options.borderDashArray) !== null && _b !== void 0 ? _b : [], (_c = options.borderDashPhase) !== null && _c !== void 0 ? _c : 0)
-      ], svgPath_1.svgPathToOperators(path20), [
+      ], svgPath_1.svgPathToOperators(path22), [
         // prettier-ignore
         options.color && options.borderWidth ? operators_1.fillAndStroke() : options.color ? operators_1.fill() : options.borderColor ? operators_1.stroke() : operators_1.closePath(),
         operators_1.popGraphicsState()
@@ -57465,9 +57553,9 @@ var require_PDFCheckBox = __commonJS({
           var onValue = this.acroField.getOnValue();
           return !!onValue && onValue === this.acroField.getValue();
         };
-        PDFCheckBox2.prototype.addToPage = function(page, options) {
+        PDFCheckBox2.prototype.addToPage = function(page2, options) {
           var _a, _b, _c, _d, _e, _f;
-          utils_1.assertIs(page, "page", [[PDFPage_1.default, "PDFPage"]]);
+          utils_1.assertIs(page2, "page", [[PDFPage_1.default, "PDFPage"]]);
           PDFField_1.assertFieldAppearanceOptions(options);
           if (!options)
             options = {};
@@ -57490,13 +57578,13 @@ var require_PDFCheckBox = __commonJS({
             borderWidth: (_e = options.borderWidth) !== null && _e !== void 0 ? _e : 0,
             rotate: (_f = options.rotate) !== null && _f !== void 0 ? _f : rotations_1.degrees(0),
             hidden: options.hidden,
-            page: page.ref
+            page: page2.ref
           });
           var widgetRef = this.doc.context.register(widget.dict);
           this.acroField.addWidget(widgetRef);
           widget.setAppearanceState(core_1.PDFName.of("Off"));
           this.updateWidgetAppearance(widget, core_1.PDFName.of("Yes"));
-          page.node.addAnnot(widgetRef);
+          page2.node.addAnnot(widgetRef);
         };
         PDFCheckBox2.prototype.needsAppearancesUpdate = function() {
           var _a;
@@ -57686,9 +57774,9 @@ var require_PDFDropdown = __commonJS({
         PDFDropdown2.prototype.disableSelectOnClick = function() {
           this.acroField.setFlagTo(core_1.AcroChoiceFlags.CommitOnSelChange, false);
         };
-        PDFDropdown2.prototype.addToPage = function(page, options) {
+        PDFDropdown2.prototype.addToPage = function(page2, options) {
           var _a, _b, _c, _d, _e, _f, _g;
-          utils_1.assertIs(page, "page", [[PDFPage_1.default, "PDFPage"]]);
+          utils_1.assertIs(page2, "page", [[PDFPage_1.default, "PDFPage"]]);
           PDFField_1.assertFieldAppearanceOptions(options);
           if (!options)
             options = {};
@@ -57711,13 +57799,13 @@ var require_PDFDropdown = __commonJS({
             borderWidth: (_e = options.borderWidth) !== null && _e !== void 0 ? _e : 0,
             rotate: (_f = options.rotate) !== null && _f !== void 0 ? _f : rotations_1.degrees(0),
             hidden: options.hidden,
-            page: page.ref
+            page: page2.ref
           });
           var widgetRef = this.doc.context.register(widget.dict);
           this.acroField.addWidget(widgetRef);
           var font = (_g = options.font) !== null && _g !== void 0 ? _g : this.doc.getForm().getDefaultFont();
           this.updateWidgetAppearance(widget, font);
-          page.node.addAnnot(widgetRef);
+          page2.node.addAnnot(widgetRef);
         };
         PDFDropdown2.prototype.needsAppearancesUpdate = function() {
           var _a;
@@ -57882,9 +57970,9 @@ var require_PDFOptionList = __commonJS({
         PDFOptionList2.prototype.disableSelectOnClick = function() {
           this.acroField.setFlagTo(core_1.AcroChoiceFlags.CommitOnSelChange, false);
         };
-        PDFOptionList2.prototype.addToPage = function(page, options) {
+        PDFOptionList2.prototype.addToPage = function(page2, options) {
           var _a, _b, _c, _d, _e, _f, _g;
-          utils_1.assertIs(page, "page", [[PDFPage_1.default, "PDFPage"]]);
+          utils_1.assertIs(page2, "page", [[PDFPage_1.default, "PDFPage"]]);
           PDFField_1.assertFieldAppearanceOptions(options);
           if (!options)
             options = {};
@@ -57907,13 +57995,13 @@ var require_PDFOptionList = __commonJS({
             borderWidth: (_e = options.borderWidth) !== null && _e !== void 0 ? _e : 0,
             rotate: (_f = options.rotate) !== null && _f !== void 0 ? _f : rotations_1.degrees(0),
             hidden: options.hidden,
-            page: page.ref
+            page: page2.ref
           });
           var widgetRef = this.doc.context.register(widget.dict);
           this.acroField.addWidget(widgetRef);
           var font = (_g = options.font) !== null && _g !== void 0 ? _g : this.doc.getForm().getDefaultFont();
           this.updateWidgetAppearance(widget, font);
-          page.node.addAnnot(widgetRef);
+          page2.node.addAnnot(widgetRef);
         };
         PDFOptionList2.prototype.needsAppearancesUpdate = function() {
           var _a;
@@ -58055,10 +58143,10 @@ var require_PDFRadioGroup = __commonJS({
         PDFRadioGroup2.prototype.disableMutualExclusion = function() {
           this.acroField.setFlagTo(core_1.AcroButtonFlags.RadiosInUnison, true);
         };
-        PDFRadioGroup2.prototype.addOptionToPage = function(option, page, options) {
+        PDFRadioGroup2.prototype.addOptionToPage = function(option, page2, options) {
           var _a, _b, _c, _d, _e, _f, _g, _h, _j;
           utils_1.assertIs(option, "option", ["string"]);
-          utils_1.assertIs(page, "page", [[PDFPage_1.default, "PDFPage"]]);
+          utils_1.assertIs(page2, "page", [[PDFPage_1.default, "PDFPage"]]);
           PDFField_1.assertFieldAppearanceOptions(options);
           var widget = this.createWidget({
             x: (_a = options === null || options === void 0 ? void 0 : options.x) !== null && _a !== void 0 ? _a : 0,
@@ -58071,13 +58159,13 @@ var require_PDFRadioGroup = __commonJS({
             borderWidth: (_h = options === null || options === void 0 ? void 0 : options.borderWidth) !== null && _h !== void 0 ? _h : 1,
             rotate: (_j = options === null || options === void 0 ? void 0 : options.rotate) !== null && _j !== void 0 ? _j : rotations_1.degrees(0),
             hidden: options === null || options === void 0 ? void 0 : options.hidden,
-            page: page.ref
+            page: page2.ref
           });
           var widgetRef = this.doc.context.register(widget.dict);
           var apStateValue = this.acroField.addWidgetWithOpt(widgetRef, core_1.PDFHexString.fromText(option), !this.isMutuallyExclusive());
           widget.setAppearanceState(core_1.PDFName.of("Off"));
           this.updateWidgetAppearance(widget, apStateValue);
-          page.node.addAnnot(widgetRef);
+          page2.node.addAnnot(widgetRef);
         };
         PDFRadioGroup2.prototype.needsAppearancesUpdate = function() {
           var _a;
@@ -58323,9 +58411,9 @@ var require_PDFTextField = __commonJS({
         PDFTextField2.prototype.disableRichFormatting = function() {
           this.acroField.setFlagTo(core_1.AcroTextFlags.RichText, false);
         };
-        PDFTextField2.prototype.addToPage = function(page, options) {
+        PDFTextField2.prototype.addToPage = function(page2, options) {
           var _a, _b, _c, _d, _e, _f, _g;
-          utils_1.assertIs(page, "page", [[PDFPage_1.default, "PDFPage"]]);
+          utils_1.assertIs(page2, "page", [[PDFPage_1.default, "PDFPage"]]);
           PDFField_1.assertFieldAppearanceOptions(options);
           if (!options)
             options = {};
@@ -58348,13 +58436,13 @@ var require_PDFTextField = __commonJS({
             borderWidth: (_e = options.borderWidth) !== null && _e !== void 0 ? _e : 0,
             rotate: (_f = options.rotate) !== null && _f !== void 0 ? _f : rotations_1.degrees(0),
             hidden: options.hidden,
-            page: page.ref
+            page: page2.ref
           });
           var widgetRef = this.doc.context.register(widget.dict);
           this.acroField.addWidget(widgetRef);
           var font = (_g = options.font) !== null && _g !== void 0 ? _g : this.doc.getForm().getDefaultFont();
           this.updateWidgetAppearance(widget, font);
-          page.node.addAnnot(widgetRef);
+          page2.node.addAnnot(widgetRef);
         };
         PDFTextField2.prototype.needsAppearancesUpdate = function() {
           var _a;
@@ -58610,9 +58698,9 @@ var require_PDFForm = __commonJS({
             var widgets = field.acroField.getWidgets();
             for (var j = 0, lenWidgets = widgets.length; j < lenWidgets; j++) {
               var widget = widgets[j];
-              var page = this.findWidgetPage(widget);
+              var page2 = this.findWidgetPage(widget);
               var widgetRef = this.findWidgetAppearanceRef(field, widget);
-              var xObjectKey = page.node.newXObject("FlatWidget", widgetRef);
+              var xObjectKey = page2.node.newXObject("FlatWidget", widgetRef);
               var rectangle2 = widget.getRectangle();
               var operators = tslib_1.__spreadArrays([
                 operators_1.pushGraphicsState(),
@@ -58621,7 +58709,7 @@ var require_PDFForm = __commonJS({
                 operators_1.drawObject(xObjectKey),
                 operators_1.popGraphicsState()
               ]).filter(Boolean);
-              page.pushOperators.apply(page, operators);
+              page2.pushOperators.apply(page2, operators);
             }
             this.removeField(field);
           }
@@ -58632,12 +58720,12 @@ var require_PDFForm = __commonJS({
           for (var i = 0, len = widgets.length; i < len; i++) {
             var widget = widgets[i];
             var widgetRef = this.findWidgetAppearanceRef(field, widget);
-            var page = this.findWidgetPage(widget);
-            pages.add(page);
-            page.node.removeAnnot(widgetRef);
+            var page2 = this.findWidgetPage(widget);
+            pages.add(page2);
+            page2.node.removeAnnot(widgetRef);
           }
-          pages.forEach(function(page2) {
-            return page2.node.removeAnnot(field.ref);
+          pages.forEach(function(page3) {
+            return page3.node.removeAnnot(field.ref);
           });
           this.acroForm.removeField(field.acroField);
           var fieldKids = field.acroField.normalizedEntries().Kids;
@@ -58678,20 +58766,20 @@ var require_PDFForm = __commonJS({
         };
         PDFForm2.prototype.findWidgetPage = function(widget) {
           var pageRef = widget.P();
-          var page = this.doc.getPages().find(function(x) {
+          var page2 = this.doc.getPages().find(function(x) {
             return x.ref === pageRef;
           });
-          if (page === void 0) {
+          if (page2 === void 0) {
             var widgetRef = this.doc.context.getObjectRef(widget.dict);
             if (widgetRef === void 0) {
               throw new Error("Could not find PDFRef for PDFObject");
             }
-            page = this.doc.findPageForAnnotationRef(widgetRef);
-            if (page === void 0) {
+            page2 = this.doc.findPageForAnnotationRef(widgetRef);
+            if (page2 === void 0) {
               throw new Error("Could not find page for PDFRef " + widgetRef);
             }
           }
-          return page;
+          return page2;
         };
         PDFForm2.prototype.findWidgetAppearanceRef = function(field, widget) {
           var _a;
@@ -59084,12 +59172,12 @@ var require_PDFDocument = __commonJS({
             var pages = [];
             _this.catalog.Pages().traverse(function(node, ref) {
               if (node instanceof core_1.PDFPageLeaf) {
-                var page = _this.pageMap.get(node);
-                if (!page) {
-                  page = PDFPage_1.default.of(node, ref, _this);
-                  _this.pageMap.set(node, page);
+                var page2 = _this.pageMap.get(node);
+                if (!page2) {
+                  page2 = PDFPage_1.default.of(node, ref, _this);
+                  _this.pageMap.set(node, page2);
                 }
-                pages.push(page);
+                pages.push(page2);
               }
             });
             return pages;
@@ -59296,27 +59384,27 @@ var require_PDFDocument = __commonJS({
           this.catalog.removeLeafNode(index);
           this.pageCount = pageCount - 1;
         };
-        PDFDocument4.prototype.addPage = function(page) {
-          utils_1.assertIs(page, "page", ["undefined", [PDFPage_1.default, "PDFPage"], Array]);
-          return this.insertPage(this.getPageCount(), page);
+        PDFDocument4.prototype.addPage = function(page2) {
+          utils_1.assertIs(page2, "page", ["undefined", [PDFPage_1.default, "PDFPage"], Array]);
+          return this.insertPage(this.getPageCount(), page2);
         };
-        PDFDocument4.prototype.insertPage = function(index, page) {
+        PDFDocument4.prototype.insertPage = function(index, page2) {
           var pageCount = this.getPageCount();
           utils_1.assertRange(index, "index", 0, pageCount);
-          utils_1.assertIs(page, "page", ["undefined", [PDFPage_1.default, "PDFPage"], Array]);
-          if (!page || Array.isArray(page)) {
-            var dims = Array.isArray(page) ? page : sizes_1.PageSizes.A4;
-            page = PDFPage_1.default.create(this);
-            page.setSize.apply(page, dims);
-          } else if (page.doc !== this) {
+          utils_1.assertIs(page2, "page", ["undefined", [PDFPage_1.default, "PDFPage"], Array]);
+          if (!page2 || Array.isArray(page2)) {
+            var dims = Array.isArray(page2) ? page2 : sizes_1.PageSizes.A4;
+            page2 = PDFPage_1.default.create(this);
+            page2.setSize.apply(page2, dims);
+          } else if (page2.doc !== this) {
             throw new errors_1.ForeignPageError();
           }
-          var parentRef = this.catalog.insertLeafNode(page.ref, index);
-          page.node.setParent(parentRef);
-          this.pageMap.set(page.node, page);
+          var parentRef = this.catalog.insertLeafNode(page2.ref, index);
+          page2.node.setParent(parentRef);
+          this.pageMap.set(page2.node, page2);
           this.pageCache.invalidate();
           this.pageCount = pageCount + 1;
-          return page;
+          return page2;
         };
         PDFDocument4.prototype.copyPages = function(srcDoc, indices) {
           return tslib_1.__awaiter(this, void 0, void 0, function() {
@@ -59545,14 +59633,14 @@ var require_PDFDocument = __commonJS({
             });
           });
         };
-        PDFDocument4.prototype.embedPage = function(page, boundingBox, transformationMatrix) {
+        PDFDocument4.prototype.embedPage = function(page2, boundingBox, transformationMatrix) {
           return tslib_1.__awaiter(this, void 0, void 0, function() {
             var embeddedPage;
             return tslib_1.__generator(this, function(_a) {
               switch (_a.label) {
                 case 0:
-                  utils_1.assertIs(page, "page", [[PDFPage_1.default, "PDFPage"]]);
-                  return [4, this.embedPages([page], [boundingBox], [transformationMatrix])];
+                  utils_1.assertIs(page2, "page", [[PDFPage_1.default, "PDFPage"]]);
+                  return [4, this.embedPages([page2], [boundingBox], [transformationMatrix])];
                 case 1:
                   embeddedPage = _a.sent()[0];
                   return [2, embeddedPage];
@@ -59568,7 +59656,7 @@ var require_PDFDocument = __commonJS({
             transformationMatrices = [];
           }
           return tslib_1.__awaiter(this, void 0, void 0, function() {
-            var idx, len, currPage, nextPage, context, maybeCopyPage, embeddedPages, idx, len, page, box, matrix, embedder, ref;
+            var idx, len, currPage, nextPage, context, maybeCopyPage, embeddedPages, idx, len, page2, box, matrix, embedder, ref;
             var _a;
             return tslib_1.__generator(this, function(_b) {
               switch (_b.label) {
@@ -59591,10 +59679,10 @@ var require_PDFDocument = __commonJS({
                   _b.label = 1;
                 case 1:
                   if (!(idx < len)) return [3, 4];
-                  page = maybeCopyPage(pages[idx].node);
+                  page2 = maybeCopyPage(pages[idx].node);
                   box = boundingBoxes[idx];
                   matrix = transformationMatrices[idx];
-                  return [4, core_1.PDFPageEmbedder.for(page, box, matrix)];
+                  return [4, core_1.PDFPageEmbedder.for(page2, box, matrix)];
                 case 2:
                   embedder = _b.sent();
                   ref = this.context.nextRef();
@@ -59691,10 +59779,10 @@ var require_PDFDocument = __commonJS({
         PDFDocument4.prototype.findPageForAnnotationRef = function(ref) {
           var pages = this.getPages();
           for (var idx = 0, len = pages.length; idx < len; idx++) {
-            var page = pages[idx];
-            var annotations = page.node.Annots();
+            var page2 = pages[idx];
+            var annotations = page2.node.Annots();
             if ((annotations === null || annotations === void 0 ? void 0 : annotations.indexOf(ref)) !== void 0) {
-              return page;
+              return page2;
             }
           }
           return void 0;
@@ -60163,12 +60251,12 @@ var require_PDFPage = __commonJS({
             graphicsState: graphicsStateKey
           }));
         };
-        PDFPage2.prototype.drawSvgPath = function(path20, options) {
+        PDFPage2.prototype.drawSvgPath = function(path22, options) {
           var _a, _b, _c, _d, _e, _f, _g, _h, _j;
           if (options === void 0) {
             options = {};
           }
-          utils_1.assertIs(path20, "path", ["string"]);
+          utils_1.assertIs(path22, "path", ["string"]);
           utils_1.assertOrUndefined(options.x, "options.x", ["number"]);
           utils_1.assertOrUndefined(options.y, "options.y", ["number"]);
           utils_1.assertOrUndefined(options.scale, "options.scale", ["number"]);
@@ -60197,7 +60285,7 @@ var require_PDFPage = __commonJS({
             options.borderColor = colors_1.rgb(0, 0, 0);
           }
           var contentStream = this.getContentStream();
-          contentStream.push.apply(contentStream, operations_1.drawSvgPath(path20, {
+          contentStream.push.apply(contentStream, operations_1.drawSvgPath(path22, {
             x: (_a = options.x) !== null && _a !== void 0 ? _a : this.x,
             y: (_b = options.y) !== null && _b !== void 0 ? _b : this.y,
             scale: options.scale,
@@ -60500,10 +60588,10 @@ var require_PDFButton = __commonJS({
           this.acroField.setFontSize(fontSize);
           this.markAsDirty();
         };
-        PDFButton2.prototype.addToPage = function(text2, page, options) {
+        PDFButton2.prototype.addToPage = function(text2, page2, options) {
           var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l;
           utils_1.assertOrUndefined(text2, "text", ["string"]);
-          utils_1.assertOrUndefined(page, "page", [[PDFPage_1.default, "PDFPage"]]);
+          utils_1.assertOrUndefined(page2, "page", [[PDFPage_1.default, "PDFPage"]]);
           PDFField_1.assertFieldAppearanceOptions(options);
           var widget = this.createWidget({
             x: ((_a = options === null || options === void 0 ? void 0 : options.x) !== null && _a !== void 0 ? _a : 0) - ((_b = options === null || options === void 0 ? void 0 : options.borderWidth) !== null && _b !== void 0 ? _b : 0) / 2,
@@ -60517,13 +60605,13 @@ var require_PDFButton = __commonJS({
             rotate: (_k = options === null || options === void 0 ? void 0 : options.rotate) !== null && _k !== void 0 ? _k : rotations_1.degrees(0),
             caption: text2,
             hidden: options === null || options === void 0 ? void 0 : options.hidden,
-            page: page.ref
+            page: page2.ref
           });
           var widgetRef = this.doc.context.register(widget.dict);
           this.acroField.addWidget(widgetRef);
           var font = (_l = options === null || options === void 0 ? void 0 : options.font) !== null && _l !== void 0 ? _l : this.doc.getForm().getDefaultFont();
           this.updateWidgetAppearance(widget, font);
-          page.node.addAnnot(widgetRef);
+          page2.node.addAnnot(widgetRef);
         };
         PDFButton2.prototype.needsAppearancesUpdate = function() {
           var _a;
@@ -60691,8 +60779,8 @@ var require_cjs = __commonJS({
 });
 
 // src/server.ts
-import fs19 from "node:fs";
-import path19 from "node:path";
+import fs21 from "node:fs";
+import path21 from "node:path";
 
 // node_modules/zod/v4/core/core.js
 var NEVER2 = Object.freeze({
@@ -60889,10 +60977,10 @@ function assignProp(target, prop, value) {
     configurable: true
   });
 }
-function getElementAtPath(obj, path20) {
-  if (!path20)
+function getElementAtPath(obj, path22) {
+  if (!path22)
     return obj;
-  return path20.reduce((acc, key) => acc?.[key], obj);
+  return path22.reduce((acc, key) => acc?.[key], obj);
 }
 function promiseAllObject(promisesObj) {
   const keys = Object.keys(promisesObj);
@@ -61212,11 +61300,11 @@ function aborted(x, startIndex = 0) {
   }
   return false;
 }
-function prefixIssues(path20, issues) {
+function prefixIssues(path22, issues) {
   return issues.map((iss) => {
     var _a;
     (_a = iss).path ?? (_a.path = []);
-    iss.path.unshift(path20);
+    iss.path.unshift(path22);
     return iss;
   });
 }
@@ -64627,11 +64715,11 @@ function normalizeObjectSchema(schema) {
   }
   return void 0;
 }
-function getDotPath(path20) {
-  if (path20.length === 0) {
+function getDotPath(path22) {
+  if (path22.length === 0) {
     return "object root";
   }
-  return path20.reduce((acc, seg, index) => {
+  return path22.reduce((acc, seg, index) => {
     if (index === 0) {
       return String(seg);
     }
@@ -71026,34 +71114,28 @@ var Margins = external_exports.object({
   bottom: external_exports.number().min(0),
   left: external_exports.number().min(0)
 });
-var PaperSchema = external_exports.object({
+var PageSchema = external_exports.object({
   page: external_exports.enum(["A3", "A4", "A5", "Letter"]).default("A4"),
-  /** What the paper is, in her words, e.g. "Matte sticker vinyl". */
+  /** What it's for, in her words, e.g. "A4 sticker paper". */
   description: external_exports.string().default(""),
-  /** Area the printer can't print on, per edge. */
-  margins_mm: Margins.default({ top: 5, right: 5, bottom: 5, left: 5 }),
-  /** Juliet only: the largest print-and-cut area Leonardo allows on this page, if measured. */
-  print_and_cut_mm: external_exports.object({ x: external_exports.number(), y: external_exports.number(), width: external_exports.number(), height: external_exports.number() }).optional()
+  /** Space kept clear at each edge of the page. */
+  margins_mm: Margins.default({ top: 10, right: 10, bottom: 10, left: 10 })
 });
 var ConfigSchema = external_exports.object({
   studio_dir: external_exports.string(),
   dpi: external_exports.number().int().min(150).max(1200).default(300),
-  printer: external_exports.object({ name: external_exports.string().default("Epson ET-8550"), system_name: external_exports.string().optional() }).default({ name: "Epson ET-8550" }),
-  default_paper: external_exports.string().default("a4-plain"),
-  papers: external_exports.record(external_exports.string(), PaperSchema).default({
-    "a4-plain": { page: "A4", description: "A4 plain or card stock", margins_mm: { top: 5, right: 5, bottom: 5, left: 5 } },
-    "a3-plain": { page: "A3", description: "A3 plain or card stock", margins_mm: { top: 5, right: 5, bottom: 5, left: 5 } },
-    "a4-sticker": { page: "A4", description: "A4 sticker paper for the Juliet", margins_mm: { top: 5, right: 5, bottom: 5, left: 5 } }
+  default_page: external_exports.string().default("a4"),
+  pages: external_exports.record(external_exports.string(), PageSchema).default({
+    a4: { page: "A4", description: "A4", margins_mm: { top: 10, right: 10, bottom: 10, left: 10 } },
+    a3: { page: "A3", description: "A3", margins_mm: { top: 10, right: 10, bottom: 10, left: 10 } }
   }),
-  juliet: external_exports.object({
-    /** Square kept clear in each corner for Leonardo's registration marks. */
-    corner_keepout_mm: external_exports.number().default(20),
-    /** Space kept clear inside the paper margins for the reg-mark frame. */
-    edge_margin_mm: external_exports.number().default(10),
-    /** Gap between stickers so the blade has room. */
+  /** Contour-cut pieces (stickers, shaped bookmarks) packed onto sheets. */
+  sheet: external_exports.object({
+    /** Gap between pieces. */
     gap_mm: external_exports.number().default(3)
   }).default({}),
-  guillotine: external_exports.object({
+  /** Straight-cut pieces (cards, postcards, bookmarks) laid out in a grid. */
+  grid: external_exports.object({
     crop_mark_length_mm: external_exports.number().default(5),
     crop_mark_offset_mm: external_exports.number().default(2),
     /** "bleed": pieces sit 2x bleed apart (two cuts between). "shared": pieces butt together (one cut). */
@@ -71069,6 +71151,10 @@ var ConfigSchema = external_exports.object({
     cutout_endpoint: external_exports.string().default("fal-ai/bria/background/remove"),
     upscale_endpoint: external_exports.string().default("fal-ai/topaz/upscale/image"),
     upscale_input: external_exports.record(external_exports.string(), external_exports.unknown()).default({ upscale_factor: 2 })
+  }).default({}),
+  figma: external_exports.object({
+    /** The Figma file her templates live in, if there is one main file. */
+    file_url: external_exports.string().optional()
   }).default({})
 });
 function defaultStudioDir() {
@@ -71094,11 +71180,11 @@ function saveConfig(cfg) {
 function newConfig(studioDir) {
   return ConfigSchema.parse({ studio_dir: studioDir });
 }
-function paper(cfg, name2) {
-  const key = name2 ?? cfg.default_paper;
-  const p = cfg.papers[key];
-  if (!p) throw new Error(`No paper preset called "${key}". Known: ${Object.keys(cfg.papers).join(", ")}`);
-  return { name: key, paper: p, size_mm: PAGE_SIZES_MM[p.page] };
+function page(cfg, name2) {
+  const key = name2 ?? cfg.default_page;
+  const p = cfg.pages[key];
+  if (!p) throw new Error(`No page preset called "${key}". Known: ${Object.keys(cfg.pages).join(", ")}`);
+  return { name: key, page: p, size_mm: PAGE_SIZES_MM[p.page] };
 }
 var studio = {
   root: (c) => c.studio_dir,
@@ -71116,16 +71202,16 @@ init_paths();
 init_fonts();
 
 // src/setup/setup.ts
-import fs9 from "node:fs";
-import path9 from "node:path";
-import { execFileSync as execFileSync3 } from "node:child_process";
+import fs10 from "node:fs";
+import path10 from "node:path";
 init_paths();
 
 // src/core/secrets.ts
 import { execFileSync } from "node:child_process";
 var ENV = {
   openai: ["STICKER_OPENAI_API_KEY", "OPENAI_API_KEY"],
-  fal: ["STICKER_FAL_KEY", "FAL_KEY"]
+  fal: ["STICKER_FAL_KEY", "FAL_KEY"],
+  figma: ["STICKER_FIGMA_TOKEN", "FIGMA_TOKEN"]
 };
 function fromEnv(name2) {
   for (const k of ENV[name2]) {
@@ -71158,7 +71244,7 @@ function secretSource(name2) {
 function requireSecret(name2) {
   const v = getSecret(name2);
   if (!v) {
-    const label = name2 === "openai" ? "OpenAI API key" : "fal API key";
+    const label = { openai: "OpenAI API key", fal: "fal API key", figma: "Figma personal access token" }[name2];
     throw new Error(
       `No ${label} found. Add it in the sticker-studio plugin's settings, or to the macOS Keychain (the setup skill explains both). Never paste it into the chat.`
     );
@@ -71263,6 +71349,7 @@ function validateTemplate(t, fonts2) {
   const warn = (message) => problems.push({ level: "warning", message });
   const { spec } = t;
   const [cw, ch] = canvasMm(spec);
+  const u = spec.units_per_mm;
   const b = spec.bleed_mm;
   const safe = { x: b + spec.safe_mm, y: b + spec.safe_mm, w: spec.trim_mm[0] - 2 * spec.safe_mm, h: spec.trim_mm[1] - 2 * spec.safe_mm };
   const slotSide = /* @__PURE__ */ new Map();
@@ -71275,8 +71362,9 @@ function validateTemplate(t, fonts2) {
       err(`${side.file}: ${e.message}`);
       continue;
     }
-    if (Math.abs(vb[0]) > 0.01 || Math.abs(vb[1]) > 0.01 || Math.abs(vb[2] - cw) > 0.05 || Math.abs(vb[3] - ch) > 0.05) {
-      err(`${side.file}: viewBox should be "0 0 ${cw} ${ch}" (trim ${spec.trim_mm.join(" x ")} mm plus ${b} mm bleed each side), found "${vb.join(" ")}"`);
+    const ew = cw * u, eh = ch * u;
+    if (Math.abs(vb[0]) > 0.01 * u || Math.abs(vb[1]) > 0.01 * u || Math.abs(vb[2] - ew) > 0.5 * u || Math.abs(vb[3] - eh) > 0.5 * u) {
+      err(`${side.file}: the design is ${(vb[2] / u).toFixed(1)} x ${(vb[3] / u).toFixed(1)} mm but should be ${cw} x ${ch} mm (trim ${spec.trim_mm.join(" x ")} mm plus ${b} mm bleed each side)`);
     }
     const all = ids(svg);
     const dupes = all.filter((id, i) => all.indexOf(id) !== i);
@@ -71311,7 +71399,8 @@ function validateTemplate(t, fonts2) {
     }
     let box;
     try {
-      box = slotBox(t.svgs[sideId], id);
+      const raw = slotBox(t.svgs[sideId], id);
+      box = { x: raw.x / u, y: raw.y / u, width: raw.width / u, height: raw.height / u };
       const el = findElement(t.svgs[sideId], id);
       if (el && el.tag !== "rect") err(`${id} must be a <rect>, found <${el.tag}>`);
     } catch (e) {
@@ -71322,8 +71411,8 @@ function validateTemplate(t, fonts2) {
     if (!inCanvas) err(`${id} runs off the canvas`);
     const inSafe = box.x >= safe.x - 0.01 && box.y >= safe.y - 0.01 && box.x + box.width <= safe.x + safe.w + 0.01 && box.y + box.height <= safe.y + safe.h + 0.01;
     if (slot.type === "text") {
-      if (!inSafe && spec.cut === "guillotine") err(`${id} (text) is outside the safe zone, so the guillotine could clip it`);
-      if (!inSafe && spec.cut === "juliet") warn(`${id} (text) is outside the safe zone`);
+      if (!inSafe && spec.cut === "straight") err(`${id} (text) is outside the safe zone, so it could be cut off`);
+      if (!inSafe && spec.cut === "contour") warn(`${id} (text) is outside the safe zone`);
       if (!fonts2.has(slot.font)) err(`${id} uses font "${slot.font}", which isn't in the fonts folder`);
       else {
         const face = fonts2.find(slot.font, slot.font_style);
@@ -71331,7 +71420,16 @@ function validateTemplate(t, fonts2) {
         if (face.style.toLowerCase() !== slot.font_style.toLowerCase()) warn(`${id}: "${slot.font}" has no ${slot.font_style} style; ${face.style} will be used`);
       }
       if (!slot.sample) warn(`${id} has no sample text, so previews show the field name`);
-    } else if (!slot.allow_bleed && !inSafe && spec.cut === "guillotine") {
+    } else if (slot.type === "art") {
+      if (slot.sample) {
+        try {
+          if (!fs5.existsSync(within(t.dir, slot.sample))) err(`${id}: sample art ${slot.sample} is missing from the template folder`);
+        } catch {
+          err(`${id}: sample art must be inside the template folder`);
+        }
+      }
+      if (!slot.brief) warn(`${id} (art) has no brief, so each order's artwork needs describing from scratch`);
+    } else if (!slot.allow_bleed && !inSafe && spec.cut === "straight") {
       warn(`${id} (pet) reaches outside the safe zone; set allow_bleed if that's on purpose`);
     }
   }
@@ -71339,7 +71437,7 @@ function validateTemplate(t, fonts2) {
     const max = spec.fold.axis === "x" ? spec.trim_mm[0] : spec.trim_mm[1];
     if (spec.fold.at_mm <= 0 || spec.fold.at_mm >= max) err(`fold.at_mm must be inside the trim (0 to ${max})`);
   }
-  if (spec.cut === "juliet" && spec.bleed_mm > 0) warn("Juliet templates normally have no bleed; Leonardo traces the border instead");
+  if (spec.cut === "contour" && spec.bleed_mm > 0) warn("Contour-cut templates normally have no bleed; the border around the shape does that job");
   return problems;
 }
 function saveTemplateVersion(cfg, input, fonts2, makeCurrent) {
@@ -71515,6 +71613,46 @@ async function openaiEdit(cfg, input, orderId) {
   if (!b64) throw new Error("OpenAI returned no image");
   return new Uint8Array(Buffer.from(b64, "base64"));
 }
+async function openaiGenerate(cfg, input, orderId) {
+  const key = requireSecret("openai");
+  const body = { model: input.model, prompt: input.prompt, size: input.size, quality: input.quality, output_format: "png", background: input.transparent ? "transparent" : "auto", n: 1 };
+  const res = await fetch("https://api.openai.com/v1/images/generations", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+    signal: AbortSignal.timeout(10 * 60 * 1e3)
+  });
+  const text2 = await res.text();
+  logCall(cfg, { api: "openai.images.generations", model: input.model, size: input.size, quality: input.quality, order: orderId, ok: res.ok, status: res.status });
+  if (!res.ok) {
+    let msg = text2.slice(0, 500);
+    try {
+      msg = JSON.parse(text2).error?.message ?? msg;
+    } catch {
+    }
+    throw new Error(`OpenAI image generation failed (${res.status}): ${msg}`);
+  }
+  const b64 = JSON.parse(text2).data?.[0]?.b64_json;
+  if (!b64) throw new Error("OpenAI returned no image");
+  return new Uint8Array(Buffer.from(b64, "base64"));
+}
+function bestSize(aspect) {
+  const a = Math.min(3, Math.max(1 / 3, aspect));
+  const maxPx = 8294400;
+  let h = Math.sqrt(maxPx / a);
+  let w = a * h;
+  if (w > 3840) {
+    w = 3840;
+    h = w / a;
+  }
+  if (h > 3840) {
+    h = 3840;
+    w = h * a;
+  }
+  const W = Math.floor(w / 16) * 16;
+  const H = Math.floor(h / 16) * 16;
+  return `${W}x${H}`;
+}
 async function openaiKeyWorks() {
   let key;
   try {
@@ -71564,16 +71702,244 @@ async function falImage(cfg, endpoint, image, extra = {}, orderId) {
   return new Uint8Array(await img.arrayBuffer());
 }
 
-// src/setup/setup.ts
-function run(cmd, args) {
-  try {
-    return execFileSync3(cmd, args, { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], timeout: 8e3 }).trim();
-  } catch {
-    return null;
-  }
+// src/template/figma.ts
+import fs9 from "node:fs";
+import path9 from "node:path";
+init_spec();
+init_svg();
+function parseFigmaUrl(url) {
+  const m = /figma\.com\/(?:file|design|proto|board)\/([A-Za-z0-9]+)/.exec(url);
+  if (!m) throw new Error(`Not a Figma file link: ${url}`);
+  const q = /[?&]node-id=([^&#]+)/.exec(url);
+  const node_id = q ? decodeURIComponent(q[1]).replace("-", ":") : void 0;
+  return { file_key: m[1], node_id };
 }
+async function figmaGet(cfg, apiPath, what) {
+  const token = requireSecret("figma");
+  const res = await fetch(`https://api.figma.com/v1/${apiPath}`, { headers: { "X-Figma-Token": token }, signal: AbortSignal.timeout(12e4) });
+  logCall(cfg, { api: `figma:${what}`, ok: res.ok, status: res.status });
+  const text2 = await res.text();
+  if (res.status === 429) {
+    const retry = res.headers.get("retry-after");
+    throw new Error(`Figma's limit on reads has been reached${retry ? ` (it says to try again in ${Math.ceil(Number(retry) / 3600)} hours)` : ""}. On the free plan that's about 20 reads a month. Export the frames as SVG by hand instead (figma_import_svg), which doesn't count.`);
+  }
+  if (res.status === 403) throw new Error("Figma refused the token. Check the personal access token, and that it can read this file.");
+  if (res.status === 404) throw new Error("Figma couldn't find that file or frame. Check the link.");
+  if (!res.ok) throw new Error(`Figma ${what} failed (${res.status}): ${text2.slice(0, 300)}`);
+  return JSON.parse(text2);
+}
+function figmaReadsThisMonth(cfg) {
+  const f = path9.join(cfg.studio_dir, "logs", "api-calls.jsonl");
+  if (!fs9.existsSync(f)) return 0;
+  const month = (/* @__PURE__ */ new Date()).toISOString().slice(0, 7);
+  return fs9.readFileSync(f, "utf8").split("\n").filter((l) => l.includes('"api":"figma:') && l.includes(`"at":"${month}`)).length;
+}
+function normaliseLayerName(name2) {
+  return name2.trim().toLowerCase().replace(/[\s_]+/g, "-").replace(/[^a-z0-9-]/g, "");
+}
+function slotKind(normalised) {
+  let m = /^slot-subject(?:-(\d+))?$/.exec(normalised);
+  if (m) return { type: "subject", index: m[1] ? Math.max(0, Number(m[1]) - 1) : 0 };
+  m = /^slot-text-([a-z0-9-]+)$/.exec(normalised);
+  if (m) return { type: "text", field: m[1] };
+  m = /^slot-art-([a-z0-9-]+)$/.exec(normalised);
+  if (m) return { type: "art", field: m[1] };
+  return null;
+}
+function walk(n, out = []) {
+  for (const c of n.children ?? []) {
+    if (c.visible === false) continue;
+    out.push(c);
+    walk(c, out);
+  }
+  return out;
+}
+var WEIGHTS = { 100: "Thin", 200: "ExtraLight", 300: "Light", 400: "Regular", 500: "Medium", 600: "SemiBold", 700: "Bold", 800: "ExtraBold", 900: "Black" };
+function hex(c) {
+  if (!c) return "#222222";
+  const h = (v) => Math.round(v * 255).toString(16).padStart(2, "0");
+  return `#${h(c.r)}${h(c.g)}${h(c.b)}`;
+}
+function textSlotFromNode(n, field, upm, boxHeight) {
+  const st = n.style ?? {};
+  const sizePx = st.fontSize ?? boxHeight / 2;
+  const sizePt = Math.round(sizePx / upm * 72 / 25.4 * 10) / 10;
+  let fontStyle = st.fontStyle?.replace(/\s+/g, "") || WEIGHTS[Math.round((st.fontWeight ?? 400) / 100) * 100] || "Regular";
+  if (st.italic && !/italic/i.test(fontStyle)) fontStyle = fontStyle === "Regular" ? "Italic" : `${fontStyle}Italic`;
+  const lineHeight = st.lineHeightPx && sizePx ? Math.round(st.lineHeightPx / sizePx * 100) / 100 : 1.15;
+  const fill = n.fills?.find((f) => f.type === "SOLID" && f.visible !== false);
+  return {
+    type: "text",
+    field,
+    font: st.fontFamily ?? "Poppins",
+    font_style: fontStyle,
+    size_pt: sizePt,
+    min_size_pt: Math.max(6, Math.round(sizePt * 0.6 * 2) / 2),
+    color: hex(fill?.color),
+    align: st.textAlignHorizontal === "LEFT" ? "start" : st.textAlignHorizontal === "RIGHT" ? "end" : "middle",
+    valign: st.textAlignVertical === "TOP" ? "top" : st.textAlignVertical === "BOTTOM" ? "bottom" : "middle",
+    line_height: lineHeight,
+    max_lines: Math.max(1, Math.round(boxHeight / (st.lineHeightPx || sizePx * 1.2))),
+    uppercase: st.textCase === "UPPER",
+    letter_spacing_em: st.letterSpacing && sizePx ? Math.round(st.letterSpacing / sizePx * 1e3) / 1e3 : 0,
+    ...n.characters ? { sample: n.characters } : {}
+  };
+}
+function findLayerId(svg, name2) {
+  const all = ids(svg);
+  const candidates = [name2, name2.replace(/\s/g, "_"), name2.replace(/\s/g, "-"), normaliseLayerName(name2)];
+  for (const c of candidates) if (all.includes(c)) return c;
+  const loose = all.find((id) => normaliseLayerName(id) === normaliseLayerName(name2));
+  return loose ?? null;
+}
+function buildSide(svg, frame, upm, cut) {
+  const notes = [];
+  const slots = {};
+  const fb = frame.absoluteBoundingBox;
+  for (const n of walk(frame)) {
+    const id = normaliseLayerName(n.name);
+    const kind = slotKind(id);
+    if (!kind || !n.absoluteBoundingBox) continue;
+    if (slots[id]) throw new Error(`Two layers are called ${n.name}; slot names must be unique`);
+    const b = n.absoluteBoundingBox;
+    const box = { x: b.x - fb.x, y: b.y - fb.y, width: b.width, height: b.height };
+    const svgId = findLayerId(svg, n.name);
+    const rect = `<rect id="${id}" x="${box.x.toFixed(3)}" y="${box.y.toFixed(3)}" width="${box.width.toFixed(3)}" height="${box.height.toFixed(3)}" fill="#cccccc"/>`;
+    if (svgId) svg = replaceElement(svg, svgId, rect);
+    else {
+      svg = svg.replace(/<\/svg>\s*$/, `${rect}</svg>`);
+      notes.push(`couldn't find layer "${n.name}" in the export, so its slot is drawn on top of everything`);
+    }
+    if (kind.type === "subject") slots[id] = { type: "subject", subject: kind.index, fit: "contain", align: "bottom" };
+    else if (kind.type === "art") slots[id] = { type: "art", field: kind.field, fit: "cover" };
+    else if (n.type === "TEXT") slots[id] = textSlotFromNode(n, kind.field, upm, box.height);
+    else {
+      slots[id] = { type: "text", field: kind.field, font: "Poppins", size_pt: Math.round(box.height / upm / 2 * 72 / 25.4 * 10) / 10 };
+      notes.push(`${n.name} isn't a text layer, so its font is a default (Poppins); make it a text layer in Figma to set the font there`);
+    }
+  }
+  if (cut === "contour" && frame.fills?.some((f) => f.visible !== false && (f.color?.a ?? 1) > 0)) {
+    const m = new RegExp(`<rect[^>]*\\bwidth="${fb.width}"[^>]*\\bheight="${fb.height}"[^>]*/>`).exec(svg);
+    if (m) {
+      svg = svg.replace(m[0], "");
+      notes.push("removed the frame's background colour, so the cut follows the artwork; clear the frame's fill in Figma to keep it that way");
+    } else notes.push("the frame has a background colour, which would make the sticker a rectangle; clear the frame's fill in Figma");
+  }
+  return { svg, slots, notes };
+}
+function unitsFor(base, widthPx, heightPx, label) {
+  const [cw, ch] = canvasMm(base);
+  const upm = widthPx / cw;
+  if (Math.abs(heightPx / upm - ch) > Math.max(0.6, ch * 0.01)) {
+    throw new Error(`${label} is ${Math.round(widthPx)} x ${Math.round(heightPx)}, but this product needs a frame in the proportions ${cw} x ${ch} (trim plus bleed), for example ${cw} x ${ch} px at 1 px per mm or ${cw * 4} x ${ch * 4} px at 4 px per mm`);
+  }
+  return upm;
+}
+function mergeSlots(fromFigma, previous, overrides) {
+  const out = {};
+  for (const [id, s] of Object.entries(fromFigma)) {
+    const prev = previous?.[id];
+    const keep = prev && prev.type === s.type ? Object.fromEntries(Object.entries(prev).filter(([k]) => ["min_size_pt", "max_lines", "optional", "brief", "sample", "fit", "align", "allow_bleed"].includes(k))) : {};
+    out[id] = { ...s, ...keep, ...overrides?.[id] ?? {} };
+  }
+  return out;
+}
+async function saveFromSides(cfg, fonts2, input, built, upm, figma) {
+  const base = loadBaseSpec(input.kind, cfg);
+  const prev = templateVersions(cfg, input.kind, input.name).length ? loadTemplate(cfg, input.kind, input.name) : null;
+  const allSlots = {};
+  const notes = [];
+  for (const [side, b] of Object.entries(built)) {
+    Object.assign(allSlots, b.slots);
+    for (const n of b.notes) notes.push(`${side}: ${n}`);
+  }
+  const overrides = input.spec?.slots ?? {};
+  const slots = mergeSlots(allSlots, prev?.spec.slots, overrides);
+  const sides = base.sides.map((s) => ({ ...s, file: `${s.id}.svg` }));
+  const spec = { ...input.spec ?? {}, sides, slots, units_per_mm: upm, ...figma ? { figma } : {} };
+  const svgs = Object.fromEntries(Object.entries(built).map(([k, v]) => [k, v.svg]));
+  const res = saveTemplateVersion(cfg, { kind: input.kind, name: input.name, spec, svgs, change_note: input.change_note ?? (prev ? "updated from Figma" : "imported from Figma") }, fonts2, !!input.make_current);
+  return { ...res, notes };
+}
+async function importFromFigma(cfg, input, fonts2) {
+  const base = { ...loadBaseSpec(input.kind, cfg), ...input.spec ?? {} };
+  const wanted = base.sides.map((s) => s.id);
+  const given = Object.keys(input.sides);
+  const missing = wanted.filter((s) => !given.includes(s));
+  if (missing.length) throw new Error(`A ${base.label} has the sides ${wanted.join(" and ")}; give a Figma frame link for ${missing.join(" and ")}`);
+  const refs = Object.fromEntries(given.map((s) => [s, parseFigmaUrl(input.sides[s])]));
+  const keys = new Set(Object.values(refs).map((r) => r.file_key));
+  if (keys.size !== 1) throw new Error("All sides must come from the same Figma file");
+  const fileKey = [...keys][0];
+  for (const [s, r] of Object.entries(refs)) if (!r.node_id) throw new Error(`The link for ${s} points at the file, not a frame. In Figma, right-click the frame > Copy link to selection`);
+  const nodeIds = Object.values(refs).map((r) => r.node_id);
+  const nodes = await figmaGet(cfg, `files/${fileKey}/nodes?ids=${encodeURIComponent(nodeIds.join(","))}`, "nodes");
+  const images = await figmaGet(cfg, `images/${fileKey}?ids=${encodeURIComponent(nodeIds.join(","))}&format=svg&svg_include_id=true&svg_outline_text=true&svg_simplify_stroke=true`, "images");
+  if (images.err) throw new Error(`Figma couldn't export the frames: ${images.err}`);
+  const built = {};
+  let upm = 0;
+  for (const [side, ref] of Object.entries(refs)) {
+    const frame = nodes.nodes[ref.node_id]?.document;
+    if (!frame?.absoluteBoundingBox) throw new Error(`Figma has no frame ${ref.node_id} for ${side}`);
+    const url = images.images[ref.node_id];
+    if (!url) throw new Error(`Figma didn't export ${side}; is the frame empty or hidden?`);
+    const r = await fetch(url, { signal: AbortSignal.timeout(12e4) });
+    if (!r.ok) throw new Error(`Couldn't download the ${side} export (${r.status})`);
+    const svg = await r.text();
+    const u = unitsFor(base, frame.absoluteBoundingBox.width, frame.absoluteBoundingBox.height, `The ${side} frame "${frame.name}"`);
+    if (upm && Math.abs(u - upm) / upm > 0.01) throw new Error("All sides must be drawn at the same scale (frames of the same size)");
+    upm = u;
+    built[side] = buildSide(svg, frame, u, base.cut);
+  }
+  const figma = { file_key: fileKey, nodes: Object.fromEntries(Object.entries(refs).map(([s, r]) => [s, r.node_id])), file_name: nodes.name, last_modified: nodes.lastModified, imported_at: (/* @__PURE__ */ new Date()).toISOString() };
+  const res = await saveFromSides(cfg, fonts2, input, built, upm, figma);
+  return { ...res, figma_reads_this_month: figmaReadsThisMonth(cfg) };
+}
+async function reimportFromFigma(cfg, kind, name2, fonts2, opts = {}) {
+  const t = loadTemplate(cfg, kind, name2);
+  if (!t.spec.figma) throw new Error(`${kind}/${name2} didn't come from Figma`);
+  const sides = Object.fromEntries(Object.entries(t.spec.figma.nodes).map(([s, id]) => [s, `https://www.figma.com/design/${t.spec.figma.file_key}/x?node-id=${id.replace(":", "-")}`]));
+  const raw = JSON.parse(fs9.readFileSync(path9.join(t.dir, "spec.json"), "utf8"));
+  const keep = Object.fromEntries(Object.entries(raw).filter(([k]) => ["description", "label", "style", "trim_mm", "bleed_mm", "safe_mm", "border_mm", "border_color", "fold", "repeat", "layout", "cycle_subjects", "default_page"].includes(k)));
+  return importFromFigma(cfg, { kind, name: name2, sides, spec: keep, make_current: opts.make_current, change_note: opts.change_note }, fonts2);
+}
+async function importFigmaSvgFiles(cfg, input, fonts2) {
+  const base = { ...loadBaseSpec(input.kind, cfg), ...input.spec ?? {} };
+  const built = {};
+  let upm = 0;
+  for (const side of base.sides) {
+    const file = input.files[side.id];
+    if (!file) throw new Error(`Give the SVG file for ${side.id}`);
+    let svg = fs9.readFileSync(file, "utf8");
+    const vb = viewBox(svg);
+    const u = unitsFor(base, vb[2], vb[3], `${path9.basename(file)}`);
+    upm = u;
+    const slots = {};
+    const notes = [];
+    for (const rawId of ids(svg)) {
+      const id = normaliseLayerName(rawId);
+      const kind = slotKind(id);
+      if (!kind) continue;
+      const el = findElement(svg, rawId);
+      if (el.tag !== "rect") {
+        notes.push(`${rawId} isn't a rectangle, so it was skipped; draw slots as rectangles, or import with the Figma link instead`);
+        continue;
+      }
+      const a = parseAttrs(svg.slice(el.start, el.end));
+      const box = { x: parseFloat(a.x ?? "0"), y: parseFloat(a.y ?? "0"), width: parseFloat(a.width), height: parseFloat(a.height) };
+      svg = replaceElement(svg, rawId, `<rect id="${id}" x="${box.x}" y="${box.y}" width="${box.width}" height="${box.height}" fill="#cccccc"/>`);
+      if (kind.type === "subject") slots[id] = { type: "subject", subject: kind.index, fit: "contain", align: "bottom" };
+      else if (kind.type === "art") slots[id] = { type: "art", field: kind.field, fit: "cover" };
+      else slots[id] = { type: "text", field: kind.field, font: "Poppins", size_pt: Math.round(box.height / u / 2 * 72 / 25.4 * 10) / 10 };
+    }
+    built[side.id] = { svg, slots, notes };
+  }
+  return saveFromSides(cfg, fonts2, input, built, upm);
+}
+
+// src/setup/setup.ts
 function fontDirs(cfg) {
-  return cfg ? [studio.fonts(cfg)] : [path9.join(pluginRoot(), "starter-fonts")];
+  return cfg ? [studio.fonts(cfg)] : [path10.join(pluginRoot(), "starter-fonts")];
 }
 async function doctor(opts = {}) {
   const checks = [];
@@ -71591,7 +71957,7 @@ async function doctor(opts = {}) {
   } else {
     try {
       cfg = loadConfig();
-      const ok = fs9.existsSync(cfg.studio_dir);
+      const ok = fs10.existsSync(cfg.studio_dir);
       checks.push({ name: "Studio", ok, detail: ok ? `Studio folder: ${cfg.studio_dir}` : `Studio folder ${cfg.studio_dir} is missing`, fix: ok ? void 0 : "Run studio_init again" });
     } catch (e) {
       checks.push({ name: "Studio", ok: false, detail: e.message, fix: `Check ${configPath()}` });
@@ -71623,21 +71989,20 @@ async function doctor(opts = {}) {
   }
   const fal = secretSource("fal");
   checks.push({ name: "fal key", ok: fal !== "missing", optional: true, detail: fal === "missing" ? "Not set (optional: better fur cut-outs and enlarging small photos)" : `Found (from ${fal})` });
-  if (process.platform === "darwin") {
-    const def = run("lpstat", ["-d"]);
-    const printers = run("lpstat", ["-p"]) ?? "";
-    const epson = /8550/.test(printers);
-    checks.push({ name: "Printer", ok: epson, optional: true, detail: `${def ?? "No default printer"}${epson ? "; the ET-8550 is installed" : "; no ET-8550 found"}`, fix: epson ? void 0 : "Add the Epson ET-8550 in System Settings > Printers & Scanners" });
-    const apps = fs9.existsSync("/Applications") ? fs9.readdirSync("/Applications").filter((a) => /leonardo|siser/i.test(a)) : [];
-    checks.push({ name: "Leonardo", ok: apps.length > 0, optional: true, detail: apps.length ? `Found ${apps.join(", ")}` : "Leonardo Design Studio isn't in Applications", fix: apps.length ? void 0 : "Install Leonardo Design Studio from Siser" });
-  } else {
-    checks.push({ name: "Computer", ok: true, optional: true, detail: `${process.platform}: printer and Leonardo checks only run on a Mac` });
-  }
+  const figma = secretSource("figma");
+  const reads = cfg ? figmaReadsThisMonth(cfg) : 0;
+  checks.push({
+    name: "Figma token",
+    ok: figma !== "missing",
+    optional: true,
+    detail: figma === "missing" ? "Not set: needed to import templates straight from Figma links (hand-exported SVGs work without it)" : `Found (from ${figma}); ${reads} Figma read${reads === 1 ? "" : "s"} used this month (the free plan allows about 20)`,
+    fix: figma === "missing" ? "Make a personal access token in Figma (Settings > Security) and add it in the plugin settings; see the README" : void 0
+  });
   return checks;
 }
 function copyDirNoOverwrite(src, dest, added, label) {
-  if (fs9.existsSync(dest)) return;
-  fs9.cpSync(src, dest, { recursive: true });
+  if (fs10.existsSync(dest)) return;
+  fs10.cpSync(src, dest, { recursive: true });
   added.push(label);
 }
 function studioInit(opts = {}) {
@@ -71653,15 +72018,15 @@ function studioInit(opts = {}) {
   saveConfig(cfg);
   const created = [];
   for (const sub of ["orders", "templates", "styles", "fonts", "archive", "logs", "base-specs", "inbox"]) {
-    const p = path9.join(cfg.studio_dir, sub);
-    if (!fs9.existsSync(p)) {
-      fs9.mkdirSync(p, { recursive: true });
+    const p = path10.join(cfg.studio_dir, sub);
+    if (!fs10.existsSync(p)) {
+      fs10.mkdirSync(p, { recursive: true });
       created.push(sub);
     }
   }
-  const readme = path9.join(cfg.studio_dir, "README.txt");
-  if (!fs9.existsSync(readme)) {
-    fs9.writeFileSync(readme, [
+  const readme = path10.join(cfg.studio_dir, "README.txt");
+  if (!fs10.existsSync(readme)) {
+    fs10.writeFileSync(readme, [
       "Sticker Studio",
       "",
       "orders/     one folder per order: order.yaml, photos, pets, print files, proofs",
@@ -71677,13 +72042,13 @@ function studioInit(opts = {}) {
   }
   const root2 = pluginRoot();
   const fontsAdded = [];
-  const starter = path9.join(root2, "starter-fonts");
-  for (const fam of fs9.readdirSync(starter)) copyDirNoOverwrite(path9.join(starter, fam), path9.join(cfg.studio_dir, "fonts", fam), fontsAdded, fam);
+  const starter = path10.join(root2, "starter-fonts");
+  for (const fam of fs10.readdirSync(starter)) copyDirNoOverwrite(path10.join(starter, fam), path10.join(cfg.studio_dir, "fonts", fam), fontsAdded, fam);
   const templatesAdded = [];
-  const samples = path9.join(root2, "sample-templates");
-  for (const kind of fs9.readdirSync(samples)) {
-    for (const name2 of fs9.readdirSync(path9.join(samples, kind))) {
-      copyDirNoOverwrite(path9.join(samples, kind, name2), path9.join(cfg.studio_dir, "templates", kind, name2), templatesAdded, `${kind}/${name2}`);
+  const samples = path10.join(root2, "sample-templates");
+  for (const kind of fs10.readdirSync(samples)) {
+    for (const name2 of fs10.readdirSync(path10.join(samples, kind))) {
+      copyDirNoOverwrite(path10.join(samples, kind, name2), path10.join(cfg.studio_dir, "templates", kind, name2), templatesAdded, `${kind}/${name2}`);
     }
   }
   return { studio_dir: cfg.studio_dir, config: configPath(), created, fonts_added: fontsAdded, templates_added: templatesAdded };
@@ -71704,8 +72069,10 @@ var Item = external_exports.object({
   subjects: external_exports.array(external_exports.string()).default([]),
   /** Exactly as the customer wrote it. Set as real type, never drawn by the image model. */
   text: external_exports.record(external_exports.string(), external_exports.string()).default({}),
-  /** Paper preset name from config; defaults to the template's or the studio default. */
-  paper: external_exports.string().optional(),
+  /** Generated artwork (backdrops, scenes) by the template's art field, path relative to the order folder. Set by art_approve. */
+  art: external_exports.record(external_exports.string(), external_exports.string()).default({}),
+  /** Page preset name from config; defaults to the template's or the studio default. */
+  page: external_exports.string().optional(),
   notes: external_exports.string().optional()
 });
 var Subject = external_exports.object({
@@ -71714,6 +72081,8 @@ var Subject = external_exports.object({
   photos: external_exports.array(external_exports.string()).default([]),
   /** Details the likeness must keep. */
   keep: external_exports.array(external_exports.string()).default([]),
+  /** How to draw it: pose, expression, outfit, props, e.g. "sitting, head tilted, wearing a party hat". */
+  pose: external_exports.string().optional(),
   /** Style preset name, or "photo" to use the cut-out photo as is. */
   style: external_exports.string().optional(),
   /** Set by prep-subject once she picks a variant: path relative to the order folder. */
@@ -71746,14 +72115,14 @@ function statusIndex(s) {
 
 // src/order/store.ts
 var import_yaml = __toESM(require_dist2(), 1);
-import fs10 from "node:fs";
-import path10 from "node:path";
+import fs11 from "node:fs";
+import path11 from "node:path";
 init_paths();
 function orderDir(cfg, id) {
-  return path10.join(studio.orders(cfg), assertSegment(id, "order id"));
+  return path11.join(studio.orders(cfg), assertSegment(id, "order id"));
 }
 function orderFile(cfg, id) {
-  return path10.join(orderDir(cfg, id), "order.yaml");
+  return path11.join(orderDir(cfg, id), "order.yaml");
 }
 function parseOrder(text2) {
   const raw = import_yaml.default.parse(text2);
@@ -71761,27 +72130,27 @@ function parseOrder(text2) {
 }
 function readOrder(cfg, id) {
   const f = orderFile(cfg, id);
-  if (!fs10.existsSync(f)) throw new Error(`No order "${id}". Orders: ${listOrders(cfg).map((o) => o.id).join(", ") || "none yet"}`);
-  return parseOrder(fs10.readFileSync(f, "utf8"));
+  if (!fs11.existsSync(f)) throw new Error(`No order "${id}". Orders: ${listOrders(cfg).map((o) => o.id).join(", ") || "none yet"}`);
+  return parseOrder(fs11.readFileSync(f, "utf8"));
 }
 function writeOrder(cfg, order) {
   const parsed = Order.parse(order);
   const dir = orderDir(cfg, parsed.id);
-  fs10.mkdirSync(dir, { recursive: true });
-  const f = path10.join(dir, "order.yaml");
+  fs11.mkdirSync(dir, { recursive: true });
+  const f = path11.join(dir, "order.yaml");
   const doc = new import_yaml.default.Document(parsed);
-  fs10.writeFileSync(f, `# Order ${parsed.id}. Skills read and update this file; edit with care.
+  fs11.writeFileSync(f, `# Order ${parsed.id}. Skills read and update this file; edit with care.
 ` + doc.toString({ lineWidth: 0 }));
   return f;
 }
 function listOrders(cfg) {
   const root2 = studio.orders(cfg);
   const out = [];
-  for (const id of fs10.readdirSync(root2)) {
-    const f = path10.join(root2, id, "order.yaml");
-    if (!fs10.existsSync(f)) continue;
+  for (const id of fs11.readdirSync(root2)) {
+    const f = path11.join(root2, id, "order.yaml");
+    if (!fs11.existsSync(f)) continue;
     try {
-      const o = parseOrder(fs10.readFileSync(f, "utf8"));
+      const o = parseOrder(fs11.readFileSync(f, "utf8"));
       out.push({ id: o.id, status: o.status, customer: o.customer, due: o.due, items: o.items.length });
     } catch {
       out.push({ id, status: "unreadable", items: 0 });
@@ -71814,8 +72183,10 @@ function validateOrder(cfg, order) {
     }
     for (const [id, slot] of Object.entries(t.spec.slots)) {
       if (slot.type === "text" && !slot.optional && !item.text[slot.field]?.trim()) errors.push(`${label}: template ${t.name} needs text "${slot.field}" (${id})`);
-      if (slot.type === "subject" && slot.subject >= item.subjects.length) errors.push(`${label}: template ${t.name} needs ${slot.subject + 1} subject(s), the item lists ${item.subjects.length}`);
+      if (slot.type === "art" && !slot.optional && !slot.sample && !item.art[slot.field]) warnings.push(`${label}: needs artwork "${slot.field}" before create (design-art)`);
+      if (slot.type === "subject" && !t.spec.cycle_subjects && slot.subject >= item.subjects.length) errors.push(`${label}: template ${t.name} needs ${slot.subject + 1} subject(s), the item lists ${item.subjects.length}`);
     }
+    if (t.spec.cycle_subjects && Object.values(t.spec.slots).some((s) => s.type === "subject") && !item.subjects.length) errors.push(`${label}: template ${t.name} needs at least one pet`);
     const used = new Set(Object.values(t.spec.slots).filter((s) => s.type === "text").map((s) => s.field));
     for (const k of Object.keys(item.text)) if (!used.has(k)) warnings.push(`${label}: text "${k}" isn't used by template ${t.name}`);
   });
@@ -71823,7 +72194,7 @@ function validateOrder(cfg, order) {
     if (!s.photos.length && !s.approved) warnings.push(`Subject ${name2}: no photos yet`);
     for (const p of s.photos) {
       try {
-        if (!fs10.existsSync(within(dir, p))) errors.push(`Subject ${name2}: photo ${p} is missing from the order folder`);
+        if (!fs11.existsSync(within(dir, p))) errors.push(`Subject ${name2}: photo ${p} is missing from the order folder`);
       } catch {
         errors.push(`Subject ${name2}: photo ${p} must be inside the order folder`);
       }
@@ -71832,17 +72203,17 @@ function validateOrder(cfg, order) {
   return { errors, warnings };
 }
 function importPhotos(cfg, id, files, subject) {
-  const dir = path10.join(orderDir(cfg, id), "photos");
-  fs10.mkdirSync(dir, { recursive: true });
-  const existing = new Set(fs10.readdirSync(dir));
+  const dir = path11.join(orderDir(cfg, id), "photos");
+  fs11.mkdirSync(dir, { recursive: true });
+  const existing = new Set(fs11.readdirSync(dir));
   return files.map((src, i) => {
-    if (!fs10.existsSync(src)) throw new Error(`Photo not found: ${src}`);
-    const ext = path10.extname(src).toLowerCase() || ".jpg";
+    if (!fs11.existsSync(src)) throw new Error(`Photo not found: ${src}`);
+    const ext = path11.extname(src).toLowerCase() || ".jpg";
     let n = i + 1;
     let name2 = `${subject}-${n}${ext}`;
     while (existing.has(name2)) name2 = `${subject}-${++n}${ext}`;
     existing.add(name2);
-    fs10.copyFileSync(src, path10.join(dir, name2));
+    fs11.copyFileSync(src, path11.join(dir, name2));
     return `photos/${name2}`;
   });
 }
@@ -71869,17 +72240,17 @@ function setStatus(cfg, id, status, note, allowBackwards = false) {
 }
 
 // src/subject/prepare.ts
-import fs11 from "node:fs";
-import path11 from "node:path";
+import fs12 from "node:fs";
+import path12 from "node:path";
 init_paths();
 init_image();
 init_resvg();
 function subjectDir(cfg, orderId, subject) {
-  return path11.join(orderDir(cfg, orderId), "subjects", subject);
+  return path12.join(orderDir(cfg, orderId), "subjects", subject);
 }
 function nextRound(dir) {
-  if (!fs11.existsSync(dir)) return 1;
-  const rounds = fs11.readdirSync(dir).map((d) => /^round-(\d+)$/.exec(d)?.[1]).filter(Boolean).map(Number);
+  if (!fs12.existsSync(dir)) return 1;
+  const rounds = fs12.readdirSync(dir).map((d) => /^round-(\d+)$/.exec(d)?.[1]).filter(Boolean).map(Number);
   return (rounds.length ? Math.max(...rounds) : 0) + 1;
 }
 async function shrinkForUpload(buf, maxEdge = 2048) {
@@ -71902,16 +72273,23 @@ async function ensureCutout(cfg, img, orderId) {
   if (local) return { img: local, note: "background removed with the plain-background method; check the edges" };
   return { img, note: "the image still has a background (it isn't plain enough to remove here); check it before using it on a sticker" };
 }
-function buildPrompt(kind, stylePrompt, keep, extra, hasStyleRefs = false) {
-  const lines = [
+function buildPrompt(kind, stylePrompt, keep, extra, hasStyleRefs = false, pose, refining = false) {
+  const lines = refining ? [
+    `Edit the first image, an illustration of a ${kind} for a printed sticker or card.`,
+    extra?.trim() ? `Change: ${extra.trim()}` : "Improve the quality and finish.",
+    "Keep everything else the same: style, colours, pose and composition.",
+    `The second image is a photo of the actual animal; keep the likeness true to it${keep.length ? `, especially: ${keep.join("; ")}` : ""}.`
+  ] : [
     `Illustrate this ${kind} for a printed sticker or card, as a single subject.`,
     `Style: ${stylePrompt.trim()}`,
+    `Pose: ${pose?.trim() || `a natural, friendly pose that suits the ${kind}`}.`,
     keep.length ? `It must keep these details exactly, so the owner recognises their ${kind}: ${keep.join("; ")}.` : `Keep the ${kind}'s markings, colours and proportions true to the photo.`,
-    "The first image is a photo of the actual animal" + (hasStyleRefs ? "; the other images only show the style to copy, not the subject." : "."),
-    "Transparent background. No ground, no shadow, no border, no frame, no text or lettering of any kind.",
-    "Show the whole subject with a little space around it, nothing cut off at the edges."
+    "The first image is a photo of the actual animal" + (hasStyleRefs ? "; the other images only show the style to copy, not the subject." : ".")
   ];
-  if (extra?.trim()) lines.push(`Also: ${extra.trim()}`);
+  if (refining && pose?.trim()) lines.push(`Pose: ${pose.trim()}.`);
+  lines.push("Transparent background. No ground, no shadow, no border, no frame, no text or lettering of any kind.");
+  lines.push("Show the whole subject with a little space around it, nothing cut off at the edges. High detail, crisp clean edges, print quality.");
+  if (!refining && extra?.trim()) lines.push(`Also: ${extra.trim()}`);
   return lines.join("\n");
 }
 async function contactSheet(files, fonts2, out) {
@@ -71922,7 +72300,7 @@ async function contactSheet(files, fonts2, out) {
   const parts = [];
   const check2 = `<pattern id="c" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#ffffff"/><rect width="20" height="20" fill="#e8e8ec"/><rect x="20" y="20" width="20" height="20" fill="#e8e8ec"/></pattern>`;
   files.forEach((f, i) => {
-    const buf = fs11.readFileSync(f);
+    const buf = fs12.readFileSync(f);
     const { width, height } = sniffSize(buf);
     const s = Math.min(cell / width, cell / height);
     const x = gap + i * (cell + gap);
@@ -71953,27 +72331,37 @@ async function prepareSubject(cfg, input, fonts2) {
   }
   const sdir = subjectDir(cfg, order.id, input.subject);
   const round = nextRound(sdir);
-  const rdir = path11.join(sdir, `round-${round}`);
-  fs11.mkdirSync(rdir, { recursive: true });
+  const rdir = path12.join(sdir, `round-${round}`);
+  fs12.mkdirSync(rdir, { recursive: true });
   const styleName = input.style ?? subj.style;
   const variants = [];
   if (!styleName || styleName === "photo") {
     const { img, note } = await ensureCutout(cfg, await decodeImage(photo), order.id);
     if (note) notes.push(note);
-    const out = path11.join(rdir, "variant-1.png");
+    const out = path12.join(rdir, "variant-1.png");
     writePng(out, trimToContent(img));
     variants.push(out);
     if (!styleName) notes.push("no style is set for this subject, so this is the cut-out photo");
   } else {
     const style = loadStyle(cfg, styleName);
-    const refs = style.exampleFiles.slice(0, 4).map((f) => fs11.readFileSync(f));
-    const prompt = buildPrompt(subj.kind, style.spec.prompt, subj.keep, input.extra_prompt, refs.length > 0);
-    fs11.writeFileSync(path11.join(rdir, "prompt.txt"), prompt + "\n");
+    const pose = input.pose ?? subj.pose;
+    let images;
+    let prompt;
+    if (input.from_variant) {
+      const base = fs12.readFileSync(within(odir, input.from_variant));
+      images = [base, photo];
+      prompt = buildPrompt(subj.kind, style.spec.prompt, subj.keep, input.extra_prompt, false, input.pose, true);
+    } else {
+      const refs = style.exampleFiles.slice(0, 4).map((f) => fs12.readFileSync(f));
+      images = [photo, ...refs];
+      prompt = buildPrompt(subj.kind, style.spec.prompt, subj.keep, input.extra_prompt, refs.length > 0, pose);
+    }
+    fs12.writeFileSync(path12.join(rdir, "prompt.txt"), prompt + "\n");
     const n = input.variants ?? cfg.openai.variants;
     const results = await Promise.allSettled(
       Array.from(
         { length: n },
-        () => openaiEdit(cfg, { prompt, images: [photo, ...refs], model: style.spec.model ?? cfg.openai.model, quality: style.spec.quality ?? cfg.openai.quality, size: cfg.openai.size, transparent: true }, order.id)
+        () => openaiEdit(cfg, { prompt, images, model: style.spec.model ?? cfg.openai.model, quality: style.spec.quality ?? cfg.openai.quality, size: cfg.openai.size, transparent: true }, order.id)
       )
     );
     let i = 0;
@@ -71984,13 +72372,13 @@ async function prepareSubject(cfg, input, fonts2) {
       }
       const { img, note } = await ensureCutout(cfg, await decodeImage(r.value), order.id);
       if (note) notes.push(`variant ${i + 1}: ${note}`);
-      const out = path11.join(rdir, `variant-${++i}.png`);
+      const out = path12.join(rdir, `variant-${++i}.png`);
       writePng(out, trimToContent(img));
       variants.push(out);
     }
     if (!variants.length) throw new Error(`No variants came back. ${notes.join(" ")}`);
   }
-  const sheet = path11.join(rdir, "contact-sheet.png");
+  const sheet = path12.join(rdir, "contact-sheet.png");
   await contactSheet(variants, fonts2, sheet);
   return { round, variants, contact_sheet: sheet, notes };
 }
@@ -71999,9 +72387,9 @@ async function importSubjectImage(cfg, orderId, subject, file) {
   if (!order.subjects[subject]) throw new Error(`Order ${orderId} has no subject "${subject}"`);
   const sdir = subjectDir(cfg, orderId, subject);
   const round = nextRound(sdir);
-  const rdir = path11.join(sdir, `round-${round}`);
+  const rdir = path12.join(sdir, `round-${round}`);
   const { img, note } = await ensureCutout(cfg, await decodeImage(toReadableImage(file)), orderId);
-  const out = path11.join(rdir, "variant-1.png");
+  const out = path12.join(rdir, "variant-1.png");
   writePng(out, trimToContent(img));
   return { variant: out, notes: note ? [note] : [] };
 }
@@ -72011,10 +72399,10 @@ function approveSubject(cfg, orderId, subject, variantPath) {
   if (!subj) throw new Error(`Order ${orderId} has no subject "${subject}"`);
   const odir = orderDir(cfg, orderId);
   const src = within(odir, variantPath);
-  if (!fs11.existsSync(src)) throw new Error(`No such variant: ${variantPath}`);
-  const dest = path11.join(subjectDir(cfg, orderId, subject), "approved.png");
-  fs11.copyFileSync(src, dest);
-  subj.approved = path11.relative(odir, dest);
+  if (!fs12.existsSync(src)) throw new Error(`No such variant: ${variantPath}`);
+  const dest = path12.join(subjectDir(cfg, orderId, subject), "approved.png");
+  fs12.copyFileSync(src, dest);
+  subj.approved = path12.relative(odir, dest);
   const all = Object.values(order.subjects).every((s) => s.approved);
   if (all && statusIndex(order.status) < statusIndex("subjects-approved")) {
     order.status = "subjects-approved";
@@ -72028,8 +72416,8 @@ function approveSubject(cfg, orderId, subject, variantPath) {
 init_compose();
 init_image();
 init_resvg();
-import fs13 from "node:fs";
-import path13 from "node:path";
+import fs14 from "node:fs";
+import path14 from "node:path";
 async function templatePreview(t, fonts2, out, opts = {}) {
   const dpi = opts.dpi ?? 150;
   const values = opts.values ?? sampleValues(t);
@@ -72049,42 +72437,29 @@ async function templatePreview(t, fonts2, out, opts = {}) {
     x += w + gap;
   }
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${totalW}mm" height="${maxH}mm" viewBox="0 0 ${totalW} ${maxH}"><defs><pattern id="check" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="#fff"/><rect width="2" height="2" fill="#ececf0"/><rect x="2" y="2" width="2" height="2" fill="#ececf0"/></pattern></defs><rect width="${totalW}" height="${maxH}" fill="#f7f7f8"/>${parts.join("")}</svg>`;
-  fs13.mkdirSync(path13.dirname(out), { recursive: true });
+  fs14.mkdirSync(path14.dirname(out), { recursive: true });
   const px = Math.min(2400, Math.round(totalW / 25.4 * dpi));
   writePng(out, await renderSvg(svg, { width: px, fontBuffers: fonts2.buffers() }));
   return { file: out, slots: renders.flatMap((x2) => x2.r.slots) };
 }
 
 // src/render/order.ts
-import fs16 from "node:fs";
-import path16 from "node:path";
+import fs17 from "node:fs";
+import path17 from "node:path";
 init_paths();
 init_compose();
 init_image();
 
-// src/layout/juliet.ts
+// src/layout/sheet.ts
 init_image();
 init_resvg();
 init_svg();
-import fs14 from "node:fs";
-import path14 from "node:path";
+import fs15 from "node:fs";
+import path15 from "node:path";
 var overlaps = (a, b) => a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
-function julietArea(cfg, paper2, pageMm) {
-  let area;
-  if (paper2.print_and_cut_mm) area = { ...paper2.print_and_cut_mm };
-  else {
-    const m = paper2.margins_mm;
-    const e = cfg.juliet.edge_margin_mm;
-    area = { x: m.left + e, y: m.top + e, width: pageMm[0] - m.left - m.right - 2 * e, height: pageMm[1] - m.top - m.bottom - 2 * e };
-  }
-  const k = cfg.juliet.corner_keepout_mm;
-  const keepouts = [
-    { x: area.x, y: area.y, width: k, height: k },
-    { x: area.x + area.width - k, y: area.y, width: k, height: k },
-    { x: area.x, y: area.y + area.height - k, width: k, height: k },
-    { x: area.x + area.width - k, y: area.y + area.height - k, width: k, height: k }
-  ];
-  return { area, keepouts };
+function sheetArea(page2, pageMm) {
+  const m = page2.margins_mm;
+  return { area: { x: m.left, y: m.top, width: pageMm[0] - m.left - m.right, height: pageMm[1] - m.top - m.bottom }, keepouts: [] };
 }
 function packSheets(pieces, area, keepouts, gap, pageMm) {
   const orders = [
@@ -72123,7 +72498,7 @@ function packOnce(sorted, area, keepouts, gap, pageMm) {
   };
   for (const p of sorted) {
     if (p.width_mm > area.width || p.height_mm > area.height) {
-      unplaced.push(`${p.label} (${p.width_mm.toFixed(0)} x ${p.height_mm.toFixed(0)} mm is bigger than the cut area)`);
+      unplaced.push(`${p.label} (${p.width_mm.toFixed(0)} x ${p.height_mm.toFixed(0)} mm is bigger than the page area)`);
       continue;
     }
     let done = false;
@@ -72135,78 +72510,55 @@ function packOnce(sorted, area, keepouts, gap, pageMm) {
       done = true;
       break;
     }
-    if (!done) unplaced.push(`${p.label} (doesn't fit around the reg-mark corners)`);
+    if (!done) unplaced.push(`${p.label} (doesn't fit on the page)`);
   }
   return { page_mm: pageMm, area, keepouts, sheets, unplaced };
 }
-async function writeJulietSheets(plan, dpi, outDir, baseName) {
-  fs14.mkdirSync(outDir, { recursive: true });
+async function writeSheets(plan, dpi, outDir, baseName) {
+  fs15.mkdirSync(outDir, { recursive: true });
   const [pw, ph] = plan.page_mm;
   const sheets = [];
   const previews = [];
   const cache = /* @__PURE__ */ new Map();
   const uri = (f) => {
-    if (!cache.has(f)) cache.set(f, dataUri(fs14.readFileSync(f)));
+    if (!cache.has(f)) cache.set(f, dataUri(fs15.readFileSync(f)));
     return cache.get(f);
   };
   for (const [i, sheet] of plan.sheets.entries()) {
     const images = sheet.map((p) => `<image x="${p.x_mm}" y="${p.y_mm}" width="${p.width_mm}" height="${p.height_mm}" preserveAspectRatio="none" xlink:href="${uri(p.file)}"/>`).join("");
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${pw}mm" height="${ph}mm" viewBox="0 0 ${pw} ${ph}">${images}</svg>`;
     const name2 = `${baseName}-sheet-${i + 1}.png`;
-    const file = path14.join(outDir, name2);
+    const file = path15.join(outDir, name2);
     writePng(file, await renderSvg(setPixelSize(svg, mmToPx(pw, dpi), mmToPx(ph, dpi)), { width: mmToPx(pw, dpi) }), dpi);
     sheets.push(file);
     const a = plan.area;
     const guide = `<rect width="${pw}" height="${ph}" fill="#e4e4ea"/><rect x="${a.x}" y="${a.y}" width="${a.width}" height="${a.height}" fill="none" stroke="#3e63dd" stroke-width="0.4" stroke-dasharray="2 2"/>${plan.keepouts.map((k) => `<rect x="${k.x}" y="${k.y}" width="${k.width}" height="${k.height}" fill="#e5484d" fill-opacity="0.15"/>`).join("")}`;
     const prevSvg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${pw}mm" height="${ph}mm" viewBox="0 0 ${pw} ${ph}">${guide}${images}</svg>`;
-    const prev = path14.join(outDir, "previews", `${baseName}-sheet-${i + 1}-preview.png`);
+    const prev = path15.join(outDir, "previews", `${baseName}-sheet-${i + 1}-preview.png`);
     writePng(prev, await renderSvg(prevSvg, { width: 900 }));
     previews.push(prev);
   }
-  const manifest = path14.join(outDir, `${baseName}-sheets.json`);
-  fs14.writeFileSync(
+  const manifest = path15.join(outDir, `${baseName}-sheets.json`);
+  fs15.writeFileSync(
     manifest,
-    JSON.stringify({ page_mm: plan.page_mm, cut_area_mm: plan.area, sheets: plan.sheets.map((s, i) => ({ file: path14.basename(sheets[i]), stickers: s.map((p) => ({ label: p.label, x_mm: +p.x_mm.toFixed(2), y_mm: +p.y_mm.toFixed(2), width_mm: +p.width_mm.toFixed(2), height_mm: +p.height_mm.toFixed(2) })) })), unplaced: plan.unplaced }, null, 2) + "\n"
+    JSON.stringify({ page_mm: plan.page_mm, area_mm: plan.area, sheets: plan.sheets.map((s, i) => ({ file: path15.basename(sheets[i]), pieces: s.map((p) => ({ label: p.label, x_mm: +p.x_mm.toFixed(2), y_mm: +p.y_mm.toFixed(2), width_mm: +p.width_mm.toFixed(2), height_mm: +p.height_mm.toFixed(2) })) })), unplaced: plan.unplaced }, null, 2) + "\n"
   );
   return { sheets, previews, manifest };
 }
 function pieceSize(file, dpi) {
-  const { width, height } = sniffSize(fs14.readFileSync(file));
+  const { width, height } = sniffSize(fs15.readFileSync(file));
   return { width_mm: pxToMm(width, dpi), height_mm: pxToMm(height, dpi) };
 }
-async function calibrationSheet(pageMm, dpi, out, fontBuffers) {
-  const [pw, ph] = pageMm;
-  const ticks = [];
-  for (let x = 0; x <= pw; x += 5) {
-    const l = x % 10 === 0 ? 6 : 3;
-    ticks.push(`<line x1="${x}" y1="0" x2="${x}" y2="${l}" stroke="#000" stroke-width="0.2"/><line x1="${x}" y1="${ph}" x2="${x}" y2="${ph - l}" stroke="#000" stroke-width="0.2"/>`);
-    if (x % 20 === 0 && x > 0 && x < pw) ticks.push(`<text x="${x}" y="10" font-size="2.6" text-anchor="middle" font-family="Poppins">${x}</text>`);
-  }
-  for (let y = 0; y <= ph; y += 5) {
-    const l = y % 10 === 0 ? 6 : 3;
-    ticks.push(`<line x1="0" y1="${y}" x2="${l}" y2="${y}" stroke="#000" stroke-width="0.2"/><line x1="${pw}" y1="${y}" x2="${pw - l}" y2="${y}" stroke="#000" stroke-width="0.2"/>`);
-    if (y % 20 === 0 && y > 0 && y < ph) ticks.push(`<text x="9" y="${y + 1}" font-size="2.6" font-family="Poppins">${y}</text>`);
-  }
-  for (let inset = 5; inset <= 25; inset += 5) {
-    ticks.push(`<rect x="${inset}" y="${inset}" width="${pw - 2 * inset}" height="${ph - 2 * inset}" fill="none" stroke="#3e63dd" stroke-width="0.2" stroke-dasharray="1 1"/>`);
-    ticks.push(`<text x="${pw / 2}" y="${inset + 3}" font-size="2.4" text-anchor="middle" font-family="Poppins" fill="#3e63dd">${inset} mm</text>`);
-  }
-  ticks.push(`<text x="${pw / 2}" y="${ph / 2}" font-size="5" text-anchor="middle" font-family="Poppins">Calibration sheet ${pw} x ${ph} mm</text>`);
-  ticks.push(`<text x="${pw / 2}" y="${ph / 2 + 8}" font-size="3.2" text-anchor="middle" font-family="Poppins">Open in Leonardo, note the largest blue box it accepts for print and cut</text>`);
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${pw}mm" height="${ph}mm" viewBox="0 0 ${pw} ${ph}"><rect width="${pw}" height="${ph}" fill="#fff"/>${ticks.join("")}</svg>`;
-  writePng(out, await renderSvg(setPixelSize(svg, mmToPx(pw, dpi), mmToPx(ph, dpi)), { width: mmToPx(pw, dpi), fontBuffers }), dpi);
-  return out;
-}
 
-// src/layout/guillotine.ts
+// src/layout/grid.ts
 var import_pdf_lib = __toESM(require_cjs(), 1);
 init_image();
 init_resvg();
-import fs15 from "node:fs";
-import path15 from "node:path";
-function planGrid(cfg, paper2, pageMm, job) {
-  const m = paper2.margins_mm;
-  const g = cfg.guillotine;
+import fs16 from "node:fs";
+import path16 from "node:path";
+function planGrid(cfg, page2, pageMm, job) {
+  const m = page2.margins_mm;
+  const g = cfg.grid;
   const gutter = g.gutter === "shared" ? 0 : 2 * job.bleed_mm;
   const markStart = Math.max(g.crop_mark_offset_mm, job.bleed_mm + 0.5);
   const markSpace = markStart + g.crop_mark_length_mm;
@@ -72220,7 +72572,7 @@ function planGrid(cfg, paper2, pageMm, job) {
     const per = Math.max(0, cols) * Math.max(0, rows);
     if (per > 0 && (!best || per > best.per_page)) best = { rotated, cols, rows, piece_mm: [pw, ph], gutter_mm: gutter, per_page: per };
   }
-  if (!best) throw new Error(`${job.label}: a ${job.trim_mm.join(" x ")} mm piece with crop marks doesn't fit on ${paper2.page} (${pageMm.join(" x ")} mm) with these margins`);
+  if (!best) throw new Error(`${job.label}: a ${job.trim_mm.join(" x ")} mm piece with crop marks doesn't fit on ${page2.page} (${pageMm.join(" x ")} mm) with these margins`);
   const gridW = best.cols * best.piece_mm[0] + (best.cols - 1) * best.gutter_mm;
   const gridH = best.rows * best.piece_mm[1] + (best.rows - 1) * best.gutter_mm;
   const ox = m.left + markSpace + (availW - gridW) / 2;
@@ -72306,8 +72658,8 @@ function cropMarks(grid, markLen) {
   return lines;
 }
 var PT = 72 / 25.4;
-async function imposeGuillotine(cfg, paper2, pageMm, job, outDir, baseName) {
-  const grid = planGrid(cfg, paper2, pageMm, job);
+async function imposeGrid(cfg, page2, pageMm, job, outDir, baseName) {
+  const grid = planGrid(cfg, page2, pageMm, job);
   const doc = await import_pdf_lib.PDFDocument.create();
   doc.setTitle(`${baseName} (${job.label})`);
   doc.setCreator("sticker-studio");
@@ -72325,16 +72677,16 @@ async function imposeGuillotine(cfg, paper2, pageMm, job, outDir, baseName) {
   };
   const previews = [];
   const cellList = cells(grid);
-  const marks = cropMarks(grid, cfg.guillotine.crop_mark_length_mm);
+  const marks = cropMarks(grid, cfg.grid.crop_mark_length_mm);
   const [pw, ph] = grid.piece_mm;
   const b = job.bleed_mm;
   const ptY = (yMm) => (pageMm[1] - yMm) * PT;
-  fs15.mkdirSync(path15.join(outDir, "previews"), { recursive: true });
+  fs16.mkdirSync(path16.join(outDir, "previews"), { recursive: true });
   for (let p = 0; p < grid.pages; p++) {
     const count = Math.min(grid.per_page, job.quantity - p * grid.per_page);
     const used = cellList.slice(0, count);
     for (const side of backImg ? ["front", "back"] : ["front"]) {
-      const page = doc.addPage([pageMm[0] * PT, pageMm[1] * PT]);
+      const pdfPage = doc.addPage([pageMm[0] * PT, pageMm[1] * PT]);
       const img = side === "front" ? frontImg : backImg;
       const pdfImg = await embed(img);
       const placed = side === "front" ? used : used.map((c) => backCell(grid, c, duplex, pageMm));
@@ -72343,36 +72695,36 @@ async function imposeGuillotine(cfg, paper2, pageMm, job, outDir, baseName) {
       for (const c of placed) {
         const left = c.col === 0, right = c.col === grid.cols - 1, top = c.row === 0, bottom = c.row === grid.rows - 1;
         const clipBox = shared ? { x: c.x - (left ? b : 0), y: c.y - (top ? b : 0), w: pw + (left ? b : 0) + (right ? b : 0), h: ph + (top ? b : 0) + (bottom ? b : 0) } : { x: c.x - b, y: c.y - b, w: pw + 2 * b, h: ph + 2 * b };
-        page.pushOperators((0, import_pdf_lib.pushGraphicsState)(), (0, import_pdf_lib.rectangle)(clipBox.x * PT, ptY(clipBox.y + clipBox.h), clipBox.w * PT, clipBox.h * PT), (0, import_pdf_lib.clip)(), (0, import_pdf_lib.endPath)());
-        page.drawImage(pdfImg, { x: (c.x - b) * PT, y: ptY(c.y + ph + b), width: (pw + 2 * b) * PT, height: (ph + 2 * b) * PT });
-        page.pushOperators((0, import_pdf_lib.popGraphicsState)());
+        pdfPage.pushOperators((0, import_pdf_lib.pushGraphicsState)(), (0, import_pdf_lib.rectangle)(clipBox.x * PT, ptY(clipBox.y + clipBox.h), clipBox.w * PT, clipBox.h * PT), (0, import_pdf_lib.clip)(), (0, import_pdf_lib.endPath)());
+        pdfPage.drawImage(pdfImg, { x: (c.x - b) * PT, y: ptY(c.y + ph + b), width: (pw + 2 * b) * PT, height: (ph + 2 * b) * PT });
+        pdfPage.pushOperators((0, import_pdf_lib.popGraphicsState)());
         svgParts.push(`<clipPath id="c${c.col}-${c.row}"><rect x="${clipBox.x}" y="${clipBox.y}" width="${clipBox.w}" height="${clipBox.h}"/></clipPath><image clip-path="url(#c${c.col}-${c.row})" x="${c.x - b}" y="${c.y - b}" width="${pw + 2 * b}" height="${ph + 2 * b}" preserveAspectRatio="none" xlink:href="${uri}"/>`);
       }
       if (side === "front") {
         for (const [x1, y1, x2, y2] of marks) {
-          page.drawLine({ start: { x: x1 * PT, y: ptY(y1) }, end: { x: x2 * PT, y: ptY(y2) }, thickness: 0.25, color: (0, import_pdf_lib.rgb)(0, 0, 0) });
+          pdfPage.drawLine({ start: { x: x1 * PT, y: ptY(y1) }, end: { x: x2 * PT, y: ptY(y2) }, thickness: 0.25, color: (0, import_pdf_lib.rgb)(0, 0, 0) });
           svgParts.push(`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#000" stroke-width="0.25"/>`);
         }
       }
       const note = `${baseName} - ${job.label} - sheet ${p + 1} of ${grid.pages} ${side}${backImg ? ` (print two-sided, flip on ${duplex.replace("-", " ")})` : ""}`;
-      const noteY = pageMm[1] - paper2.margins_mm.bottom - 1;
-      if (paper2.margins_mm.bottom >= 0 && grid.origin_mm[1] + grid.rows * ph + (grid.rows - 1) * grid.gutter_mm + grid.mark_start_mm + cfg.guillotine.crop_mark_length_mm < noteY - 3) {
-        page.drawText(note, { x: (paper2.margins_mm.left + 1) * PT, y: ptY(noteY), size: 6, font, color: (0, import_pdf_lib.rgb)(0.4, 0.4, 0.4) });
+      const noteY = pageMm[1] - page2.margins_mm.bottom - 1;
+      if (page2.margins_mm.bottom >= 0 && grid.origin_mm[1] + grid.rows * ph + (grid.rows - 1) * grid.gutter_mm + grid.mark_start_mm + cfg.grid.crop_mark_length_mm < noteY - 3) {
+        pdfPage.drawText(note, { x: (page2.margins_mm.left + 1) * PT, y: ptY(noteY), size: 6, font, color: (0, import_pdf_lib.rgb)(0.4, 0.4, 0.4) });
       }
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${pageMm[0]}mm" height="${pageMm[1]}mm" viewBox="0 0 ${pageMm[0]} ${pageMm[1]}"><rect width="${pageMm[0]}" height="${pageMm[1]}" fill="#fff"/>${svgParts.join("")}</svg>`;
-      const prev = path15.join(outDir, "previews", `${baseName}-p${p + 1}-${side}.png`);
+      const prev = path16.join(outDir, "previews", `${baseName}-p${p + 1}-${side}.png`);
       writePng(prev, await renderSvg(svg, { width: 900 }));
       previews.push(prev);
     }
   }
-  const pdfPath = path15.join(outDir, `${baseName}.pdf`);
-  fs15.writeFileSync(pdfPath, await doc.save());
+  const pdfPath = path16.join(outDir, `${baseName}.pdf`);
+  fs16.writeFileSync(pdfPath, await doc.save());
   return { pdf: pdfPath, previews, grid, sheets_to_print: grid.pages, two_sided: !!backImg };
 }
 
 // src/render/order.ts
-function julietPaperFor(cfg, t, item) {
-  return item.paper ?? t.spec.default_paper ?? (cfg.papers["a4-sticker"] ? "a4-sticker" : cfg.default_paper);
+function pageFor(cfg, t, item) {
+  return item.page ?? t.spec.default_page ?? cfg.default_page;
 }
 async function createOrder(cfg, orderId, fonts2) {
   const order = readOrder(cfg, orderId);
@@ -72380,20 +72732,21 @@ async function createOrder(cfg, orderId, fonts2) {
   if (errors.length) throw new Error(`The order isn't ready:
 - ${errors.join("\n- ")}`);
   const odir = orderDir(cfg, order.id);
-  const printDir = path16.join(odir, "print");
-  const renderDir = path16.join(odir, "render");
-  fs16.rmSync(printDir, { recursive: true, force: true });
-  fs16.rmSync(renderDir, { recursive: true, force: true });
-  fs16.mkdirSync(renderDir, { recursive: true });
+  const printDir = path17.join(odir, "print");
+  const renderDir = path17.join(odir, "render");
+  fs17.rmSync(printDir, { recursive: true, force: true });
+  fs17.rmSync(renderDir, { recursive: true, force: true });
+  fs17.mkdirSync(renderDir, { recursive: true });
   const pieces = [];
   const slots = [];
   const problems = [];
-  const guillotine = [];
-  const julietByPaper = /* @__PURE__ */ new Map();
+  const straight = [];
+  const contourByPage = /* @__PURE__ */ new Map();
+  const wholePages = [];
   const approvedImage = (name2) => {
     const s = order.subjects[name2];
     if (!s?.approved) throw new Error(`Subject ${name2} has no approved image yet. Run prep-subject and pick a variant first.`);
-    return fs16.readFileSync(within(odir, s.approved));
+    return fs17.readFileSync(within(odir, s.approved));
   };
   for (const [idx, item] of order.items.entries()) {
     const n = idx + 1;
@@ -72401,18 +72754,20 @@ async function createOrder(cfg, orderId, fonts2) {
     const t = loadTemplate(cfg, item.product, item.template, item.template_version);
     item.template_version = t.version;
     const needsSubjects = Object.values(t.spec.slots).some((s) => s.type === "subject");
+    const art = {};
+    for (const [field, rel] of Object.entries(item.art)) art[field] = fs17.readFileSync(within(odir, rel));
     const groups = [];
     if (t.spec.repeat === "per-subject") {
-      for (const s of item.subjects) groups.push({ label: `${item.product} ${s}`, values: { subjects: [approvedImage(s)], text: item.text } });
+      for (const s of item.subjects) groups.push({ label: `${item.product} ${s}`, values: { subjects: [approvedImage(s)], text: item.text, art } });
     } else {
-      groups.push({ label: `${item.product}${item.subjects.length ? ` (${item.subjects.join(", ")})` : ""}`, values: { subjects: needsSubjects ? item.subjects.map(approvedImage) : [], text: item.text } });
+      groups.push({ label: `${item.product}${item.subjects.length ? ` (${item.subjects.join(", ")})` : ""}`, values: { subjects: needsSubjects ? item.subjects.map(approvedImage) : [], text: item.text, art } });
     }
     for (const [gi, g] of groups.entries()) {
       const tag = `${order.id}-item${n}${groups.length > 1 ? `-${gi + 1}` : ""}-${item.product}`;
       const sideFiles = {};
       for (const side of t.spec.sides) {
         const r = await renderSide(t, side.id, g.values, fonts2, cfg.dpi);
-        const file = path16.join(renderDir, `${tag}-${side.id}.png`);
+        const file = path17.join(renderDir, `${tag}-${side.id}.png`);
         writePng(file, r.image, cfg.dpi);
         sideFiles[side.id] = file;
         pieces.push({ item: n, label: g.label, side: side.id, file, copies: item.quantity, cut: t.spec.cut, size_mm: r.size_mm });
@@ -72422,17 +72777,19 @@ async function createOrder(cfg, orderId, fonts2) {
           if (s.effective_dpi !== void 0 && s.effective_dpi < 150) problems.push(`Item ${n}: the pet in ${s.slot} prints at only ${s.effective_dpi} dpi and will look blurry`);
         }
       }
-      if (t.spec.cut === "juliet") {
-        const paperName = julietPaperFor(cfg, t, item);
-        const list = julietByPaper.get(paperName) ?? [];
+      if (t.spec.cut === "contour" && t.spec.layout === "page") {
+        for (const f of Object.values(sideFiles)) wholePages.push({ page: pageFor(cfg, t, item), file: f, label: g.label, copies: item.quantity });
+      } else if (t.spec.cut === "contour") {
+        const pageName = pageFor(cfg, t, item);
+        const list = contourByPage.get(pageName) ?? [];
         for (const f of Object.values(sideFiles)) {
           const size = pieceSize(f, cfg.dpi);
           for (let c = 0; c < item.quantity; c++) list.push({ file: f, label: `${g.label} #${c + 1}`, ...size });
         }
-        julietByPaper.set(paperName, list);
+        contourByPage.set(pageName, list);
       } else {
-        const paperName = item.paper ?? t.spec.default_paper ?? cfg.default_paper;
-        const pp = paper(cfg, paperName);
+        const pageName = pageFor(cfg, t, item);
+        const pp = page(cfg, pageName);
         const ids2 = t.spec.sides.map((s) => s.id);
         const job = {
           label: g.label,
@@ -72443,39 +72800,52 @@ async function createOrder(cfg, orderId, fonts2) {
           duplex: t.spec.duplex ?? "long-edge",
           quantity: item.quantity
         };
-        if (ids2.length > 2) problems.push(`Item ${n}: template has ${ids2.length} sides; only the first two are imposed`);
-        const res = await imposeGuillotine(cfg, pp.paper, pp.size_mm, job, path16.join(printDir, "guillotine"), tag);
-        guillotine.push({ item: n, label: g.label, paper: paperName, pdf: res.pdf, previews: res.previews, sheets_to_print: res.sheets_to_print, two_sided: res.two_sided, per_page: res.grid.per_page });
+        if (ids2.length > 2) problems.push(`Item ${n}: template has ${ids2.length} sides; only the first two are laid out`);
+        const res = await imposeGrid(cfg, pp.page, pp.size_mm, job, path17.join(printDir, "straight"), tag);
+        straight.push({ item: n, label: g.label, page: pageName, pdf: res.pdf, previews: res.previews, sheets_to_print: res.sheets_to_print, two_sided: res.two_sided, per_page: res.grid.per_page });
       }
     }
   }
-  const juliet = [];
-  for (const [paperName, list] of julietByPaper) {
-    const pp = paper(cfg, paperName);
-    const { area, keepouts } = julietArea(cfg, pp.paper, pp.size_mm);
-    const plan = packSheets(list, area, keepouts, cfg.juliet.gap_mm, pp.size_mm);
-    const res = await writeJulietSheets(plan, cfg.dpi, path16.join(printDir, "juliet"), `${order.id}-${paperName}`);
-    juliet.push({ paper: paperName, sheets: res.sheets, previews: res.previews, unplaced: plan.unplaced });
-    for (const u of plan.unplaced) problems.push(`Couldn't fit ${u} on ${paperName}`);
+  const contour = [];
+  for (const [pageName, list] of contourByPage) {
+    const pp = page(cfg, pageName);
+    const { area, keepouts } = sheetArea(pp.page, pp.size_mm);
+    const plan = packSheets(list, area, keepouts, cfg.sheet.gap_mm, pp.size_mm);
+    const res = await writeSheets(plan, cfg.dpi, path17.join(printDir, "contour"), `${order.id}-${pageName}`);
+    contour.push({ page: pageName, sheets: res.sheets, previews: res.previews, unplaced: plan.unplaced });
+    for (const u of plan.unplaced) problems.push(`Couldn't fit ${u} on ${pageName}`);
+  }
+  for (const w of wholePages) {
+    const outDir = path17.join(printDir, "contour");
+    fs17.mkdirSync(path17.join(outDir, "previews"), { recursive: true });
+    const base = path17.basename(w.file, ".png");
+    const out = path17.join(outDir, `${base}-sheet.png`);
+    fs17.copyFileSync(w.file, out);
+    const prev = path17.join(outDir, "previews", `${base}-sheet-preview.png`);
+    const { resize: resize2, readPngRaw: readPngRaw2 } = await Promise.resolve().then(() => (init_image(), image_exports));
+    writePng(prev, await resize2(readPngRaw2(w.file), 900));
+    const existing = contour.find((c) => c.page === w.page && c.sheets.includes(out));
+    if (!existing) contour.push({ page: w.page, sheets: Array(w.copies).fill(out), previews: [prev], unplaced: [] });
   }
   const lines = [];
-  for (const j of juliet) lines.push(`Juliet: ${j.sheets.length} sheet${j.sheets.length === 1 ? "" : "s"} on ${cfg.papers[j.paper]?.description || j.paper}, opened in Leonardo for print and cut.`);
-  for (const g of guillotine) lines.push(`Guillotine: ${g.label}, ${g.sheets_to_print} sheet${g.sheets_to_print === 1 ? "" : "s"} of ${cfg.papers[g.paper]?.description || g.paper}${g.two_sided ? ", printed two-sided" : ""}, ${g.per_page} per sheet.`);
+  const pageLabel = (name2) => cfg.pages[name2]?.description || name2;
+  for (const c of contour) lines.push(`Cut to shape: ${c.sheets.length} sheet${c.sheets.length === 1 ? "" : "s"} (${pageLabel(c.page)}) in print/contour, transparent PNGs with a cut border.`);
+  for (const g of straight) lines.push(`Straight cut: ${g.label}, ${g.sheets_to_print} sheet${g.sheets_to_print === 1 ? "" : "s"} (${pageLabel(g.page)}) in print/straight${g.two_sided ? ", two-sided" : ""}, ${g.per_page} per sheet, with crop marks.`);
   const summary = lines.join("\n");
-  const report = path16.join(odir, "render-report.json");
-  fs16.writeFileSync(report, JSON.stringify({ created_at: (/* @__PURE__ */ new Date()).toISOString(), pieces, juliet, guillotine, slots, problems, summary }, null, 2) + "\n");
+  const report = path17.join(odir, "render-report.json");
+  fs17.writeFileSync(report, JSON.stringify({ created_at: (/* @__PURE__ */ new Date()).toISOString(), pieces, contour, straight, slots, problems, summary }, null, 2) + "\n");
   if (!problems.length && statusIndex(order.status) < statusIndex("created")) {
     order.status = "created";
     order.history.push({ at: (/* @__PURE__ */ new Date()).toISOString(), status: "created", note: summary.replace(/\n/g, " ") });
   }
   writeOrder(cfg, order);
-  return { order_id: order.id, pieces, juliet, guillotine, slots, problems, summary, report };
+  return { order_id: order.id, pieces, contour, straight, slots, problems, summary, report };
 }
 
 // src/preflight/run.ts
 var import_pdf_lib2 = __toESM(require_cjs(), 1);
-import fs17 from "node:fs";
-import path17 from "node:path";
+import fs18 from "node:fs";
+import path18 from "node:path";
 init_image();
 init_spec();
 async function preflightOrder(cfg, orderId, fonts2) {
@@ -72483,35 +72853,36 @@ async function preflightOrder(cfg, orderId, fonts2) {
   const odir = orderDir(cfg, order.id);
   const checks = [];
   const add = (level, check2, detail) => checks.push({ ok: level !== "fail", level, check: check2, detail });
-  const reportFile = path17.join(odir, "render-report.json");
-  if (!fs17.existsSync(reportFile)) {
+  const reportFile = path18.join(odir, "render-report.json");
+  if (!fs18.existsSync(reportFile)) {
     add("fail", "Files made", "No print files yet; run create first");
     return finish(cfg, order.id, checks);
   }
-  const rr = JSON.parse(fs17.readFileSync(reportFile, "utf8"));
+  const rr = JSON.parse(fs18.readFileSync(reportFile, "utf8"));
   for (const p of rr.problems) add("fail", "Render", p);
   for (const piece of rr.pieces) {
-    const name2 = path17.basename(piece.file);
-    if (!fs17.existsSync(piece.file)) {
+    const name2 = path18.basename(piece.file);
+    if (!fs18.existsSync(piece.file)) {
       add("fail", "Files made", `${name2} is missing`);
       continue;
     }
     if (!name2.startsWith(order.id)) add("fail", "File names", `${name2} doesn't start with the order id`);
-    const buf = fs17.readFileSync(piece.file);
+    const buf = fs18.readFileSync(piece.file);
     const dpi = pngDpi(buf);
     if (dpi !== cfg.dpi) add("fail", "Resolution", `${name2} is marked ${dpi ?? "no"} dpi, expected ${cfg.dpi}`);
     const item = order.items[piece.item - 1];
     const t = loadTemplate(cfg, item.product, item.template, item.template_version);
     const { width, height } = sniffSize(buf);
-    if (piece.cut === "guillotine") {
+    if (piece.cut === "straight") {
       const [cw, ch] = canvasMm(t.spec);
       const ew = mmToPx(cw, cfg.dpi), eh = mmToPx(ch, cfg.dpi);
       if (Math.abs(width - ew) > 1 || Math.abs(height - eh) > 1) add("fail", "Size", `${name2} is ${width} x ${height} px; trim plus bleed at ${cfg.dpi} dpi is ${ew} x ${eh} px`);
       else add("pass", "Size", `${name2}: ${t.spec.trim_mm.join(" x ")} mm plus ${t.spec.bleed_mm} mm bleed`);
     } else {
       const img = readPngRaw(piece.file);
-      if (!edgeIsClear(img, 2)) add("fail", "Sticker edge", `${name2} has colour touching its edge, so Leonardo can't trace a clean cut line`);
-      else add("pass", "Sticker edge", `${name2}: clear all round, with a ${t.spec.border_mm} mm white border`);
+      if (t.spec.layout === "page") add("pass", "Sheet design", `${name2}: whole-page design`);
+      else if (!edgeIsClear(img, 2)) add("fail", "Cut edge", `${name2} has colour touching its edge, so there's no clean line to cut around`);
+      else add("pass", "Cut edge", `${name2}: clear all round, with a ${t.spec.border_mm} mm border`);
     }
   }
   for (const s of rr.slots) {
@@ -72536,46 +72907,45 @@ async function preflightOrder(cfg, orderId, fonts2) {
     try {
       const f = fonts2.find(fam, style);
       if (!f.licence) add("fail", "Font licence", `${fam} has no licence file beside it`);
-      else add("pass", "Font licence", `${fam}: ${path17.basename(f.licence)}`);
+      else add("pass", "Font licence", `${fam}: ${path18.basename(f.licence)}`);
     } catch (e) {
       add("fail", "Font", e.message);
     }
   }
-  for (const j of rr.juliet) {
-    const pp = paper(cfg, j.paper);
-    const { area } = julietArea(cfg, pp.paper, pp.size_mm);
-    for (const sheet of j.sheets) {
-      const name2 = path17.basename(sheet);
-      if (!fs17.existsSync(sheet)) {
+  for (const c of rr.contour) {
+    const pp = page(cfg, c.page);
+    const { area } = sheetArea(pp.page, pp.size_mm);
+    for (const sheet of [...new Set(c.sheets)]) {
+      const name2 = path18.basename(sheet);
+      if (!fs18.existsSync(sheet)) {
         add("fail", "Files made", `${name2} is missing`);
         continue;
       }
-      const buf = fs17.readFileSync(sheet);
+      const buf = fs18.readFileSync(sheet);
       if (pngDpi(buf) !== cfg.dpi) add("fail", "Resolution", `${name2} isn't marked ${cfg.dpi} dpi`);
       const img = readPngRaw(sheet);
       const ew = mmToPx(pp.size_mm[0], cfg.dpi), eh = mmToPx(pp.size_mm[1], cfg.dpi);
-      if (Math.abs(img.width - ew) > 1 || Math.abs(img.height - eh) > 1) add("fail", "Sheet size", `${name2} is ${img.width} x ${img.height} px, a ${pp.paper.page} page is ${ew} x ${eh} px`);
+      if (Math.abs(img.width - ew) > 1 || Math.abs(img.height - eh) > 1) add("fail", "Sheet size", `${name2} is ${img.width} x ${img.height} px, a ${pp.page.page} page is ${ew} x ${eh} px`);
       const box = alphaBBox(img);
       const ax = mmToPx(area.x, cfg.dpi), ay = mmToPx(area.y, cfg.dpi), aw = mmToPx(area.width, cfg.dpi), ah = mmToPx(area.height, cfg.dpi);
-      if (box && (box.x < ax - 2 || box.y < ay - 2 || box.x + box.width > ax + aw + 2 || box.y + box.height > ay + ah + 2)) add("fail", "Cut area", `${name2}: stickers reach outside the print-and-cut area`);
-      else add("pass", "Cut area", `${name2}: everything inside the cut area`);
+      if (box && (box.x < ax - 2 || box.y < ay - 2 || box.x + box.width > ax + aw + 2 || box.y + box.height > ay + ah + 2)) add("warn", "Page margins", `${name2}: artwork reaches into the page margins`);
+      else add("pass", "Page margins", `${name2}: everything inside the margins`);
     }
-    if (!pp.paper.print_and_cut_mm) add("warn", "Cut area", `${j.paper}: the print-and-cut area hasn't been measured yet, so a safe default was used`);
   }
-  for (const g of rr.guillotine) {
-    const name2 = path17.basename(g.pdf);
-    if (!fs17.existsSync(g.pdf)) {
+  for (const g of rr.straight) {
+    const name2 = path18.basename(g.pdf);
+    if (!fs18.existsSync(g.pdf)) {
       add("fail", "Files made", `${name2} is missing`);
       continue;
     }
-    const pdf = await import_pdf_lib2.PDFDocument.load(fs17.readFileSync(g.pdf));
-    const pp = paper(cfg, g.paper);
+    const pdf = await import_pdf_lib2.PDFDocument.load(fs18.readFileSync(g.pdf));
+    const pp = page(cfg, g.page);
     const bad = pdf.getPages().filter((p) => {
       const { width, height } = p.getSize();
       return Math.abs(width - pp.size_mm[0] * 72 / 25.4) > 1 || Math.abs(height - pp.size_mm[1] * 72 / 25.4) > 1;
     });
-    if (bad.length) add("fail", "Page size", `${name2}: ${bad.length} page(s) aren't ${pp.paper.page}`);
-    else add("pass", "Page size", `${name2}: ${pdf.getPageCount()} page(s), ${pp.paper.page}${g.two_sided ? ", two-sided" : ""}`);
+    if (bad.length) add("fail", "Page size", `${name2}: ${bad.length} page(s) aren't ${pp.page.page}`);
+    else add("pass", "Page size", `${name2}: ${pdf.getPageCount()} page(s), ${pp.page.page}${g.two_sided ? ", two-sided" : ""}`);
   }
   return finish(cfg, order.id, checks);
 }
@@ -72591,8 +72961,8 @@ function finish(cfg, orderId, checks) {
     ...checks.map((c) => `- ${icon[c.level]} ${c.check}: ${c.detail}`),
     ""
   ].join("\n");
-  const report = path17.join(odir, "preflight.md");
-  fs17.writeFileSync(report, md);
+  const report = path18.join(odir, "preflight.md");
+  fs18.writeFileSync(report, md);
   if (passed) {
     const order = readOrder(cfg, orderId);
     if (statusIndex(order.status) < statusIndex("preflight-passed")) {
@@ -72606,14 +72976,14 @@ function finish(cfg, orderId, checks) {
 function preflightFile(cfg, file) {
   const checks = [];
   const add = (level, check2, detail) => checks.push({ ok: level !== "fail", level, check: check2, detail });
-  const buf = fs17.readFileSync(file);
+  const buf = fs18.readFileSync(file);
   const kind = sniffKind(buf);
   if (kind === "png") {
     const { width, height } = sniffSize(buf);
     const dpi = pngDpi(buf);
     add(dpi === cfg.dpi ? "pass" : "warn", "Resolution", `${dpi ?? "no"} dpi marked; at ${cfg.dpi} dpi this prints ${(width / cfg.dpi * 25.4).toFixed(1)} x ${(height / cfg.dpi * 25.4).toFixed(1)} mm`);
     const img = readPngRaw(file);
-    add(edgeIsClear(img, 2) ? "pass" : "warn", "Transparent edge", edgeIsClear(img, 2) ? "edges are clear, good for a Leonardo trace" : "colour touches the edge; fine for a guillotine piece, not for a die-cut sticker");
+    add(edgeIsClear(img, 2) ? "pass" : "warn", "Transparent edge", edgeIsClear(img, 2) ? "edges are clear, good for cutting around the shape" : "colour touches the edge; fine for a straight-cut piece, not for a cut-to-shape sticker");
   } else if (file.toLowerCase().endsWith(".pdf")) {
     add("pass", "PDF", `${(buf.length / 1024).toFixed(0)} KB`);
   } else {
@@ -72623,8 +72993,8 @@ function preflightFile(cfg, file) {
 }
 
 // src/proof/make.ts
-import fs18 from "node:fs";
-import path18 from "node:path";
+import fs19 from "node:fs";
+import path19 from "node:path";
 init_spec();
 init_image();
 init_resvg();
@@ -72641,7 +73011,7 @@ function watermark(w, h, text2) {
 }
 async function proofImage(src, viewMm, canvas, out, fonts2, text2, maxPx) {
   const [vx, vy, vw, vh] = viewMm;
-  const uri = dataUri(fs18.readFileSync(src));
+  const uri = dataUri(fs19.readFileSync(src));
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${vw}mm" height="${vh}mm" viewBox="${vx} ${vy} ${vw} ${vh}"><rect x="${vx}" y="${vy}" width="${vw}" height="${vh}" fill="#ffffff"/><image x="0" y="0" width="${canvas[0]}" height="${canvas[1]}" preserveAspectRatio="none" xlink:href="${uri}"/><g transform="translate(${vx} ${vy})">${watermark(vw, vh, text2)}</g></svg>`;
   const width = vw >= vh ? maxPx : Math.round(maxPx * vw / vh);
   writePng(out, await renderSvg(svg, { width, fontBuffers: fonts2.buffers() }));
@@ -72649,19 +73019,19 @@ async function proofImage(src, viewMm, canvas, out, fonts2, text2, maxPx) {
 async function makeProofs(cfg, orderId, fonts2, opts = {}) {
   const order = readOrder(cfg, orderId);
   const odir = orderDir(cfg, order.id);
-  const rr = JSON.parse(fs18.readFileSync(path18.join(odir, "render-report.json"), "utf8"));
-  const outDir = path18.join(odir, "proof");
-  fs18.rmSync(outDir, { recursive: true, force: true });
-  fs18.mkdirSync(outDir, { recursive: true });
+  const rr = JSON.parse(fs19.readFileSync(path19.join(odir, "render-report.json"), "utf8"));
+  const outDir = path19.join(odir, "proof");
+  fs19.rmSync(outDir, { recursive: true, force: true });
+  fs19.mkdirSync(outDir, { recursive: true });
   const text2 = opts.text ?? "PROOF";
   const maxPx = opts.max_px ?? 1200;
   const files = [];
   for (const piece of rr.pieces) {
     const item = order.items[piece.item - 1];
     const t = loadTemplate(cfg, item.product, item.template, item.template_version);
-    const base = path18.basename(piece.file, ".png");
-    if (piece.cut === "juliet") {
-      const out2 = path18.join(outDir, `${base}-proof.png`);
+    const base = path19.basename(piece.file, ".png");
+    if (piece.cut === "contour") {
+      const out2 = path19.join(outDir, `${base}-proof.png`);
       await proofImage(piece.file, [0, 0, piece.size_mm[0], piece.size_mm[1]], piece.size_mm, out2, fonts2, text2, maxPx);
       files.push(out2);
       continue;
@@ -72669,18 +73039,181 @@ async function makeProofs(cfg, orderId, fonts2, opts = {}) {
     const canvas = canvasMm(t.spec);
     const b = t.spec.bleed_mm;
     const [tw, th] = t.spec.trim_mm;
-    const out = path18.join(outDir, `${base}-proof.png`);
+    const out = path19.join(outDir, `${base}-proof.png`);
     await proofImage(piece.file, [b, b, tw, th], canvas, out, fonts2, text2, maxPx);
     files.push(out);
     if (t.spec.fold && piece.side === t.spec.sides[0].id) {
       const f = t.spec.fold;
       const view = f.axis === "x" ? [b + f.at_mm, b, tw - f.at_mm, th] : [b, b + f.at_mm, tw, th - f.at_mm];
-      const front = path18.join(outDir, `${base}-front-panel-proof.png`);
+      const front = path19.join(outDir, `${base}-front-panel-proof.png`);
       await proofImage(piece.file, view, canvas, front, fonts2, text2, maxPx);
       files.push(front);
     }
   }
   return { files };
+}
+
+// src/subject/art.ts
+import fs20 from "node:fs";
+import path20 from "node:path";
+init_paths();
+init_svg();
+init_image();
+function findArtSlot(t, field) {
+  for (const [id, slot] of Object.entries(t.spec.slots)) {
+    if (slot.type !== "art" || slot.field !== field) continue;
+    const side = t.spec.sides.find((s) => new RegExp(`\\bid\\s*=\\s*["']${id}["']`).test(t.svgs[s.id]));
+    if (side) return { id, slot, side: side.id };
+  }
+  const fields = Object.values(t.spec.slots).filter((s) => s.type === "art").map((s) => s.field);
+  throw new Error(`Template ${t.name} has no art slot "${field}"${fields.length ? ` (it has: ${fields.join(", ")})` : "; add an art slot to the template first"}`);
+}
+function where(box, area) {
+  const cx = (box.x + box.width / 2 - area.x) / area.width;
+  const cy = (box.y + box.height / 2 - area.y) / area.height;
+  const h = cx < 0.36 ? "left" : cx > 0.64 ? "right" : "middle";
+  const v = cy < 0.36 ? "top" : cy > 0.64 ? "bottom" : "centre";
+  return v === "centre" && h === "middle" ? "centre" : `${v} ${h}`.replace("centre middle", "centre");
+}
+function layoutNotes(t, sideId, artId) {
+  const svg = t.svgs[sideId];
+  const u = t.spec.units_per_mm;
+  const art = slotBox(svg, artId);
+  const notes = [];
+  for (const [id, slot] of Object.entries(t.spec.slots)) {
+    if (id === artId || !new RegExp(`\\bid\\s*=\\s*["']${id}["']`).test(svg)) continue;
+    const b = slotBox(svg, id);
+    const sizeShare = Math.round(b.width * b.height / (art.width * art.height) * 100);
+    if (slot.type === "subject") notes.push(`a pet illustration will be placed over the ${where(b, art)} (about ${sizeShare}% of the area), so keep that area simple and uncluttered`);
+    if (slot.type === "text") notes.push(`words will be set over the ${where(b, art)}, so keep that area light and quiet for legibility`);
+  }
+  if (t.spec.fold) {
+    const f = t.spec.fold;
+    const [w] = [art.width / u];
+    if (f.axis === "x" && Math.abs(art.width / u - t.spec.trim_mm[0] - 2 * t.spec.bleed_mm) < 1) notes.push(`the image is a folded card spread: the left half is the back, the right half (from ${Math.round(f.at_mm / (w - 2 * t.spec.bleed_mm) * 100)}% across) is the front cover`);
+  }
+  return notes;
+}
+function buildArtPrompt(opts) {
+  const lines = [];
+  if (opts.refining) {
+    lines.push(`Edit the first image, artwork for a printed ${opts.product}.`);
+    lines.push(opts.extra?.trim() ? `Change: ${opts.extra.trim()}` : "Improve the quality and finish.");
+    lines.push("Keep everything else the same.");
+  } else {
+    lines.push(`Create artwork for a printed ${opts.product}, ${Math.round(opts.widthMm)} x ${Math.round(opts.heightMm)} mm.`);
+    lines.push(`Brief: ${opts.brief.trim() || "a pleasing decorative background"}`);
+    if (opts.theme) lines.push(`Occasion or theme: ${opts.theme}.`);
+    if (opts.style) lines.push(`Style: ${opts.style.trim()}`);
+    if (opts.hasRefs) lines.push("The images show the look to aim for; don't copy them exactly.");
+    if (opts.extra?.trim()) lines.push(`Also: ${opts.extra.trim()}`);
+  }
+  if (opts.layout.length) lines.push(`Layout: ${opts.layout.join("; ")}.`);
+  lines.push("No text, letters, numbers or logos anywhere. No animals or people unless the brief asks for them.");
+  lines.push("Fill the whole image edge to edge; the outer few millimetres may be trimmed. High detail, print quality.");
+  return lines.join("\n");
+}
+function nextRound2(dir) {
+  if (!fs20.existsSync(dir)) return 1;
+  const r = fs20.readdirSync(dir).map((d) => /^round-(\d+)$/.exec(d)?.[1]).filter(Boolean).map(Number);
+  return (r.length ? Math.max(...r) : 0) + 1;
+}
+async function generateArt(cfg, input, fonts2) {
+  let t;
+  let outRoot;
+  let theme;
+  let orderId;
+  if (input.order_id) {
+    const order = readOrder(cfg, input.order_id);
+    orderId = order.id;
+    const idx = (input.item ?? 1) - 1;
+    const item = order.items[idx];
+    if (!item) throw new Error(`Order ${order.id} has no item ${idx + 1}`);
+    if (!item.template) throw new Error(`Item ${idx + 1} has no template yet`);
+    t = loadTemplate(cfg, item.product, item.template, item.template_version);
+    theme = item.theme;
+    outRoot = path20.join(orderDir(cfg, order.id), "art", `item${idx + 1}-${input.field}`);
+  } else if (input.kind && input.name) {
+    t = loadTemplate(cfg, input.kind, input.name);
+    outRoot = path20.join(studio.scratch(cfg), "art", `${t.kind}-${t.name}-${input.field}`);
+  } else {
+    throw new Error("Give an order (order_id and item) or a template (kind and name)");
+  }
+  const { id, slot, side } = findArtSlot(t, input.field);
+  const box = slotBox(t.svgs[side], id);
+  const u = t.spec.units_per_mm;
+  const wMm = box.width / u, hMm = box.height / u;
+  const size = bestSize(wMm / hMm);
+  const notes = [];
+  const longPx = Math.max(...size.split("x").map(Number));
+  const printedDpi = Math.round(longPx / (Math.max(wMm, hMm) / 25.4));
+  if (printedDpi < 250) notes.push(`at ${size} the art prints at about ${printedDpi} dpi; fine for a backdrop, a little soft up close`);
+  const style = input.style ? loadStyle(cfg, input.style) : t.spec.style ? (() => {
+    try {
+      return loadStyle(cfg, t.spec.style);
+    } catch {
+      return null;
+    }
+  })() : null;
+  const refs = [];
+  if (input.from_variant) refs.push(fs20.readFileSync(input.from_variant));
+  for (const f of input.reference_files ?? []) refs.push(toReadableImage(f));
+  if (!input.from_variant && style) for (const f of style.exampleFiles.slice(0, 3)) refs.push(fs20.readFileSync(f));
+  const label = loadBaseSpec(t.kind, cfg).label.toLowerCase();
+  const prompt = buildArtPrompt({
+    product: label,
+    widthMm: wMm,
+    heightMm: hMm,
+    brief: input.brief ?? slot.brief,
+    theme,
+    style: style?.spec.prompt,
+    layout: layoutNotes(t, side, id),
+    extra: input.extra_prompt,
+    refining: !!input.from_variant,
+    hasRefs: refs.length > (input.from_variant ? 1 : 0)
+  });
+  const round = nextRound2(outRoot);
+  const rdir = path20.join(outRoot, `round-${round}`);
+  fs20.mkdirSync(rdir, { recursive: true });
+  fs20.writeFileSync(path20.join(rdir, "prompt.txt"), prompt + "\n");
+  const n = input.variants ?? cfg.openai.variants;
+  const model = style?.spec.model ?? cfg.openai.model;
+  const quality = style?.spec.quality ?? cfg.openai.quality;
+  const results = await Promise.allSettled(
+    Array.from(
+      { length: n },
+      () => refs.length ? openaiEdit(cfg, { prompt, images: refs.slice(0, 16), model, quality, size, transparent: false }, orderId) : openaiGenerate(cfg, { prompt, model, quality, size, transparent: false }, orderId)
+    )
+  );
+  const variants = [];
+  for (const r of results) {
+    if (r.status === "rejected") {
+      notes.push(String(r.reason?.message ?? r.reason));
+      continue;
+    }
+    const out = path20.join(rdir, `variant-${variants.length + 1}.png`);
+    writePng(out, await decodeImage(r.value, 4e3));
+    variants.push(out);
+  }
+  if (!variants.length) throw new Error(`No artwork came back. ${notes.join(" ")}`);
+  const sheet = path20.join(rdir, "contact-sheet.png");
+  await contactSheet(variants, fonts2, sheet);
+  return { round, size, variants, contact_sheet: sheet, prompt, notes };
+}
+function approveArt(cfg, orderId, item, field, variant) {
+  const order = readOrder(cfg, orderId);
+  const it = order.items[item - 1];
+  if (!it) throw new Error(`Order ${orderId} has no item ${item}`);
+  const odir = orderDir(cfg, orderId);
+  const src = path20.isAbsolute(variant) ? variant : within(odir, variant);
+  if (!fs20.existsSync(src)) throw new Error(`No such file: ${variant}`);
+  const dir = path20.join(odir, "art", `item${item}-${field}`);
+  fs20.mkdirSync(dir, { recursive: true });
+  const dest = path20.join(dir, `approved${path20.extname(src).toLowerCase() || ".png"}`);
+  fs20.copyFileSync(src, dest);
+  it.art[field] = path20.relative(odir, dest);
+  writeOrder(cfg, order);
+  return { approved: dest };
 }
 
 // src/server.ts
@@ -72713,48 +73246,44 @@ function tool(name2, description, shape, fn) {
   };
   server.registerTool.call(server, name2, { description, inputSchema: shape }, handler);
 }
-tool("studio_doctor", "Check that everything the toolbox needs is in place: Node, the renderer, the studio folder, fonts, templates, styles, API keys, the Epson printer and Leonardo. Each check says how to fix it.", {
+async function previewAfterSave(template, problems, notes, lib, extra) {
+  if (problems.some((p) => p.level === "error")) return [text({ saved: false, problems, notes, ...extra })];
+  const prev = await templatePreview(template, lib, path21.join(template.dir, "preview.png"));
+  return [text({ saved: true, version: template.version, dir: template.dir, preview: prev.file, problems, notes, slots: Object.keys(template.spec.slots), ...extra }), await look(prev.file, 1400)];
+}
+tool("studio_doctor", "Check that everything the toolbox needs is in place: Node, the renderer, the studio folder, fonts, templates, styles, the OpenAI key, the Figma token and Figma reads used this month. Each check says how to fix it.", {
   check_key_online: external_exports.boolean().optional().describe("Also ask OpenAI whether the key works (free)")
 }, async ({ check_key_online }) => [text(await doctor({ check_key_online }))]);
 tool("studio_init", "Create or repair the studio folder (orders, templates, styles, fonts, archive), the config, the starter open-licence fonts and the sample templates. Never overwrites her files.", {
   studio_dir: external_exports.string().optional().describe("Where the studio folder goes; default ~/StickerStudio")
 }, ({ studio_dir }) => [text(studioInit({ studio_dir }))]);
-tool("studio_config_get", "Show the studio settings: folder, dpi, papers, Juliet and guillotine settings, image model.", {}, () => [text(loadConfig())]);
-tool("studio_paper_save", "Add or update a paper preset (page size, description, printer margins, measured Juliet print-and-cut area).", {
-  name: external_exports.string().regex(/^[a-z0-9][a-z0-9-]*$/).describe("e.g. a4-matte-sticker"),
-  paper: PaperSchema,
+tool("studio_config_get", "Show the studio settings: folder, dpi, page presets, sheet and grid settings, image model, Figma file.", {}, () => [text(loadConfig())]);
+tool("studio_page_save", "Add or update a page preset for output files (page size, description, margins).", {
+  name: external_exports.string().regex(/^[a-z0-9][a-z0-9-]*$/).describe("e.g. a4 or a3-wide-margin"),
+  page: PageSchema,
   make_default: external_exports.boolean().optional()
-}, ({ name: name2, paper: paper2, make_default }) => {
+}, ({ name: name2, page: page2, make_default }) => {
   const cfg = loadConfig();
-  cfg.papers[name2] = paper2;
-  if (make_default) cfg.default_paper = name2;
+  cfg.pages[name2] = page2;
+  if (make_default) cfg.default_page = name2;
   saveConfig(cfg);
-  return [text({ saved: name2, papers: Object.keys(cfg.papers), default_paper: cfg.default_paper })];
+  return [text({ saved: name2, pages: Object.keys(cfg.pages), default_page: cfg.default_page })];
 });
 tool("studio_settings_save", "Change other studio settings. Pass only what changes.", {
   dpi: external_exports.number().int().min(150).max(1200).optional(),
-  printer_name: external_exports.string().optional(),
-  juliet: external_exports.object({ corner_keepout_mm: external_exports.number(), edge_margin_mm: external_exports.number(), gap_mm: external_exports.number() }).partial().optional(),
-  guillotine: external_exports.object({ crop_mark_length_mm: external_exports.number(), crop_mark_offset_mm: external_exports.number(), gutter: external_exports.enum(["bleed", "shared"]) }).partial().optional(),
-  openai: external_exports.object({ model: external_exports.string(), quality: external_exports.enum(["auto", "low", "medium", "high", "xhigh", "max"]), size: external_exports.string(), variants: external_exports.number().int().min(1).max(10) }).partial().optional()
+  sheet: external_exports.object({ gap_mm: external_exports.number() }).partial().optional(),
+  grid: external_exports.object({ crop_mark_length_mm: external_exports.number(), crop_mark_offset_mm: external_exports.number(), gutter: external_exports.enum(["bleed", "shared"]) }).partial().optional(),
+  openai: external_exports.object({ model: external_exports.string(), quality: external_exports.enum(["auto", "low", "medium", "high", "xhigh", "max"]), size: external_exports.string(), variants: external_exports.number().int().min(1).max(10) }).partial().optional(),
+  figma_file_url: external_exports.string().optional().describe("Her main Figma file of templates")
 }, (a) => {
   const cfg = loadConfig();
   if (a.dpi) cfg.dpi = a.dpi;
-  if (a.printer_name) cfg.printer.name = a.printer_name;
-  if (a.juliet) Object.assign(cfg.juliet, a.juliet);
-  if (a.guillotine) Object.assign(cfg.guillotine, a.guillotine);
+  if (a.sheet) Object.assign(cfg.sheet, a.sheet);
+  if (a.grid) Object.assign(cfg.grid, a.grid);
   if (a.openai) Object.assign(cfg.openai, a.openai);
+  if (a.figma_file_url) cfg.figma.file_url = a.figma_file_url;
   saveConfig(cfg);
   return [text(loadConfig())];
-});
-tool("studio_calibration_sheet", "Make a page with millimetre rulers and nested boxes to print once, to measure the printer margins and the largest print-and-cut area Leonardo accepts.", {
-  paper: external_exports.string().optional().describe("Paper preset name; default is the studio default")
-}, async ({ paper: paper2 }) => {
-  const cfg = loadConfig();
-  const pp = paper(cfg, paper2);
-  const out = path19.join(cfg.studio_dir, "calibration", `calibration-${pp.paper.page}.png`);
-  await calibrationSheet(pp.size_mm, cfg.dpi, out, fonts().buffers());
-  return [text({ file: out, page: pp.paper.page })];
 });
 tool("fonts_list", "List the fonts in the studio's fonts folder, their styles, and whether each has its licence file.", {}, () => [text(fonts().families())]);
 tool("fonts_add", "Copy a font into the studio's fonts folder together with its licence file. Only open-licence fonts (with a licence file) are accepted.", {
@@ -72763,16 +73292,16 @@ tool("fonts_add", "Copy a font into the studio's fonts folder together with its 
   family_folder: external_exports.string().regex(/^[a-z0-9][a-z0-9-]*$/).describe("Folder name, e.g. patrick-hand")
 }, ({ font_files, licence_file, family_folder }) => {
   const cfg = loadConfig();
-  if (!fs19.existsSync(licence_file)) throw new Error("Licence file not found; only fonts with a licence file can be added");
-  const lic = fs19.readFileSync(licence_file, "utf8");
+  if (!fs21.existsSync(licence_file)) throw new Error("Licence file not found; only fonts with a licence file can be added");
+  const lic = fs21.readFileSync(licence_file, "utf8");
   if (!/open font license|apache license|ubuntu font licence/i.test(lic)) throw new Error("That licence doesn't look like the SIL Open Font License or Apache License; check the font is free to use commercially");
-  const dir = path19.join(cfg.studio_dir, "fonts", family_folder);
-  fs19.mkdirSync(dir, { recursive: true });
+  const dir = path21.join(cfg.studio_dir, "fonts", family_folder);
+  fs21.mkdirSync(dir, { recursive: true });
   for (const f of font_files) {
     if (!/\.(ttf|otf)$/i.test(f)) throw new Error(`${f} isn't a .ttf or .otf file`);
-    fs19.copyFileSync(f, path19.join(dir, path19.basename(f)));
+    fs21.copyFileSync(f, path21.join(dir, path21.basename(f)));
   }
-  fs19.copyFileSync(licence_file, path19.join(dir, path19.basename(licence_file)));
+  fs21.copyFileSync(licence_file, path21.join(dir, path21.basename(licence_file)));
   return [text({ added: dir, families: new FontLibrary([dir]).families() })];
 });
 tool("order_schema", "The order.yaml format as JSON Schema, plus the list of statuses.", {}, () => [text({ statuses: STATUSES, schema: zodToJsonSchema(Order, "Order") })]);
@@ -72782,14 +73311,14 @@ tool("order_get", "Read an order (order.yaml) and list the files in its folder."
   const order = readOrder(cfg, order_id);
   const dir = orderDir(cfg, order_id);
   const files = [];
-  const walk = (d) => {
-    for (const e of fs19.readdirSync(d, { withFileTypes: true })) {
-      const p = path19.join(d, e.name);
-      if (e.isDirectory()) walk(p);
-      else files.push(path19.relative(dir, p));
+  const walk2 = (d) => {
+    for (const e of fs21.readdirSync(d, { withFileTypes: true })) {
+      const p = path21.join(d, e.name);
+      if (e.isDirectory()) walk2(p);
+      else files.push(path21.relative(dir, p));
     }
   };
-  walk(dir);
+  walk2(dir);
   return [text({ folder: dir, order, files })];
 });
 tool("order_save", "Create or replace an order from YAML (the order.yaml format). Validates it against the products and templates, creates orders/<id>/ and writes order.yaml. Use order_add_photos for photos.", {
@@ -72798,7 +73327,7 @@ tool("order_save", "Create or replace an order from YAML (the order.yaml format)
 }, ({ yaml, overwrite }) => {
   const cfg = loadConfig();
   const order = parseOrder(yaml);
-  if (!overwrite && fs19.existsSync(path19.join(orderDir(cfg, order.id), "order.yaml"))) throw new Error(`Order ${order.id} already exists; pass overwrite to replace it`);
+  if (!overwrite && fs21.existsSync(path21.join(orderDir(cfg, order.id), "order.yaml"))) throw new Error(`Order ${order.id} already exists; pass overwrite to replace it`);
   const file = writeOrder(cfg, order);
   const check2 = validateOrder(cfg, order);
   return [text({ saved: file, ...check2 })];
@@ -72824,13 +73353,15 @@ tool("order_set_status", "Move an order's status (intake, subjects-approved, cre
   note: external_exports.string().optional(),
   allow_backwards: external_exports.boolean().optional()
 }, ({ order_id, status, note, allow_backwards }) => [text(setStatus(loadConfig(), order_id, status, note, allow_backwards))]);
-tool("subject_prepare", "Make 2-3 styled variants of one pet from its photo with the OpenAI image edit API (paid), each with a transparent background, plus a numbered contact sheet. Style 'photo' (or no style) just cuts out the photo. Returns the files and shows the contact sheet.", {
+tool("subject_prepare", "Design one pet: 2-3 variants drawn from its photo by the OpenAI image model (paid), in the chosen style and pose, each on a transparent background, plus a numbered contact sheet. Give from_variant to refine a variant she liked instead of starting again. Style 'photo' (or no style) just cuts out the photo.", {
   order_id: external_exports.string(),
   subject: external_exports.string(),
   photo: external_exports.string().optional().describe("Photo path relative to the order folder; default is the subject's first photo"),
   variants: external_exports.number().int().min(1).max(6).optional(),
   style: external_exports.string().optional().describe("Override the subject's style for this round"),
-  extra_prompt: external_exports.string().optional().describe("Her change request for this round, in plain words")
+  extra_prompt: external_exports.string().optional().describe("Her change request for this round, in plain visual words"),
+  pose: external_exports.string().optional().describe("Pose, expression, outfit or props, e.g. 'sitting, head tilted, wearing a party hat'"),
+  from_variant: external_exports.string().optional().describe("Refine this earlier variant (path relative to the order folder)")
 }, async (a) => {
   const cfg = loadConfig();
   const res = await prepareSubject(cfg, a, fonts());
@@ -72844,7 +73375,7 @@ tool("subject_import", "Use an image she already has (e.g. made in ChatGPT) as a
   const res = await importSubjectImage(loadConfig(), order_id, subject, file);
   return [text(res), await look(res.variant)];
 });
-tool("subject_approve", "Record her pick: copies the chosen variant to approved.png for the pet. When every pet is approved the order moves to subjects-approved.", {
+tool("subject_approve", "Record her pick of a pet design: copies the chosen variant to approved.png for the pet. When every pet is approved the order moves to subjects-approved.", {
   order_id: external_exports.string(),
   subject: external_exports.string(),
   variant: external_exports.string().describe("Variant path relative to the order folder, e.g. subjects/biscuit/round-1/variant-2.png")
@@ -72853,6 +73384,28 @@ tool("image_look", "Show Claude a small copy of an image file (to compare a vari
   file: external_exports.string(),
   max_px: external_exports.number().int().min(200).max(1600).optional()
 }, async ({ file, max_px }) => [await look(file, max_px)]);
+tool("art_generate", "Design artwork for a template's art slot (a card backdrop, a scene, a sticker background): 2-3 variants from the OpenAI image model (paid), sized to the slot at the model's best resolution, with the pet and text areas kept calm. For an order item, or for a template's sample art. Give from_variant to refine one she liked. Shows a contact sheet.", {
+  order_id: external_exports.string().optional(),
+  item: external_exports.number().int().min(1).optional().describe("Item number in the order, from 1"),
+  kind: external_exports.string().optional().describe("Template kind, when making a template's sample art"),
+  name: external_exports.string().optional().describe("Template name, when making a template's sample art"),
+  field: external_exports.string().describe("The art slot's field, e.g. backdrop"),
+  brief: external_exports.string().optional().describe("What the art should be; defaults to the slot's brief"),
+  extra_prompt: external_exports.string().optional(),
+  style: external_exports.string().optional().describe("Style preset to use"),
+  reference_files: external_exports.array(external_exports.string()).optional().describe("Her inspiration images (full paths)"),
+  from_variant: external_exports.string().optional().describe("Full path of a variant to refine"),
+  variants: external_exports.number().int().min(1).max(6).optional()
+}, async (a) => {
+  const res = await generateArt(loadConfig(), a, fonts());
+  return [text(res), await look(res.contact_sheet, 1400)];
+});
+tool("art_approve", "Record her pick of artwork for an order item's art slot.", {
+  order_id: external_exports.string(),
+  item: external_exports.number().int().min(1),
+  field: external_exports.string(),
+  variant: external_exports.string().describe("Path of the chosen image (relative to the order folder, or full path, e.g. her own artwork)")
+}, ({ order_id, item, field, variant }) => [text(approveArt(loadConfig(), order_id, item, field, variant))]);
 tool("style_list", "List her style presets.", {}, () => [text(listStyles(loadConfig()))]);
 tool("style_get", "Read a style preset (current version unless one is given).", { name: external_exports.string(), version: external_exports.number().int().optional() }, ({ name: name2, version: version2 }) => [text(loadStyle(loadConfig(), name2, version2))]);
 tool("style_save", "Create a style preset, or save a changed one as a new version (earlier versions are kept so reorders match).", {
@@ -72865,7 +73418,7 @@ tool("style_save", "Create a style preset, or save a changed one as a new versio
   quality: external_exports.enum(["auto", "low", "medium", "high", "xhigh", "max"]).optional(),
   change_note: external_exports.string().optional()
 }, (a) => [text(saveStyle(loadConfig(), a))]);
-tool("product_list", "List the product kinds (base specs): trim size, bleed, safe zone, cut route (Juliet or guillotine), sides and fold.", {}, () => [text(listBaseSpecs(loadConfig()))]);
+tool("product_list", "List the product kinds (base specs): trim size, bleed, safe zone, cut (contour or straight), sides and fold. A Figma frame for a side must have the proportions of trim plus bleed.", {}, () => [text(listBaseSpecs(loadConfig()))]);
 tool("template_list", "List templates, optionally for one product kind, with their current version and preview.", { kind: external_exports.string().optional() }, ({ kind }) => [text(listTemplates(loadConfig(), kind))]);
 tool("template_get", "Read a template: its merged spec, SVG text per side and folder.", {
   kind: external_exports.string(),
@@ -72875,7 +73428,7 @@ tool("template_get", "Read a template: its merged spec, SVG text per side and fo
   const t = loadTemplate(loadConfig(), kind, name2, version2);
   return [text({ dir: t.dir, version: t.version, canvas_mm: canvasMm(t.spec), spec: t.spec, svgs: t.svgs })];
 });
-tool("template_save", "Save a template as a new version (version 1 for a new one). Give the SVG per side as text or as files, and spec fields (anything left out comes from the product's base spec or the previous version). It is checked, and saved only if it has no errors. Set make_current once she approves the preview.", {
+tool("template_save", "Save a template drawn as SVG in millimetres (when it isn't coming from Figma) as a new version (version 1 for a new one). Give the SVG per side as text or as files, and spec fields (anything left out comes from the product's base spec or the previous version). It is checked, and saved only if it has no errors. Set make_current once she approves the preview.", {
   kind: external_exports.string(),
   name: external_exports.string().regex(/^[a-z0-9][a-z0-9-]*$/),
   spec: external_exports.record(external_exports.string(), external_exports.unknown()).describe("Spec fields: description, slots, style, and any size overrides"),
@@ -72888,9 +73441,7 @@ tool("template_save", "Save a template as a new version (version 1 for a new one
   const cfg = loadConfig();
   const lib = fonts();
   const { template, problems } = saveTemplateVersion(cfg, a, lib, !!a.make_current);
-  if (problems.some((p) => p.level === "error")) return [text({ saved: false, problems })];
-  const prev = await templatePreview(template, lib, path19.join(template.dir, "preview.png"));
-  return [text({ saved: true, version: template.version, current: !!a.make_current, dir: template.dir, preview: prev.file, problems, slots: prev.slots }), await look(prev.file, 1400)];
+  return previewAfterSave(template, problems, [], lib, { current: !!a.make_current });
 });
 tool("template_set_current", "Make a saved version the one new orders use (after she approves it, or to go back).", {
   kind: external_exports.string(),
@@ -72920,35 +73471,72 @@ tool("template_preview", "Render a template with the placeholder pet and sample 
   const lib = fonts();
   const t = loadTemplate(cfg, a.kind, a.name, a.version);
   const { sampleValues: sampleValues2 } = await Promise.resolve().then(() => (init_compose(), compose_exports));
-  const values = sampleValues2(t, a.pet_image ? fs19.readFileSync(a.pet_image) : void 0);
+  const values = sampleValues2(t, a.pet_image ? fs21.readFileSync(a.pet_image) : void 0);
   if (a.text) Object.assign(values.text, a.text);
-  const out = path19.join(cfg.studio_dir, "scratch", `${a.kind}-${a.name}-v${t.version}-preview.png`);
+  const out = path21.join(cfg.studio_dir, "scratch", `${a.kind}-${a.name}-v${t.version}-preview.png`);
   const res = await templatePreview(t, lib, out, { values, guides: a.guides });
   return [text(res), await look(res.file, 1400)];
 });
-tool("order_create", "Render every item of an order at print resolution from its approved pets and templates, then lay them out: Juliet items onto transparent sticker sheets for Leonardo, guillotine items into PDFs with bleed and crop marks. Writes orders/<id>/print/ and a render report, and moves the order to 'created' when nothing failed.", {
+tool("figma_import", "Make a template from Figma frames, one per side (e.g. a card's outside and inside). Everything drawn in the frame is kept; layers named slot-subject, slot-subject-2, slot-text-<field> and slot-art-<field> become the places for pets, the customer's words (font, size and colour come from the Figma text layer) and generated art. Uses 2 Figma reads (the free plan allows about 20 a month). Saves a new version and returns a preview.", {
+  kind: external_exports.string(),
+  name: external_exports.string().regex(/^[a-z0-9][a-z0-9-]*$/),
+  sides: external_exports.record(external_exports.string(), external_exports.string()).describe("Figma frame link per side id, from Copy link to selection"),
+  spec: external_exports.record(external_exports.string(), external_exports.unknown()).optional().describe("Spec fields to set: description, style, slot settings by slot id (e.g. a brief for an art slot)"),
+  change_note: external_exports.string().optional(),
+  make_current: external_exports.boolean().optional()
+}, async (a) => {
+  const cfg = loadConfig();
+  const lib = fonts();
+  const res = await importFromFigma(cfg, a, lib);
+  return previewAfterSave(res.template, res.problems, res.notes, lib, { figma_reads_this_month: res.figma_reads_this_month, current: !!a.make_current });
+});
+tool("figma_reimport", "Pull a Figma-made template again after she changed it in Figma, as a new version (2 Figma reads). Slot settings tuned earlier (minimum text size, briefs) are kept.", {
+  kind: external_exports.string(),
+  name: external_exports.string(),
+  change_note: external_exports.string().optional(),
+  make_current: external_exports.boolean().optional()
+}, async (a) => {
+  const cfg = loadConfig();
+  const lib = fonts();
+  const res = await reimportFromFigma(cfg, a.kind, a.name, lib, a);
+  return previewAfterSave(res.template, res.problems, res.notes, lib, { figma_reads_this_month: res.figma_reads_this_month, current: !!a.make_current });
+});
+tool("figma_import_svg", "Make a template from frames she exported from Figma by hand (Export > SVG with 'Include id attribute' ticked). Costs no Figma reads. Slot layers must be rectangles named slot-...; set text fonts in spec.slots.", {
+  kind: external_exports.string(),
+  name: external_exports.string().regex(/^[a-z0-9][a-z0-9-]*$/),
+  files: external_exports.record(external_exports.string(), external_exports.string()).describe("SVG file path per side id"),
+  spec: external_exports.record(external_exports.string(), external_exports.unknown()).optional(),
+  change_note: external_exports.string().optional(),
+  make_current: external_exports.boolean().optional()
+}, async (a) => {
+  const cfg = loadConfig();
+  const lib = fonts();
+  const res = await importFigmaSvgFiles(cfg, a, lib);
+  return previewAfterSave(res.template, res.problems, res.notes, lib, { current: !!a.make_current });
+});
+tool("order_create", "Render every item of an order at full print resolution from its approved pets, approved art and templates, and lay the results out as finished files: contour-cut pieces (stickers, shaped bookmarks) as transparent PNG sheets with a cut border in print/contour, straight-cut pieces (cards, postcards, bookmarks) as PDFs with bleed and crop marks in print/straight. Moves the order to 'created' when nothing failed.", {
   order_id: external_exports.string()
 }, async ({ order_id }) => {
   const cfg = loadConfig();
   const res = await createOrder(cfg, order_id, fonts());
-  const previews = [...res.juliet.flatMap((j) => j.previews), ...res.guillotine.flatMap((g) => g.previews)].slice(0, 4);
+  const previews = [...res.contour.flatMap((c) => c.previews), ...res.straight.flatMap((g) => g.previews)].slice(0, 4);
   return [text(res), ...await Promise.all(previews.map((p) => look(p, 900)))];
 });
-tool("layout_sheet", "Pack loose sticker PNGs (transparent, with their white border) onto Juliet sheets, outside of an order.", {
+tool("layout_sheet", "Pack loose transparent PNGs (stickers with their cut border) onto page-size sheets, outside of an order.", {
   files: external_exports.array(external_exports.object({ file: external_exports.string(), copies: external_exports.number().int().min(1).default(1) })).min(1),
-  paper: external_exports.string().optional(),
+  page: external_exports.string().optional().describe("Page preset; default is the studio default"),
   out_dir: external_exports.string().describe("Folder for the sheets"),
   name: external_exports.string().regex(/^[a-z0-9][a-z0-9-]*$/)
-}, async ({ files, paper: paper2, out_dir, name: name2 }) => {
+}, async ({ files, page: page2, out_dir, name: name2 }) => {
   const cfg = loadConfig();
-  const pp = paper(cfg, paper2);
-  const pieces = files.flatMap((f) => Array.from({ length: f.copies }, (_, i) => ({ file: f.file, label: `${path19.basename(f.file)} #${i + 1}`, ...pieceSize(f.file, cfg.dpi) })));
-  const { area, keepouts } = julietArea(cfg, pp.paper, pp.size_mm);
-  const plan = packSheets(pieces, area, keepouts, cfg.juliet.gap_mm, pp.size_mm);
-  const res = await writeJulietSheets(plan, cfg.dpi, out_dir, name2);
+  const pp = page(cfg, page2);
+  const pieces = files.flatMap((f) => Array.from({ length: f.copies }, (_, i) => ({ file: f.file, label: `${path21.basename(f.file)} #${i + 1}`, ...pieceSize(f.file, cfg.dpi) })));
+  const { area, keepouts } = sheetArea(pp.page, pp.size_mm);
+  const plan = packSheets(pieces, area, keepouts, cfg.sheet.gap_mm, pp.size_mm);
+  const res = await writeSheets(plan, cfg.dpi, out_dir, name2);
   return [text({ ...res, unplaced: plan.unplaced }), ...await Promise.all(res.previews.slice(0, 2).map((p) => look(p)))];
 });
-tool("preflight_order", "Check an order's print files before printing: sizes at 300 dpi, bleed, sticker edges clear for Leonardo, text fits, pets sharp enough, fonts licensed, sheets inside the cut area, PDF page sizes. Writes preflight.md and moves the order to 'preflight-passed' if all pass.", {
+tool("preflight_order", "Check an order's finished files: sizes at 300 dpi, bleed, clear edges around contour-cut pieces, text fits, pets and art sharp enough, fonts licensed, sheets inside the page margins, PDF page sizes. Writes preflight.md and moves the order to 'preflight-passed' if all pass.", {
   order_id: external_exports.string()
 }, async ({ order_id }) => [text(await preflightOrder(loadConfig(), order_id, fonts()))]);
 tool("preflight_file", "Quick checks on any one PNG or PDF: resolution, printed size, transparent edges.", { file: external_exports.string() }, ({ file }) => [text(preflightFile(loadConfig(), file))]);

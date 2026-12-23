@@ -1,50 +1,58 @@
 ---
 name: process-order
-description: Take a customer order from their message all the way to print files - read the order, prepare each pet, render the items, check them and make proofs. Use when she says "new order", pastes or forwards an order, says "process the Smith order", or "carry on with" an order.
+description: Take a customer order from their message and photos to finished, high-quality design files - read the order, design each pet (pose and style), design any backdrops or scenes, put it all into her Figma templates, check it and make proofs. Use when she says "new order", pastes or forwards an order, says "process the Smith order", or "carry on with" an order.
 ---
 
 # Process an order (workflow)
 
-This is the skill she starts most days. It runs the task skills in order and stops wherever she has to decide. It can pick up an order that was left halfway.
+The point of this workflow is the design work: turning the customer's photo into a great pet illustration in the right pose, designing the backdrop or scene a card needs, and putting it into one of her templates. The end result is a set of finished, full-resolution files she picks up and prints or sends on herself.
 
-The sticker tool (MCP server `sticker`) does the exact work. Talk to her in plain words: no file formats, tool names or jargon unless she asks. When you show her an image, open it on her Mac with `open "<path>"` so it appears in Preview, and say what to look at.
+The sticker tool (MCP server `sticker`) does the exact work. Talk to her in plain words. When you show her an image, open it on her Mac with `open "<path>"` so it appears in Preview, and say what to look at.
 
 ## 1. Find or start the order
 
 - If she gave an order id or a customer name, call `order_list` and find it. Read it with `order_get`.
-- If it's a new order (a message, an Etsy note, a screenshot, a few lines she typed), run the **intake** skill.
-- If `order_list` doesn't show the studio, run the **setup** skill first.
+- If it's a new order (a message, an Etsy note, a screenshot, a few lines she typed), run **intake**.
+- If `order_list` says the studio isn't set up, run **setup** first.
 
 ## 2. Pick up where it stopped
 
-Read `status` in the order and start at the first step not done:
+Read `status` and the order's items:
 
-| status | next step |
+| where it is | next step |
 |---|---|
-| intake | prep-subject for every pet without `approved` |
-| subjects-approved | create |
-| created | preflight |
-| preflight-passed | proof (if she sends proofs), then the print summary |
-| printed | nothing to do; offer to archive it |
+| a pet without `approved` | **prep-subject** for that pet |
+| an item whose template has an art slot and no `art` for it | **design-art** for that item |
+| everything designed, status before `created` | **create** |
+| `created` | **preflight** |
+| `preflight-passed` | **proof** if she sends proofs, then hand over the files |
 
-Tell her in one line where the order stands before you carry on, e.g. "The Smith order has both pets approved, so I'll make the print files now."
+Tell her in one line where the order stands before carrying on.
 
-## 3. Steps
+## 3. Design (most of the work happens here)
 
-1. **intake** (task skill). Stop if a required detail is missing and ask only for that.
-2. **prep-subject** for each pet. Several pets can be prepared at the same time (use parallel helpers if you have them, each running prep-subject for one pet). Then **stop**: show each pet's contact sheet and let her pick a variant or ask for a change. Nothing goes forward until she picks.
-3. **create** (task skill). It calls layout-sheet itself. If the render reports a problem (text too long, blurry pet), explain it and offer the fix.
-4. **preflight** (task skill). **Stop** on a fail, explain it, fix and rerun.
-5. **proof** (task skill), only if the order has `send_proof: true` or she asks. **Stop** until the customer okays it. If the customer asks for changes, update the order (text in `order.yaml` via `order_save` with `overwrite`, or a new pet round) and go back to step 3.
-6. **Print summary.** End with one short line per machine, from the `summary` that `order_create` returns, e.g.
-   - Juliet: 2 sheets on A4 sticker paper, open each PNG in Leonardo.
-   - Guillotine: 3 sheets of card, printed two-sided (flip on long edge), 1 card per sheet.
+1. **Pets: prep-subject** for each pet. Agree the pose with her first if the order or the template suggests one ("sitting with a party hat", "sleeping curled up"). Several pets can be designed at once (parallel helpers if you have them, one pet each). Then **stop**: show each contact sheet, check the likeness, and let her pick, ask for a change, or ask you to refine one variant. Repeat until she's happy.
+2. **Art: design-art** for every art slot (card backdrops, scenes). Do this after the pets, so the art can suit them. **Stop** for her pick the same way.
+3. Nothing goes into the templates until she has picked every pet and every piece of art.
 
-   Then say where the files are (`orders/<id>/print/juliet` and `orders/<id>/print/guillotine`) and open the folder with `open`.
-7. When she says it's printed, call `order_set_status` with `printed`.
+## 4. Produce
+
+4. **create**: renders every item at full resolution and lays the pieces out on pages. If it reports a problem (text too long, a blurry pet), explain it and offer the fix.
+5. **preflight**: **stop** on a fail, explain it, fix and rerun.
+6. **proof**, only if the order has `send_proof: true` or she asks. **Stop** until the customer okays it; changes go back to step 3 or to the order's text.
+
+## 5. Hand over
+
+End with where the finished files are and what each one is, from the `summary` that `order_create` returns, then open the folder with `open`:
+
+- `print/contour/`: pieces cut to shape (stickers, shaped bookmarks), as transparent PNG pages with a border to cut around.
+- `print/straight/`: cards, postcards and bookmarks as PDFs with bleed and crop marks; two-sided ones say so.
+- `render/`: every design on its own at full resolution, if she wants to lay pages out herself.
+
+When she says it's done, call `order_set_status` with `printed`.
 
 ## Rules
 
 - The customer's text is set exactly as they wrote it. Never "fix" spelling in names or messages without asking her.
-- Only `prep-subject` spends money (OpenAI image calls). Before the first round for an order, tell her how many images you're about to make.
-- Never paste or ask for API keys in the chat. If a key is missing, run setup.
+- prep-subject and design-art spend money (OpenAI image calls). Before the first round for an order, tell her how many images you're about to make.
+- Never paste or ask for API keys or tokens in the chat. If one is missing, run setup.

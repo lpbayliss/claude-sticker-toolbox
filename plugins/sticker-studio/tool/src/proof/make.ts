@@ -44,7 +44,7 @@ export async function makeProofs(cfg: Config, orderId: string, fonts: FontLibrar
     const item = order.items[piece.item - 1];
     const t = loadTemplate(cfg, item.product, item.template!, item.template_version);
     const base = path.basename(piece.file, ".png");
-    if (piece.cut === "juliet") {
+    if (piece.cut === "contour") {
       const out = path.join(outDir, `${base}-proof.png`);
       await proofImage(piece.file, [0, 0, piece.size_mm[0], piece.size_mm[1]], piece.size_mm, out, fonts, text, maxPx);
       files.push(out);

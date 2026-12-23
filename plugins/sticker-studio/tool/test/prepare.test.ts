@@ -49,7 +49,7 @@ test("prepare makes variants on an opaque result, cuts the background out, and a
   writeOrder(cfg, {
     id: "test-order", status: "intake", history: [],
     subjects: { biscuit: { kind: "dog", photos: [], keep: ["white patch over left eye"], style: "watercolour" } },
-    items: [{ product: "sticker-sheet", template: "pet-portrait", quantity: 1, subjects: ["biscuit"], text: {} }],
+    items: [{ product: "sticker-sheet", template: "pet-portrait", quantity: 1, subjects: ["biscuit"], text: {}, art: {} }],
   });
   addPhotos(cfg, "test-order", "biscuit", [pet]);
 

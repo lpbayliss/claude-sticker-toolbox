@@ -1,14 +1,16 @@
 {
   "name": "sticker-toolbox",
-  "owner": { "name": "lpbayliss" },
+  "owner": {
+    "name": "lpbayliss"
+  },
   "metadata": {
-    "description": "Tools for a small custom sticker and card business: pet orders to print-ready files."
+    "description": "Tools for a small custom pet sticker and card business: design work from customer photos and Figma templates to finished files."
   },
   "plugins": [
     {
       "name": "sticker-studio",
       "source": "./plugins/sticker-studio",
-      "description": "Turns customer pet orders into print-ready stickers, cards, postcards and bookmarks for the Siser Juliet and the guillotine."
+      "description": "Designs custom pet stickers and cards from customer photos and her Figma templates, through to finished, full-resolution files."
     }
   ]
 }

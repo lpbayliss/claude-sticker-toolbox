@@ -1,14 +1,22 @@
 {
   "kind": "postcard",
   "label": "Postcard A6",
-  "trim_mm": [148, 105],
+  "trim_mm": [
+    148,
+    105
+  ],
   "bleed_mm": 3,
   "safe_mm": 5,
-  "cut": "guillotine",
+  "cut": "straight",
   "sides": [
-    { "id": "front", "file": "front.svg" },
-    { "id": "back", "file": "back.svg" }
+    {
+      "id": "front",
+      "file": "front.svg"
+    },
+    {
+      "id": "back",
+      "file": "back.svg"
+    }
   ],
-  "duplex": "long-edge",
-  "default_paper": "a4-plain"
+  "duplex": "long-edge"
 }

@@ -5,7 +5,7 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
 import { zodToJsonSchema } from "zod-to-json-schema";
-import { loadConfig, saveConfig, PaperSchema, paper as paperPreset } from "./core/config.js";
+import { loadConfig, saveConfig, PageSchema, page as pagePreset } from "./core/config.js";
 import { within } from "./core/paths.js";
 import { FontLibrary } from "./text/fonts.js";
 import { doctor, studioInit, fontDirs } from "./setup/setup.js";
@@ -18,7 +18,9 @@ import { templatePreview } from "./template/preview.js";
 import { createOrder } from "./render/order.js";
 import { preflightFile, preflightOrder } from "./preflight/run.js";
 import { makeProofs } from "./proof/make.js";
-import { calibrationSheet, julietArea, packSheets, pieceSize, writeJulietSheets } from "./layout/juliet.js";
+import { sheetArea, packSheets, pieceSize, writeSheets } from "./layout/sheet.js";
+import { importFromFigma, importFigmaSvgFiles, reimportFromFigma, figmaReadsThisMonth } from "./template/figma.js";
+import { generateArt, approveArt } from "./subject/art.js";
 import { readImage, resize, encodePng } from "./raster/image.js";
 import { canvasMm } from "./template/spec.js";
 import { VERSION } from "./version.js";
@@ -54,9 +56,15 @@ function tool<S extends z.ZodRawShape>(name: string, description: string, shape:
   (server.registerTool as unknown as (n: string, c: object, h: typeof handler) => void).call(server, name, { description, inputSchema: shape }, handler);
 }
 
+async function previewAfterSave(template: import("./template/store.js").Template, problems: import("./template/store.js").Problem[], notes: string[], lib: FontLibrary, extra: Record<string, unknown>): Promise<Content[]> {
+  if (problems.some((p) => p.level === "error")) return [text({ saved: false, problems, notes, ...extra })];
+  const prev = await templatePreview(template, lib, path.join(template.dir, "preview.png"));
+  return [text({ saved: true, version: template.version, dir: template.dir, preview: prev.file, problems, notes, slots: Object.keys(template.spec.slots), ...extra }), await look(prev.file, 1400)];
+}
+
 // ---------------- setup ----------------
 
-tool("studio_doctor", "Check that everything the toolbox needs is in place: Node, the renderer, the studio folder, fonts, templates, styles, API keys, the Epson printer and Leonardo. Each check says how to fix it.", {
+tool("studio_doctor", "Check that everything the toolbox needs is in place: Node, the renderer, the studio folder, fonts, templates, styles, the OpenAI key, the Figma token and Figma reads used this month. Each check says how to fix it.", {
   check_key_online: z.boolean().optional().describe("Also ask OpenAI whether the key works (free)"),
 }, async ({ check_key_online }) => [text(await doctor({ check_key_online }))]);
 
@@ -64,45 +72,35 @@ tool("studio_init", "Create or repair the studio folder (orders, templates, styl
   studio_dir: z.string().optional().describe("Where the studio folder goes; default ~/StickerStudio"),
 }, ({ studio_dir }) => [text(studioInit({ studio_dir }))]);
 
-tool("studio_config_get", "Show the studio settings: folder, dpi, papers, Juliet and guillotine settings, image model.", {}, () => [text(loadConfig())]);
+tool("studio_config_get", "Show the studio settings: folder, dpi, page presets, sheet and grid settings, image model, Figma file.", {}, () => [text(loadConfig())]);
 
-tool("studio_paper_save", "Add or update a paper preset (page size, description, printer margins, measured Juliet print-and-cut area).", {
-  name: z.string().regex(/^[a-z0-9][a-z0-9-]*$/).describe("e.g. a4-matte-sticker"),
-  paper: PaperSchema,
+tool("studio_page_save", "Add or update a page preset for output files (page size, description, margins).", {
+  name: z.string().regex(/^[a-z0-9][a-z0-9-]*$/).describe("e.g. a4 or a3-wide-margin"),
+  page: PageSchema,
   make_default: z.boolean().optional(),
-}, ({ name, paper, make_default }) => {
+}, ({ name, page, make_default }) => {
   const cfg = loadConfig();
-  cfg.papers[name] = paper;
-  if (make_default) cfg.default_paper = name;
+  cfg.pages[name] = page;
+  if (make_default) cfg.default_page = name;
   saveConfig(cfg);
-  return [text({ saved: name, papers: Object.keys(cfg.papers), default_paper: cfg.default_paper })];
+  return [text({ saved: name, pages: Object.keys(cfg.pages), default_page: cfg.default_page })];
 });
 
 tool("studio_settings_save", "Change other studio settings. Pass only what changes.", {
   dpi: z.number().int().min(150).max(1200).optional(),
-  printer_name: z.string().optional(),
-  juliet: z.object({ corner_keepout_mm: z.number(), edge_margin_mm: z.number(), gap_mm: z.number() }).partial().optional(),
-  guillotine: z.object({ crop_mark_length_mm: z.number(), crop_mark_offset_mm: z.number(), gutter: z.enum(["bleed", "shared"]) }).partial().optional(),
+  sheet: z.object({ gap_mm: z.number() }).partial().optional(),
+  grid: z.object({ crop_mark_length_mm: z.number(), crop_mark_offset_mm: z.number(), gutter: z.enum(["bleed", "shared"]) }).partial().optional(),
   openai: z.object({ model: z.string(), quality: z.enum(["auto", "low", "medium", "high", "xhigh", "max"]), size: z.string(), variants: z.number().int().min(1).max(10) }).partial().optional(),
+  figma_file_url: z.string().optional().describe("Her main Figma file of templates"),
 }, (a) => {
   const cfg = loadConfig();
   if (a.dpi) cfg.dpi = a.dpi;
-  if (a.printer_name) cfg.printer.name = a.printer_name;
-  if (a.juliet) Object.assign(cfg.juliet, a.juliet);
-  if (a.guillotine) Object.assign(cfg.guillotine, a.guillotine);
+  if (a.sheet) Object.assign(cfg.sheet, a.sheet);
+  if (a.grid) Object.assign(cfg.grid, a.grid);
   if (a.openai) Object.assign(cfg.openai, a.openai);
+  if (a.figma_file_url) cfg.figma.file_url = a.figma_file_url;
   saveConfig(cfg);
   return [text(loadConfig())];
-});
-
-tool("studio_calibration_sheet", "Make a page with millimetre rulers and nested boxes to print once, to measure the printer margins and the largest print-and-cut area Leonardo accepts.", {
-  paper: z.string().optional().describe("Paper preset name; default is the studio default"),
-}, async ({ paper }) => {
-  const cfg = loadConfig();
-  const pp = paperPreset(cfg, paper);
-  const out = path.join(cfg.studio_dir, "calibration", `calibration-${pp.paper.page}.png`);
-  await calibrationSheet(pp.size_mm, cfg.dpi, out, fonts().buffers());
-  return [text({ file: out, page: pp.paper.page })];
 });
 
 tool("fonts_list", "List the fonts in the studio's fonts folder, their styles, and whether each has its licence file.", {}, () => [text(fonts().families())]);
@@ -180,13 +178,15 @@ tool("order_set_status", "Move an order's status (intake, subjects-approved, cre
 
 // ---------------- pets ----------------
 
-tool("subject_prepare", "Make 2-3 styled variants of one pet from its photo with the OpenAI image edit API (paid), each with a transparent background, plus a numbered contact sheet. Style 'photo' (or no style) just cuts out the photo. Returns the files and shows the contact sheet.", {
+tool("subject_prepare", "Design one pet: 2-3 variants drawn from its photo by the OpenAI image model (paid), in the chosen style and pose, each on a transparent background, plus a numbered contact sheet. Give from_variant to refine a variant she liked instead of starting again. Style 'photo' (or no style) just cuts out the photo.", {
   order_id: z.string(),
   subject: z.string(),
   photo: z.string().optional().describe("Photo path relative to the order folder; default is the subject's first photo"),
   variants: z.number().int().min(1).max(6).optional(),
   style: z.string().optional().describe("Override the subject's style for this round"),
-  extra_prompt: z.string().optional().describe("Her change request for this round, in plain words"),
+  extra_prompt: z.string().optional().describe("Her change request for this round, in plain visual words"),
+  pose: z.string().optional().describe("Pose, expression, outfit or props, e.g. 'sitting, head tilted, wearing a party hat'"),
+  from_variant: z.string().optional().describe("Refine this earlier variant (path relative to the order folder)"),
 }, async (a) => {
   const cfg = loadConfig();
   const res = await prepareSubject(cfg, a, fonts());
@@ -202,7 +202,7 @@ tool("subject_import", "Use an image she already has (e.g. made in ChatGPT) as a
   return [text(res), await look(res.variant)];
 });
 
-tool("subject_approve", "Record her pick: copies the chosen variant to approved.png for the pet. When every pet is approved the order moves to subjects-approved.", {
+tool("subject_approve", "Record her pick of a pet design: copies the chosen variant to approved.png for the pet. When every pet is approved the order moves to subjects-approved.", {
   order_id: z.string(),
   subject: z.string(),
   variant: z.string().describe("Variant path relative to the order folder, e.g. subjects/biscuit/round-1/variant-2.png"),
@@ -212,6 +212,30 @@ tool("image_look", "Show Claude a small copy of an image file (to compare a vari
   file: z.string(),
   max_px: z.number().int().min(200).max(1600).optional(),
 }, async ({ file, max_px }) => [await look(file, max_px)]);
+
+tool("art_generate", "Design artwork for a template's art slot (a card backdrop, a scene, a sticker background): 2-3 variants from the OpenAI image model (paid), sized to the slot at the model's best resolution, with the pet and text areas kept calm. For an order item, or for a template's sample art. Give from_variant to refine one she liked. Shows a contact sheet.", {
+  order_id: z.string().optional(),
+  item: z.number().int().min(1).optional().describe("Item number in the order, from 1"),
+  kind: z.string().optional().describe("Template kind, when making a template's sample art"),
+  name: z.string().optional().describe("Template name, when making a template's sample art"),
+  field: z.string().describe("The art slot's field, e.g. backdrop"),
+  brief: z.string().optional().describe("What the art should be; defaults to the slot's brief"),
+  extra_prompt: z.string().optional(),
+  style: z.string().optional().describe("Style preset to use"),
+  reference_files: z.array(z.string()).optional().describe("Her inspiration images (full paths)"),
+  from_variant: z.string().optional().describe("Full path of a variant to refine"),
+  variants: z.number().int().min(1).max(6).optional(),
+}, async (a) => {
+  const res = await generateArt(loadConfig(), a, fonts());
+  return [text(res), await look(res.contact_sheet, 1400)];
+});
+
+tool("art_approve", "Record her pick of artwork for an order item's art slot.", {
+  order_id: z.string(),
+  item: z.number().int().min(1),
+  field: z.string(),
+  variant: z.string().describe("Path of the chosen image (relative to the order folder, or full path, e.g. her own artwork)"),
+}, ({ order_id, item, field, variant }) => [text(approveArt(loadConfig(), order_id, item, field, variant))]);
 
 // ---------------- styles ----------------
 
@@ -232,7 +256,7 @@ tool("style_save", "Create a style preset, or save a changed one as a new versio
 
 // ---------------- templates ----------------
 
-tool("product_list", "List the product kinds (base specs): trim size, bleed, safe zone, cut route (Juliet or guillotine), sides and fold.", {}, () => [text(listBaseSpecs(loadConfig()))]);
+tool("product_list", "List the product kinds (base specs): trim size, bleed, safe zone, cut (contour or straight), sides and fold. A Figma frame for a side must have the proportions of trim plus bleed.", {}, () => [text(listBaseSpecs(loadConfig()))]);
 
 tool("template_list", "List templates, optionally for one product kind, with their current version and preview.", { kind: z.string().optional() }, ({ kind }) => [text(listTemplates(loadConfig(), kind))]);
 
@@ -245,7 +269,7 @@ tool("template_get", "Read a template: its merged spec, SVG text per side and fo
   return [text({ dir: t.dir, version: t.version, canvas_mm: canvasMm(t.spec), spec: t.spec, svgs: t.svgs })];
 });
 
-tool("template_save", "Save a template as a new version (version 1 for a new one). Give the SVG per side as text or as files, and spec fields (anything left out comes from the product's base spec or the previous version). It is checked, and saved only if it has no errors. Set make_current once she approves the preview.", {
+tool("template_save", "Save a template drawn as SVG in millimetres (when it isn't coming from Figma) as a new version (version 1 for a new one). Give the SVG per side as text or as files, and spec fields (anything left out comes from the product's base spec or the previous version). It is checked, and saved only if it has no errors. Set make_current once she approves the preview.", {
   kind: z.string(),
   name: z.string().regex(/^[a-z0-9][a-z0-9-]*$/),
   spec: z.record(z.string(), z.unknown()).describe("Spec fields: description, slots, style, and any size overrides"),
@@ -258,9 +282,7 @@ tool("template_save", "Save a template as a new version (version 1 for a new one
   const cfg = loadConfig();
   const lib = fonts();
   const { template, problems } = saveTemplateVersion(cfg, a, lib, !!a.make_current);
-  if (problems.some((p) => p.level === "error")) return [text({ saved: false, problems })];
-  const prev = await templatePreview(template, lib, path.join(template.dir, "preview.png"));
-  return [text({ saved: true, version: template.version, current: !!a.make_current, dir: template.dir, preview: prev.file, problems, slots: prev.slots }), await look(prev.file, 1400)];
+  return previewAfterSave(template, problems, [], lib, { current: !!a.make_current });
 });
 
 tool("template_set_current", "Make a saved version the one new orders use (after she approves it, or to go back).", {
@@ -300,33 +322,73 @@ tool("template_preview", "Render a template with the placeholder pet and sample 
   return [text(res), await look(res.file, 1400)];
 });
 
+tool("figma_import", "Make a template from Figma frames, one per side (e.g. a card's outside and inside). Everything drawn in the frame is kept; layers named slot-subject, slot-subject-2, slot-text-<field> and slot-art-<field> become the places for pets, the customer's words (font, size and colour come from the Figma text layer) and generated art. Uses 2 Figma reads (the free plan allows about 20 a month). Saves a new version and returns a preview.", {
+  kind: z.string(),
+  name: z.string().regex(/^[a-z0-9][a-z0-9-]*$/),
+  sides: z.record(z.string(), z.string()).describe("Figma frame link per side id, from Copy link to selection"),
+  spec: z.record(z.string(), z.unknown()).optional().describe("Spec fields to set: description, style, slot settings by slot id (e.g. a brief for an art slot)"),
+  change_note: z.string().optional(),
+  make_current: z.boolean().optional(),
+}, async (a) => {
+  const cfg = loadConfig();
+  const lib = fonts();
+  const res = await importFromFigma(cfg, a, lib);
+  return previewAfterSave(res.template, res.problems, res.notes, lib, { figma_reads_this_month: res.figma_reads_this_month, current: !!a.make_current });
+});
+
+tool("figma_reimport", "Pull a Figma-made template again after she changed it in Figma, as a new version (2 Figma reads). Slot settings tuned earlier (minimum text size, briefs) are kept.", {
+  kind: z.string(),
+  name: z.string(),
+  change_note: z.string().optional(),
+  make_current: z.boolean().optional(),
+}, async (a) => {
+  const cfg = loadConfig();
+  const lib = fonts();
+  const res = await reimportFromFigma(cfg, a.kind, a.name, lib, a);
+  return previewAfterSave(res.template, res.problems, res.notes, lib, { figma_reads_this_month: res.figma_reads_this_month, current: !!a.make_current });
+});
+
+tool("figma_import_svg", "Make a template from frames she exported from Figma by hand (Export > SVG with 'Include id attribute' ticked). Costs no Figma reads. Slot layers must be rectangles named slot-...; set text fonts in spec.slots.", {
+  kind: z.string(),
+  name: z.string().regex(/^[a-z0-9][a-z0-9-]*$/),
+  files: z.record(z.string(), z.string()).describe("SVG file path per side id"),
+  spec: z.record(z.string(), z.unknown()).optional(),
+  change_note: z.string().optional(),
+  make_current: z.boolean().optional(),
+}, async (a) => {
+  const cfg = loadConfig();
+  const lib = fonts();
+  const res = await importFigmaSvgFiles(cfg, a, lib);
+  return previewAfterSave(res.template, res.problems, res.notes, lib, { current: !!a.make_current });
+});
+
 // ---------------- production ----------------
 
-tool("order_create", "Render every item of an order at print resolution from its approved pets and templates, then lay them out: Juliet items onto transparent sticker sheets for Leonardo, guillotine items into PDFs with bleed and crop marks. Writes orders/<id>/print/ and a render report, and moves the order to 'created' when nothing failed.", {
+tool("order_create", "Render every item of an order at full print resolution from its approved pets, approved art and templates, and lay the results out as finished files: contour-cut pieces (stickers, shaped bookmarks) as transparent PNG sheets with a cut border in print/contour, straight-cut pieces (cards, postcards, bookmarks) as PDFs with bleed and crop marks in print/straight. Moves the order to 'created' when nothing failed.", {
   order_id: z.string(),
 }, async ({ order_id }) => {
   const cfg = loadConfig();
   const res = await createOrder(cfg, order_id, fonts());
-  const previews = [...res.juliet.flatMap((j) => j.previews), ...res.guillotine.flatMap((g) => g.previews)].slice(0, 4);
+  const previews = [...res.contour.flatMap((c) => c.previews), ...res.straight.flatMap((g) => g.previews)].slice(0, 4);
   return [text(res), ...(await Promise.all(previews.map((p) => look(p, 900))))];
 });
 
-tool("layout_sheet", "Pack loose sticker PNGs (transparent, with their white border) onto Juliet sheets, outside of an order.", {
+tool("layout_sheet", "Pack loose transparent PNGs (stickers with their cut border) onto page-size sheets, outside of an order.", {
   files: z.array(z.object({ file: z.string(), copies: z.number().int().min(1).default(1) })).min(1),
-  paper: z.string().optional(),
+  page: z.string().optional().describe("Page preset; default is the studio default"),
   out_dir: z.string().describe("Folder for the sheets"),
   name: z.string().regex(/^[a-z0-9][a-z0-9-]*$/),
-}, async ({ files, paper, out_dir, name }) => {
+}, async ({ files, page, out_dir, name }) => {
   const cfg = loadConfig();
-  const pp = paperPreset(cfg, paper);
+  const pp = pagePreset(cfg, page);
   const pieces = files.flatMap((f) => Array.from({ length: f.copies }, (_, i) => ({ file: f.file, label: `${path.basename(f.file)} #${i + 1}`, ...pieceSize(f.file, cfg.dpi) })));
-  const { area, keepouts } = julietArea(cfg, pp.paper, pp.size_mm);
-  const plan = packSheets(pieces, area, keepouts, cfg.juliet.gap_mm, pp.size_mm);
-  const res = await writeJulietSheets(plan, cfg.dpi, out_dir, name);
+  const { area, keepouts } = sheetArea(pp.page, pp.size_mm);
+  const plan = packSheets(pieces, area, keepouts, cfg.sheet.gap_mm, pp.size_mm);
+  const res = await writeSheets(plan, cfg.dpi, out_dir, name);
   return [text({ ...res, unplaced: plan.unplaced }), ...(await Promise.all(res.previews.slice(0, 2).map((p) => look(p))))];
 });
 
-tool("preflight_order", "Check an order's print files before printing: sizes at 300 dpi, bleed, sticker edges clear for Leonardo, text fits, pets sharp enough, fonts licensed, sheets inside the cut area, PDF page sizes. Writes preflight.md and moves the order to 'preflight-passed' if all pass.", {
+tool("preflight_order", "Check an order's finished files: sizes at 300 dpi, bleed, clear edges around contour-cut pieces, text fits, pets and art sharp enough, fonts licensed, sheets inside the page margins, PDF page sizes. Writes preflight.md and moves the order to 'preflight-passed' if all pass.", {
   order_id: z.string(),
 }, async ({ order_id }) => [text(await preflightOrder(loadConfig(), order_id, fonts()))]);
 

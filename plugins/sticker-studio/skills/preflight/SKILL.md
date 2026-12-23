@@ -1,6 +1,6 @@
 ---
 name: preflight
-description: Check an order's print files before printing, to stop a bad file wasting paper and sticker vinyl - sizes at 300 dpi, bleed, clear sticker edges for Leonardo, text fitting, pet sharpness, font licences, sheets inside the cut area, PDF page sizes. Use after create, before printing, or on any single file she's unsure about.
+description: Check an order's finished files before they're printed - sizes at 300 dpi, bleed, clear edges around cut-to-shape pieces, text fitting, pet and art sharpness, font licences, page margins, PDF page sizes. Use after create, or on any single file she's unsure about.
 ---
 
 # Preflight (task)
@@ -14,14 +14,14 @@ description: Check an order's print files before printing, to stop a bad file wa
 
 ## For one file
 
-Call `preflight_file` with the path. It reports resolution, printed size and whether the edges are clear (needed for a Juliet cut, not for a guillotine piece).
+Call `preflight_file` with the path. It reports resolution, printed size and whether the edges are clear (needed for a piece cut to shape, not for a straight-cut one).
 
 ## What each check means
 
 - **Size**: the file is exactly the trimmed size plus bleed at 300 dpi.
-- **Sticker edge**: nothing touches the edge of a sticker file, so Leonardo traces only the white border.
+- **Cut edge**: nothing touches the edge of a cut-to-shape file, so there's a clean border to cut around.
 - **Text fits**: the customer's words fit the box at or above the smallest allowed size.
-- **Pet sharpness**: the pet prints at 250 dpi or more (150-250 may look soft; under 150 fails).
+- **Pet sharpness**: the pet prints at 250 dpi or more (150-250 may look soft; under 150 fails). Generated art is checked the same way.
 - **Font licence**: every font used has its open licence file beside it.
-- **Cut area**: everything on a Juliet sheet sits inside the print-and-cut area.
-- **Page size**: every PDF page is the paper size of its preset.
+- **Page margins**: everything on a page of cut-to-shape pieces sits inside the margins.
+- **Page size**: every PDF page is the size of its page preset.

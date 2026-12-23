@@ -1,16 +1,29 @@
 {
   "kind": "greeting-card",
   "label": "Greeting card, folded A6",
-  "trim_mm": [210, 148],
+  "trim_mm": [
+    210,
+    148
+  ],
   "bleed_mm": 3,
   "safe_mm": 5,
-  "cut": "guillotine",
+  "cut": "straight",
   "sides": [
-    { "id": "outside", "file": "outside.svg", "label": "Outside (back | front)" },
-    { "id": "inside", "file": "inside.svg", "label": "Inside" }
+    {
+      "id": "outside",
+      "file": "outside.svg",
+      "label": "Outside (back | front)"
+    },
+    {
+      "id": "inside",
+      "file": "inside.svg",
+      "label": "Inside"
+    }
   ],
-  "fold": { "axis": "x", "at_mm": 105 },
+  "fold": {
+    "axis": "x",
+    "at_mm": 105
+  },
   "duplex": "long-edge",
-  "default_paper": "a4-plain",
   "notes": "Flat A5 (210 x 148 mm) folding to A6 (105 x 148 mm). Outside: back panel on the left, front panel on the right. For 5 x 7 in, a template sets trim_mm to [254, 178] and fold at 127."
 }

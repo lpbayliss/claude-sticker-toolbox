@@ -74,8 +74,10 @@ export function validateOrder(cfg: Config, order: Order): { errors: string[]; wa
     }
     for (const [id, slot] of Object.entries(t.spec.slots)) {
       if (slot.type === "text" && !slot.optional && !item.text[slot.field]?.trim()) errors.push(`${label}: template ${t.name} needs text "${slot.field}" (${id})`);
-      if (slot.type === "subject" && slot.subject >= item.subjects.length) errors.push(`${label}: template ${t.name} needs ${slot.subject + 1} subject(s), the item lists ${item.subjects.length}`);
+      if (slot.type === "art" && !slot.optional && !slot.sample && !item.art[slot.field]) warnings.push(`${label}: needs artwork "${slot.field}" before create (design-art)`);
+      if (slot.type === "subject" && !t.spec.cycle_subjects && slot.subject >= item.subjects.length) errors.push(`${label}: template ${t.name} needs ${slot.subject + 1} subject(s), the item lists ${item.subjects.length}`);
     }
+    if (t.spec.cycle_subjects && Object.values(t.spec.slots).some((s) => s.type === "subject") && !item.subjects.length) errors.push(`${label}: template ${t.name} needs at least one pet`);
     const used = new Set(Object.values(t.spec.slots).filter((s) => s.type === "text").map((s) => (s as { field: string }).field));
     for (const k of Object.keys(item.text)) if (!used.has(k)) warnings.push(`${label}: text "${k}" isn't used by template ${t.name}`);
   });

@@ -4,13 +4,14 @@ import { execFileSync } from "node:child_process";
  * API keys never live in the studio folder or the repo.
  * Order of lookup:
  *  1. Environment (the plugin's userConfig fills these: Claude Code keeps them in its credential store).
- *  2. macOS Keychain, service "sticker-studio", account "openai" or "fal".
+ *  2. macOS Keychain, service "sticker-studio", account "openai", "fal" or "figma".
  */
-export type SecretName = "openai" | "fal";
+export type SecretName = "openai" | "fal" | "figma";
 
 const ENV: Record<SecretName, string[]> = {
   openai: ["STICKER_OPENAI_API_KEY", "OPENAI_API_KEY"],
   fal: ["STICKER_FAL_KEY", "FAL_KEY"],
+  figma: ["STICKER_FIGMA_TOKEN", "FIGMA_TOKEN"],
 };
 
 function fromEnv(name: SecretName): string | undefined {
@@ -49,7 +50,7 @@ export function secretSource(name: SecretName): "plugin settings" | "keychain" |
 export function requireSecret(name: SecretName): string {
   const v = getSecret(name);
   if (!v) {
-    const label = name === "openai" ? "OpenAI API key" : "fal API key";
+    const label = { openai: "OpenAI API key", fal: "fal API key", figma: "Figma personal access token" }[name];
     throw new Error(
       `No ${label} found. Add it in the sticker-studio plugin's settings, or to the macOS Keychain (the setup skill explains both). Never paste it into the chat.`,
     );

@@ -21,6 +21,10 @@ export interface PrepareInput {
   style?: string;
   /** Extra words for this round, e.g. "make the ears floppier". */
   extra_prompt?: string;
+  /** Pose, expression, outfit or props for this round; defaults to the subject's pose. */
+  pose?: string;
+  /** Refine an earlier variant (path relative to the order folder) instead of starting from the photo alone. */
+  from_variant?: string;
 }
 
 export interface PrepareResult {
@@ -64,20 +68,29 @@ async function ensureCutout(cfg: Config, img: RGBA, orderId: string): Promise<{ 
   return { img, note: "the image still has a background (it isn't plain enough to remove here); check it before using it on a sticker" };
 }
 
-export function buildPrompt(kind: string, stylePrompt: string, keep: string[], extra?: string, hasStyleRefs = false): string {
-  const lines = [
-    `Illustrate this ${kind} for a printed sticker or card, as a single subject.`,
-    `Style: ${stylePrompt.trim()}`,
-    keep.length ? `It must keep these details exactly, so the owner recognises their ${kind}: ${keep.join("; ")}.` : `Keep the ${kind}'s markings, colours and proportions true to the photo.`,
-    "The first image is a photo of the actual animal" + (hasStyleRefs ? "; the other images only show the style to copy, not the subject." : "."),
-    "Transparent background. No ground, no shadow, no border, no frame, no text or lettering of any kind.",
-    "Show the whole subject with a little space around it, nothing cut off at the edges.",
-  ];
-  if (extra?.trim()) lines.push(`Also: ${extra.trim()}`);
+export function buildPrompt(kind: string, stylePrompt: string, keep: string[], extra?: string, hasStyleRefs = false, pose?: string, refining = false): string {
+  const lines = refining
+    ? [
+        `Edit the first image, an illustration of a ${kind} for a printed sticker or card.`,
+        extra?.trim() ? `Change: ${extra.trim()}` : "Improve the quality and finish.",
+        "Keep everything else the same: style, colours, pose and composition.",
+        `The second image is a photo of the actual animal; keep the likeness true to it${keep.length ? `, especially: ${keep.join("; ")}` : ""}.`,
+      ]
+    : [
+        `Illustrate this ${kind} for a printed sticker or card, as a single subject.`,
+        `Style: ${stylePrompt.trim()}`,
+        `Pose: ${pose?.trim() || `a natural, friendly pose that suits the ${kind}`}.`,
+        keep.length ? `It must keep these details exactly, so the owner recognises their ${kind}: ${keep.join("; ")}.` : `Keep the ${kind}'s markings, colours and proportions true to the photo.`,
+        "The first image is a photo of the actual animal" + (hasStyleRefs ? "; the other images only show the style to copy, not the subject." : "."),
+      ];
+  if (refining && pose?.trim()) lines.push(`Pose: ${pose.trim()}.`);
+  lines.push("Transparent background. No ground, no shadow, no border, no frame, no text or lettering of any kind.");
+  lines.push("Show the whole subject with a little space around it, nothing cut off at the edges. High detail, crisp clean edges, print quality.");
+  if (!refining && extra?.trim()) lines.push(`Also: ${extra.trim()}`);
   return lines.join("\n");
 }
 
-async function contactSheet(files: string[], fonts: FontLibrary, out: string): Promise<void> {
+export async function contactSheet(files: string[], fonts: FontLibrary, out: string): Promise<void> {
   const cell = 600;
   const gap = 30;
   const w = files.length * cell + (files.length + 1) * gap;
@@ -133,13 +146,23 @@ export async function prepareSubject(cfg: Config, input: PrepareInput, fonts: Fo
     if (!styleName) notes.push("no style is set for this subject, so this is the cut-out photo");
   } else {
     const style = loadStyle(cfg, styleName);
-    const refs = style.exampleFiles.slice(0, 4).map((f) => fs.readFileSync(f));
-    const prompt = buildPrompt(subj.kind, style.spec.prompt, subj.keep, input.extra_prompt, refs.length > 0);
+    const pose = input.pose ?? subj.pose;
+    let images: Uint8Array[];
+    let prompt: string;
+    if (input.from_variant) {
+      const base = fs.readFileSync(within(odir, input.from_variant));
+      images = [base, photo];
+      prompt = buildPrompt(subj.kind, style.spec.prompt, subj.keep, input.extra_prompt, false, input.pose, true);
+    } else {
+      const refs = style.exampleFiles.slice(0, 4).map((f) => fs.readFileSync(f));
+      images = [photo, ...refs];
+      prompt = buildPrompt(subj.kind, style.spec.prompt, subj.keep, input.extra_prompt, refs.length > 0, pose);
+    }
     fs.writeFileSync(path.join(rdir, "prompt.txt"), prompt + "\n");
     const n = input.variants ?? cfg.openai.variants;
     const results = await Promise.allSettled(
       Array.from({ length: n }, () =>
-        openaiEdit(cfg, { prompt, images: [photo, ...refs], model: style.spec.model ?? cfg.openai.model, quality: style.spec.quality ?? cfg.openai.quality, size: cfg.openai.size, transparent: true }, order.id),
+        openaiEdit(cfg, { prompt, images, model: style.spec.model ?? cfg.openai.model, quality: style.spec.quality ?? cfg.openai.quality, size: cfg.openai.size, transparent: true }, order.id),
       ),
     );
     let i = 0;

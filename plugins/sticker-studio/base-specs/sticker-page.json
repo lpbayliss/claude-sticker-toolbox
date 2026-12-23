@@ -1,0 +1,22 @@
+{
+  "kind": "sticker-page",
+  "label": "Sticker page (designed as a whole sheet)",
+  "trim_mm": [
+    210,
+    297
+  ],
+  "bleed_mm": 0,
+  "safe_mm": 10,
+  "cut": "contour",
+  "border_mm": 2,
+  "border_smooth_mm": 1.5,
+  "layout": "page",
+  "cycle_subjects": true,
+  "sides": [
+    {
+      "id": "front",
+      "file": "front.svg"
+    }
+  ],
+  "notes": "A whole A4 sheet of stickers laid out by hand in Figma. Pets fill the slot-subject slots in turn, going round again if there are more slots than pets. Each shape gets its own cut border. For A3, a template sets trim_mm to [297, 420]."
+}

@@ -1,0 +1,57 @@
+{
+  "kind": "sticker-page",
+  "name": "pet-sticker-page",
+  "label": "Six pets on a page",
+  "version": 1,
+  "description": "A whole A4 sticker sheet: a name badge on top and six round pet stickers. Pets fill the circles in turn.",
+  "slots": {
+    "slot-text-title": {
+      "type": "text",
+      "field": "title",
+      "font": "Sniglet",
+      "font_style": "ExtraBold",
+      "size_pt": 28,
+      "min_size_pt": 12,
+      "color": "#5b2a3a",
+      "max_lines": 1,
+      "optional": true,
+      "sample": "Biscuit & Pepper"
+    },
+    "slot-subject": {
+      "type": "subject",
+      "subject": 0,
+      "fit": "contain",
+      "align": "bottom"
+    },
+    "slot-subject-2": {
+      "type": "subject",
+      "subject": 1,
+      "fit": "contain",
+      "align": "bottom"
+    },
+    "slot-subject-3": {
+      "type": "subject",
+      "subject": 2,
+      "fit": "contain",
+      "align": "bottom"
+    },
+    "slot-subject-4": {
+      "type": "subject",
+      "subject": 3,
+      "fit": "contain",
+      "align": "bottom"
+    },
+    "slot-subject-5": {
+      "type": "subject",
+      "subject": 4,
+      "fit": "contain",
+      "align": "bottom"
+    },
+    "slot-subject-6": {
+      "type": "subject",
+      "subject": 5,
+      "fit": "contain",
+      "align": "bottom"
+    }
+  }
+}

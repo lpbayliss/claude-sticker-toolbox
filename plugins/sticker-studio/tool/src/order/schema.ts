@@ -15,8 +15,10 @@ export const Item = z.object({
   subjects: z.array(z.string()).default([]),
   /** Exactly as the customer wrote it. Set as real type, never drawn by the image model. */
   text: z.record(z.string(), z.string()).default({}),
-  /** Paper preset name from config; defaults to the template's or the studio default. */
-  paper: z.string().optional(),
+  /** Generated artwork (backdrops, scenes) by the template's art field, path relative to the order folder. Set by art_approve. */
+  art: z.record(z.string(), z.string()).default({}),
+  /** Page preset name from config; defaults to the template's or the studio default. */
+  page: z.string().optional(),
   notes: z.string().optional(),
 });
 export type Item = z.infer<typeof Item>;
@@ -27,6 +29,8 @@ export const Subject = z.object({
   photos: z.array(z.string()).default([]),
   /** Details the likeness must keep. */
   keep: z.array(z.string()).default([]),
+  /** How to draw it: pose, expression, outfit, props, e.g. "sitting, head tilted, wearing a party hat". */
+  pose: z.string().optional(),
   /** Style preset name, or "photo" to use the cut-out photo as is. */
   style: z.string().optional(),
   /** Set by prep-subject once she picks a variant: path relative to the order folder. */

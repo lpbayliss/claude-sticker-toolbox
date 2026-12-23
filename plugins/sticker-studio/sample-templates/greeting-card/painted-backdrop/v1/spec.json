@@ -1,0 +1,13 @@
+{
+  "kind": "greeting-card",
+  "name": "painted-backdrop",
+  "label": "Card with a painted backdrop",
+  "version": 1,
+  "description": "Folded A6 card whose front is a generated painted scene made for each order, with the pet and the greeting on top. Message inside on the right.",
+  "slots": {
+    "slot-art-backdrop": { "type": "art", "field": "backdrop", "fit": "cover", "brief": "a soft painted scene that suits the occasion, with a calm, lighter area across the top for the greeting and in the lower middle where the pet sits" },
+    "slot-text-front": { "type": "text", "field": "front", "font": "Pacifico", "size_pt": 30, "min_size_pt": 16, "color": "#b02a5b", "max_lines": 2, "line_height": 1.05, "sample": "Happy Birthday!" },
+    "slot-subject": { "type": "subject", "subject": 0, "fit": "contain", "align": "bottom" },
+    "slot-text-inside": { "type": "text", "field": "inside", "font": "Patrick Hand", "size_pt": 24, "min_size_pt": 12, "color": "#333333", "max_lines": 7, "line_height": 1.25, "sample": "Love from Biscuit" }
+  }
+}

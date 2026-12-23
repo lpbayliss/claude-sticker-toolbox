@@ -52,6 +52,41 @@ export async function openaiEdit(cfg: Config, input: OpenAIEditInput, orderId?: 
   return new Uint8Array(Buffer.from(b64, "base64"));
 }
 
+/** Generate an image from a prompt alone (no input images). */
+export async function openaiGenerate(cfg: Config, input: Omit<OpenAIEditInput, "images">, orderId?: string): Promise<Uint8Array> {
+  const key = requireSecret("openai");
+  const body = { model: input.model, prompt: input.prompt, size: input.size, quality: input.quality, output_format: "png", background: input.transparent ? "transparent" : "auto", n: 1 };
+  const res = await fetch("https://api.openai.com/v1/images/generations", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+    signal: AbortSignal.timeout(10 * 60 * 1000),
+  });
+  const text = await res.text();
+  logCall(cfg, { api: "openai.images.generations", model: input.model, size: input.size, quality: input.quality, order: orderId, ok: res.ok, status: res.status });
+  if (!res.ok) {
+    let msg = text.slice(0, 500);
+    try { msg = JSON.parse(text).error?.message ?? msg; } catch { /* keep raw */ }
+    throw new Error(`OpenAI image generation failed (${res.status}): ${msg}`);
+  }
+  const b64 = JSON.parse(text).data?.[0]?.b64_json;
+  if (!b64) throw new Error("OpenAI returned no image");
+  return new Uint8Array(Buffer.from(b64, "base64"));
+}
+
+/** Largest size the image model accepts for an aspect ratio: edges multiples of 16, at most 3840, at most 8,294,400 pixels. */
+export function bestSize(aspect: number): string {
+  const a = Math.min(3, Math.max(1 / 3, aspect));
+  const maxPx = 8_294_400;
+  let h = Math.sqrt(maxPx / a);
+  let w = a * h;
+  if (w > 3840) { w = 3840; h = w / a; }
+  if (h > 3840) { h = 3840; w = h * a; }
+  const W = Math.floor(w / 16) * 16;
+  const H = Math.floor(h / 16) * 16;
+  return `${W}x${H}`;
+}
+
 /** Check a key works without spending anything. */
 export async function openaiKeyWorks(): Promise<{ ok: boolean; message: string }> {
   let key: string;

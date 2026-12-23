@@ -2,7 +2,7 @@
   "name": "sticker-studio",
   "displayName": "Sticker Studio",
   "version": "0.1.0",
-  "description": "Turns customer pet orders into print-ready stickers, cards, postcards and bookmarks: pets drawn by an image model, everything else from templates, cut files for the Siser Juliet and crop-marked PDFs for the guillotine.",
+  "description": "Designs custom pet stickers, cards, postcards and bookmarks: the customer's photo turned into a pet illustration in her style and the right pose, backdrops generated to fit, all placed into her Figma templates and delivered as finished, full-resolution files.",
   "author": {
     "name": "lpbayliss"
   },
@@ -10,11 +10,10 @@
   "keywords": [
     "stickers",
     "cards",
-    "print",
-    "siser",
-    "juliet",
-    "leonardo",
-    "pets"
+    "pets",
+    "design",
+    "figma",
+    "image generation"
   ],
   "icon": "./.claude-plugin/icon.png",
   "userConfig": {
@@ -28,6 +27,12 @@
       "type": "string",
       "title": "fal API key (optional)",
       "description": "Optional. Gives cleaner fur cut-outs and enlarges small photos. Leave empty to skip.",
+      "sensitive": true
+    },
+    "figma_token": {
+      "type": "string",
+      "title": "Figma personal access token",
+      "description": "Lets the toolbox import templates from Figma links. Make one in Figma under Settings > Security > Personal access tokens, with read access to files.",
       "sensitive": true
     }
   }

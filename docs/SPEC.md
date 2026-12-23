@@ -1,55 +1,71 @@
 # How the sticker toolbox fits together
 
+The toolbox's job is the design work for a custom pet sticker and card business, ending at finished, full-resolution files. What happens to the files afterwards (printing, cutting) is outside it.
+
 ## Pieces
 
-- **Skills** (`plugins/sticker-studio/skills/`) hold the order of steps and the judgement: what to ask, when to stop for her, how to check a likeness. Workflow skills (`process-order`, `new-template`, `setup`) run task skills in order; task skills (`intake`, `prep-subject`, `create`, `layout-sheet`, `preflight`, `proof`, `create-template`, `modify-template`) each do one job and can be run alone.
-- **The sticker MCP server** (`tool/`) does everything that must be exact: schemas, file layout, rendering, packing, PDFs, checks. Skills call its tools; they never compute sizes themselves.
+- **Skills** (`plugins/sticker-studio/skills/`) hold the order of steps and the judgement: what to ask, when to stop for her, how to check a likeness, how to brief artwork. Workflow skills (`process-order`, `new-template`, `setup`) run task skills in order; task skills (`intake`, `prep-subject`, `design-art`, `create`, `layout-sheet`, `preflight`, `proof`, `create-template`, `modify-template`) each do one job and can be run alone.
+- **The sticker MCP server** (`tool/`) does everything that must be exact: schemas, Figma import, image model calls, rendering, layout, checks.
+- **Figma** is where templates are designed. The toolbox imports frames from it and never needs it per order.
 - **The studio folder** (`~/StickerStudio` by default, set in `config.json` inside the plugin's data folder) holds all of her data. The repo holds none.
 
 ## Order flow
 
 ```
-message --intake--> order.yaml (status: intake)
-        --prep-subject (per pet, OpenAI)--> subjects/<pet>/round-N/variant-*.png --her pick--> approved.png (status: subjects-approved)
-        --create--> render/*.png (300 dpi, bleed or cut border)
-                    print/juliet/*-sheet-N.png      (transparent A4/A3 sheets for Leonardo)
-                    print/guillotine/*.pdf          (grid, bleed, crop marks, duplex backs)   (status: created)
-        --preflight--> preflight.md (status: preflight-passed)
-        --proof--> proof/*.png (watermarked, trimmed)
-        --printed--> (status: printed)
+message --intake--> order.yaml (pets with keep list and pose; items with theme, template, words)
+  --prep-subject (per pet, OpenAI edit)--> subjects/<pet>/round-N/variant-*.png
+        refine: from_variant + change --> next round       her pick --> approved.png
+  --design-art (per art slot, OpenAI)--> art/item<N>-<field>/round-N/variant-*.png --her pick--> approved
+  --create--> render/*.png (every side at 300 dpi, bleed or cut border)
+              print/contour/*.png     (cut-to-shape pieces packed onto transparent pages, or a designed sticker page)
+              print/straight/*.pdf    (grid, bleed, crop marks, back pages for two-sided pieces)
+  --preflight--> preflight.md
+  --proof--> proof/*.png (watermarked, trimmed)
 ```
 
-`order.yaml` is the only state. Every step reads it, so an order can be resumed at any point. `create` records each item's `template_version`, so a reorder renders the same design even after the template changes.
+`order.yaml` is the only state, so an order can be resumed at any point. `create` records each item's `template_version`, so a reorder renders the same design even after the template changes.
 
 ## Templates
 
-`templates/<kind>/<name>/v<N>/` holds `spec.json`, one SVG per side and `preview.png`; `current.json` points at the version new orders use. Saving always makes a new version. The SVG viewBox is in millimetres including bleed; slots are `<rect id="slot-...">`. See `skills/create-template/reference.md`.
+`templates/<kind>/<name>/v<N>/` holds `spec.json`, one SVG per side, any images, and `preview.png`; `current.json` points at the version new orders use. Every save is a new version.
 
-A template's `spec.json` is merged over its product's base spec (`base-specs/<kind>.json`, or an override in the studio's `base-specs/`), which sets trim, bleed, safe zone, cut route (`juliet` or `guillotine`), sides, fold, duplex and the Juliet cut border.
+A template's spec is merged over its product's base spec (`base-specs/<kind>.json`): trim, bleed, safe zone, cut (`contour` or `straight`), sides, fold, two-sided arrangement, cut border, `layout` (`pack`, or `page` for a design that is already a whole sheet) and `cycle_subjects`.
 
-## Rendering
+Slots are `<rect id="slot-...">` in the SVG plus an entry in `spec.slots`:
 
-1. Slots are filled: subject images are placed by `fit`/`align`; text is wrapped and shrunk to fit with opentype.js and written as outlines, so no font is needed at print time.
-2. resvg (WebAssembly) renders each side at the studio dpi (300) to exact pixel sizes.
-3. Juliet pieces get a white border: a distance-transform dilation of the artwork's alpha, rounded by a closing so fur doesn't make a jagged cut, then trimmed to a 0.5 mm margin.
-4. Juliet pieces are packed bottom-left onto full-page transparent PNGs, inside the print-and-cut area and away from the reg-mark corners. Guillotine pieces are imposed into a PDF grid (rotated if more fit), with crop marks and back pages placed for a long-edge flip.
+- `subject`: a pet, placed by `fit` and `align`;
+- `text`: the customer's words for a field, wrapped and shrunk to fit with opentype.js and written as outlines;
+- `art`: generated artwork for a field, with a `brief` and optional `sample`.
 
-## Pets
+### From Figma
 
-`subject_prepare` sends the chosen photo plus up to four style examples to OpenAI's image edit endpoint (one request per variant, run together), asks for a transparent background, and falls back to fal's cut-out model or a local plain-background flood fill when the result is opaque. Each call is logged to `logs/api-calls.jsonl`.
+`figma_import` takes a frame link per side. It makes two Figma API reads, whatever the number of sides: `GET /v1/files/:key/nodes` (layer names, boxes, text styles) and `GET /v1/images/:key?format=svg&svg_include_id=true&svg_outline_text=true` (the artwork). Layers named `slot-subject[-N]`, `slot-text-<field>` and `slot-art-<field>` become slot rectangles in place, so stacking order is kept; text slots take their font, weight, size, colour, alignment, line height and sample from the Figma text layer. The SVG stays in Figma's pixel units and the spec records `units_per_mm`; the frame must have the proportions of trim plus bleed. For cut-to-shape products the frame's own fill is removed. The spec records the file and node ids, and `figma_reimport` pulls the same frames again as a new version, keeping tuned slot settings.
+
+Figma's Starter plan, and View or Collab seats on any plan, allow about 20 reads a month of these endpoints (and of the Figma MCP server's read tools), so imports are only for new or changed templates. `figma_import_svg` takes hand-exported SVGs (with ids) and makes no reads. Each read is logged in `logs/api-calls.jsonl`, and the doctor shows the month's count.
+
+## Design generation
+
+- **Pets:** `subject_prepare` sends the chosen photo (plus up to four style examples) to OpenAI's image edit endpoint, one request per variant run together, with the style, pose and keep list in the prompt and a transparent background. With `from_variant`, the chosen variant and the photo are sent instead, asking for only the requested change. Opaque results are cut out by fal (if set up) or a local plain-background method.
+- **Art:** `art_generate` sizes the image to the art slot's shape at the largest size the model accepts (edges multiples of 16, at most 3840, at most 8.29 MP), describes where the pet and the words sit so those areas stay calm, and bans lettering. It uses the generate endpoint, or the edit endpoint when there are references, a style or a variant to refine.
+
+## Rendering and layout
+
+1. Slots are filled; resvg (WebAssembly) renders each side at the studio dpi (300) to exact pixel sizes.
+2. Cut-to-shape pieces get a border: a distance-transform dilation of the artwork's alpha, rounded so fur doesn't make a jagged line, then trimmed to a 0.5 mm margin (a whole designed page keeps its size).
+3. Cut-to-shape pieces are packed bottom-left onto page-size transparent PNGs inside the page margins. Straight-cut pieces go in a PDF grid (rotated if more fit), with crop marks and back pages placed for a long-edge flip.
 
 ## Secrets
 
-The OpenAI and fal keys come from the plugin's `userConfig` (sensitive, kept in Claude's credential store and passed to the server as environment variables) or the macOS Keychain (service `sticker-studio`, accounts `openai` and `fal`). They are never written to the studio or the repo.
+The OpenAI key, Figma token and fal key come from the plugin's `userConfig` (sensitive, kept in Claude's credential store and passed to the server as environment variables) or the macOS Keychain (service `sticker-studio`, accounts `openai`, `figma`, `fal`). They are never written to the studio or the repo.
 
 ## MCP tools
 
-Setup: `studio_doctor`, `studio_init`, `studio_config_get`, `studio_paper_save`, `studio_settings_save`, `studio_calibration_sheet`, `fonts_list`, `fonts_add`.
+Setup: `studio_doctor`, `studio_init`, `studio_config_get`, `studio_page_save`, `studio_settings_save`, `fonts_list`, `fonts_add`.
 Orders: `order_schema`, `order_list`, `order_get`, `order_save`, `order_validate`, `order_add_photos`, `order_set_status`, `order_paths`.
-Pets and styles: `subject_prepare`, `subject_import`, `subject_approve`, `image_look`, `style_list`, `style_get`, `style_save`.
-Templates: `product_list`, `template_list`, `template_get`, `template_save`, `template_set_current`, `template_validate`, `template_preview`.
-Production: `order_create`, `layout_sheet`, `preflight_order`, `preflight_file`, `proof_make`.
+Design: `subject_prepare`, `subject_import`, `subject_approve`, `art_generate`, `art_approve`, `image_look`, `style_list`, `style_get`, `style_save`.
+Templates: `product_list`, `template_list`, `template_get`, `figma_import`, `figma_reimport`, `figma_import_svg`, `template_save`, `template_set_current`, `template_validate`, `template_preview`.
+Output: `order_create`, `layout_sheet`, `preflight_order`, `preflight_file`, `proof_make`.
 
 ## Not in v1
 
-Figma writing (her plan is free; an exported SVG works with create-template), CMYK/PDF-X (only if a print shop asks), cost totals per order (the log is there), reorder and style-from-past-designs skills.
+Writing to Figma from the toolbox (her free seat can't; the Figma connector can be used in chat where a seat allows), CMYK/PDF-X, cost totals per order (the log is there), reorder and style-from-past-designs skills.
