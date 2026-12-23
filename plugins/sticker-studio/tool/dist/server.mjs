@@ -71410,9 +71410,19 @@ function validateTemplate(t, fonts2) {
     const inCanvas = box.x >= -0.01 && box.y >= -0.01 && box.x + box.width <= cw + 0.01 && box.y + box.height <= ch + 0.01;
     if (!inCanvas) err(`${id} runs off the canvas`);
     const inSafe = box.x >= safe.x - 0.01 && box.y >= safe.y - 0.01 && box.x + box.width <= safe.x + safe.w + 0.01 && box.y + box.height <= safe.y + safe.h + 0.01;
+    const overBy = () => {
+      const px = (mm) => Math.abs(u - 1) > 1e-6 ? ` (${Math.ceil(mm * u)} px in Figma)` : "";
+      const parts = [
+        ["left", safe.x - box.x],
+        ["high", safe.y - box.y],
+        ["right", box.x + box.width - (safe.x + safe.w)],
+        ["low", box.y + box.height - (safe.y + safe.h)]
+      ].filter(([, mm]) => mm > 0.01).map(([dir, mm]) => `${Math.round(mm * 10) / 10} mm${px(mm)} too far ${dir}`);
+      return `${parts.join(", ")}; keep it ${Math.round(safe.x * 10) / 10} mm${px(safe.x)} in from the edge of the canvas`;
+    };
     if (slot.type === "text") {
-      if (!inSafe && spec.cut === "straight") err(`${id} (text) is outside the safe zone, so it could be cut off`);
-      if (!inSafe && spec.cut === "contour") warn(`${id} (text) is outside the safe zone`);
+      if (!inSafe && spec.cut === "straight") err(`${id} (text) is outside the safe zone, so it could be cut off: ${overBy()}`);
+      if (!inSafe && spec.cut === "contour") warn(`${id} (text) is outside the safe zone: ${overBy()}`);
       if (!fonts2.has(slot.font)) err(`${id} uses font "${slot.font}", which isn't in the fonts folder`);
       else {
         const face = fonts2.find(slot.font, slot.font_style);

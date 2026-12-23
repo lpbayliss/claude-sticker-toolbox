@@ -104,9 +104,10 @@ You can also start a step by name: type `/` in the chat and look for the `sticke
 Your templates live in Figma. Each product side is one frame:
 
 - **Size:** the frame has the proportions of the finished size **plus 3 mm bleed** on each side (cut-to-shape stickers have no bleed). For example a folded A6 card's outside is 216 x 154 mm, so a frame of 864 x 616 (4 pixels per mm). Claude tells you the size for any product.
+- **Safe zone:** keep words and faces 8 mm in from the frame's edge (3 mm bleed plus 5 mm safe), which is 32 px at 4 px per mm. On a folded card's outside the fold is the middle line (x = 432 on an 864 frame): back on the left, front on the right. A Figma layout grid of 32 px margins makes this easy to see.
 - **Slots:** name the layers that change for each order.
   - `slot-subject` for the pet (`slot-subject-2`, `slot-subject-3`... for more pets).
-  - `slot-text-front`, `slot-text-inside`, `slot-text-name`... for the customer's words. Make these real text layers with sample text in the font, size, colour and alignment you want; only open-licence fonts installed in the studio work.
+  - `slot-text-front`, `slot-text-inside`, `slot-text-name`... for the customer's words. Make these real text layers with sample text in the font, size, colour and alignment you want, and set the layer to **Fixed size**: the box you draw is the space the words get. Only open-licence fonts installed in the studio work (the starter fonts are all Google Fonts, so Figma has them).
   - `slot-art-backdrop` (or any `slot-art-` name) for artwork designed for each order.
 - **Everything else** in the frame (shapes, patterns, your own illustrations, fixed words) is kept as you drew it.
 - **Stickers and other cut-to-shape pieces:** leave the frame's background empty, so the cut follows the artwork. A whole sheet of stickers can be designed as one A4 frame (the "sticker page" product).

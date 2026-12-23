@@ -10,9 +10,10 @@ Her templates live in **Figma**: she designs the card, sheet or sticker there, a
 ## 1. The design in Figma
 
 - **Product and size.** Ask what it's for, then `product_list` gives the size. A Figma frame for each side must have the proportions of the trim **plus bleed** (e.g. a folded A6 card's outside is 216 x 154 mm with bleed: a frame of 216 x 154, or 864 x 616 at 4 px per mm; the bigger, the more detail Figma keeps). Products with two sides (cards, postcards) need one frame per side.
+- **Safe zone and fold.** Words and faces stay `bleed + safe` mm in from the frame edge (8 mm on cards and postcards: 32 px at 4 px per mm); the import refuses a text slot outside it and says how many pixels to move. A folded card's outside has the fold on the middle line (back left, front right). Suggest a Figma layout grid with those margins.
 - **Slots.** She names the layers that change per order:
   - `slot-subject` for the pet (`slot-subject-2`, `-3`... for more pets). Any shape; a grey rectangle is fine.
-  - `slot-text-<field>` for words, e.g. `slot-text-front`, `slot-text-inside`, `slot-text-name`. Make it a **text layer** with sample text in the font, size, colour and alignment she wants: the toolbox copies those, and only open-licence fonts installed in the studio work (`fonts_list`).
+  - `slot-text-<field>` for words, e.g. `slot-text-front`, `slot-text-inside`, `slot-text-name`. Make it a **text layer** set to **Fixed size** (its box is the space the words get) with sample text in the font, size, colour and alignment she wants: the toolbox copies those, and only open-licence fonts installed in the studio work (`fonts_list`; the starter fonts are all in Figma).
   - `slot-art-<field>` for artwork made per order, e.g. `slot-art-backdrop`.
   - Everything else in the frame (shapes, patterns, her own illustrations, fixed text) is kept exactly as drawn.
 - **Cut-to-shape products** (stickers, shaped bookmarks, sticker pages): the frame must have **no background fill**, so the cut follows the artwork.
