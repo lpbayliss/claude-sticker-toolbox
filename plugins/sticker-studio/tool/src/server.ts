@@ -19,7 +19,10 @@ import { createOrder } from "./render/order.js";
 import { preflightFile, preflightOrder } from "./preflight/run.js";
 import { makeProofs } from "./proof/make.js";
 import { sheetArea, packSheets, pieceSize, writeSheets } from "./layout/sheet.js";
-import { importFromFigma, importFigmaSvgFiles, reimportFromFigma, figmaReadsThisMonth } from "./template/figma.js";
+import { importFromFigma, importManyFromFigma, importFigmaSvgFiles, reimportFromFigma, reimportInput, figmaReadsThisMonth } from "./template/figma.js";
+import { figmaDesignKit } from "./template/figmakit.js";
+import { loadTemplateFromDir } from "./template/store.js";
+import { pluginRoot } from "./core/paths.js";
 import { generateArt, approveArt } from "./subject/art.js";
 import { readImage, resize, encodePng } from "./raster/image.js";
 import { canvasMm } from "./template/spec.js";
@@ -68,9 +71,10 @@ tool("studio_doctor", "Check that everything the toolbox needs is in place: Node
   check_key_online: z.boolean().optional().describe("Also ask OpenAI whether the key works (free)"),
 }, async ({ check_key_online }) => [text(await doctor({ check_key_online }))]);
 
-tool("studio_init", "Create or repair the studio folder (orders, templates, styles, fonts, archive), the config, the starter open-licence fonts and the sample templates. Never overwrites her files.", {
+tool("studio_init", "Create or repair the studio folder (orders, templates, styles, fonts, archive), the config and the starter open-licence fonts. Never overwrites her files. Her templates are designed in her Figma file (design-in-figma), so no sample templates are added unless she asks for them.", {
   studio_dir: z.string().optional().describe("Where the studio folder goes; default ~/StickerStudio"),
-}, ({ studio_dir }) => [text(studioInit({ studio_dir }))]);
+  samples: z.boolean().optional().describe("Also copy in the bundled sample templates (only if she asks for them)"),
+}, ({ studio_dir, samples }) => [text(studioInit({ studio_dir, samples }))]);
 
 tool("studio_config_get", "Show the studio settings: folder, dpi, page presets, sheet and grid settings, image model, Figma file.", {}, () => [text(loadConfig())]);
 
@@ -256,9 +260,17 @@ tool("style_save", "Create a style preset, or save a changed one as a new versio
 
 // ---------------- templates ----------------
 
-tool("product_list", "List the product kinds (base specs): trim size, bleed, safe zone, cut (contour or straight), sides and fold. A Figma frame for a side must have the proportions of trim plus bleed.", {}, () => [text(listBaseSpecs(loadConfig()))]);
+tool("product_list", "List the product kinds (base specs): trim size, bleed, safe zone, cut (contour or straight), sides and fold. To design a template for one, call figma_design_kit.", {}, () => [text(listBaseSpecs(loadConfig()))]);
 
-tool("template_list", "List templates, optionally for one product kind, with their current version and preview.", { kind: z.string().optional() }, ({ kind }) => [text(listTemplates(loadConfig(), kind))]);
+tool("figma_design_kit", "Start a new design (or a change) in her Figma file. Returns the exact frame sizes in Figma pixels (4 px per mm), the safe margin and fold, the fonts text slots may use, and scripts to run with the Figma connector's use_figma tool. one_call_script does a whole design in one Figma call: it sets up the template's numbered, labelled section with empty frames in the right row of her file, runs the drawing code put in place of its /* DRAW HERE */ line, checks the frames the way the import will, and returns a screenshot. place_script and check_script do those steps alone. The free Figma plan allows about 20 connector calls a month, so use one call per design.", {
+  kind: z.string().describe("Product kind from product_list, e.g. greeting-card"),
+  name: z.string().regex(/^[a-z0-9][a-z0-9-]*$/).describe("Template name, lowercase with dashes, e.g. thank-you-watercolour"),
+  title: z.string().describe("What it's for, as a heading: 'Thank you', 'Merry Christmas'"),
+  style: z.string().describe("The look in a few words: 'Soft watercolour', 'Pop art'"),
+  trim_mm: z.tuple([z.number(), z.number()]).optional().describe("Size override, e.g. [254, 178] for a 5 x 7 inch card"),
+}, (a) => [text(figmaDesignKit(loadConfig(), fonts(), a))]);
+
+tool("template_list", "List templates, optionally for one product kind, with their current version, preview and source (figma: from her Figma file; sample: a bundled example, never for a real order; svg: drawn without Figma).", { kind: z.string().optional() }, ({ kind }) => [text(listTemplates(loadConfig(), kind))]);
 
 tool("template_get", "Read a template: its merged spec, SVG text per side and folder.", {
   kind: z.string(),
@@ -269,7 +281,7 @@ tool("template_get", "Read a template: its merged spec, SVG text per side and fo
   return [text({ dir: t.dir, version: t.version, canvas_mm: canvasMm(t.spec), spec: t.spec, svgs: t.svgs })];
 });
 
-tool("template_save", "Save a template drawn as SVG in millimetres (when it isn't coming from Figma) as a new version (version 1 for a new one). Give the SVG per side as text or as files, and spec fields (anything left out comes from the product's base spec or the previous version). It is checked, and saved only if it has no errors. Set make_current once she approves the preview.", {
+tool("template_save", "Save a new version of a template with changed settings (slot settings, art briefs, sample art) and nothing else changed, e.g. after a Figma import. New designs and design changes are made in her Figma file instead (figma_design_kit, then figma_import); only save SVG drawn without Figma when she has explicitly asked for a template made without Figma. Spec fields left out come from the previous version; sides not given carry over. It is checked, and saved only if it has no errors.", {
   kind: z.string(),
   name: z.string().regex(/^[a-z0-9][a-z0-9-]*$/),
   spec: z.record(z.string(), z.unknown()).describe("Spec fields: description, slots, style, and any size overrides"),
@@ -310,10 +322,11 @@ tool("template_preview", "Render a template with the placeholder pet and sample 
   pet_image: z.string().optional().describe("Full path of a pet image to use instead of the placeholder"),
   text: z.record(z.string(), z.string()).optional().describe("Text by field to use instead of the samples"),
   guides: z.boolean().optional().describe("Draw the guide lines (default true)"),
+  bundled_sample: z.boolean().optional().describe("Render one of the plugin's bundled samples (e.g. greeting-card/painted-backdrop) instead of her template, to prove rendering works"),
 }, async (a) => {
   const cfg = loadConfig();
   const lib = fonts();
-  const t = loadTemplate(cfg, a.kind, a.name, a.version);
+  const t = a.bundled_sample ? loadTemplateFromDir(within(path.join(pluginRoot(), "sample-templates"), path.join(a.kind, a.name, "v1")), cfg) : loadTemplate(cfg, a.kind, a.name, a.version);
   const { sampleValues } = await import("./render/compose.js");
   const values = sampleValues(t, a.pet_image ? fs.readFileSync(a.pet_image) : undefined);
   if (a.text) Object.assign(values.text, a.text);
@@ -322,7 +335,7 @@ tool("template_preview", "Render a template with the placeholder pet and sample 
   return [text(res), await look(res.file, 1400)];
 });
 
-tool("figma_import", "Make a template from Figma frames, one per side (e.g. a card's outside and inside). Everything drawn in the frame is kept; layers named slot-subject, slot-subject-2, slot-text-<field> and slot-art-<field> become the places for pets, the customer's words (font, size and colour come from the Figma text layer) and generated art. Uses 2 Figma reads (the free plan allows about 20 a month). Saves a new version and returns a preview.", {
+tool("figma_import", "Make a template from Figma frames, one per side (e.g. a card's outside and inside). Everything drawn in the frame is kept; layers named slot-subject, slot-subject-2, slot-text-<field> and slot-art-<field> become the places for pets, the customer's words (font, size and colour come from the Figma text layer) and generated art. Uses 2 Figma API reads; for several templates use figma_import_many, which uses 2 for all of them. Check the frames with the design kit's scripts first. Saves a new version and returns a preview.", {
   kind: z.string(),
   name: z.string().regex(/^[a-z0-9][a-z0-9-]*$/),
   sides: z.record(z.string(), z.string()).describe("Figma frame link per side id, from Copy link to selection"),
@@ -336,7 +349,37 @@ tool("figma_import", "Make a template from Figma frames, one per side (e.g. a ca
   return previewAfterSave(res.template, res.problems, res.notes, lib, { figma_reads_this_month: res.figma_reads_this_month, current: !!a.make_current });
 });
 
-tool("figma_reimport", "Pull a Figma-made template again after she changed it in Figma, as a new version (2 Figma reads). Slot settings tuned earlier (minimum text size, briefs) are kept.", {
+tool("figma_import_many", "Import several templates from the same Figma file at once, with 2 Figma API reads in all (instead of 2 each). Each entry is a new template (kind, name, sides as frame links) or an existing Figma template to pull again after a change (kind and name only; its settings are kept). Each is checked and saved on its own; returns what was saved and any problems, with a preview of each.", {
+  templates: z.array(z.object({
+    kind: z.string(),
+    name: z.string().regex(/^[a-z0-9][a-z0-9-]*$/),
+    sides: z.record(z.string(), z.string()).optional().describe("Figma frame link per side id; leave out to pull an existing Figma template again"),
+    spec: z.record(z.string(), z.unknown()).optional(),
+    change_note: z.string().optional(),
+  })).min(1),
+  make_current: z.boolean().optional(),
+}, async (a) => {
+  const cfg = loadConfig();
+  const lib = fonts();
+  const inputs = a.templates.map((t) => t.sides
+    ? { kind: t.kind, name: t.name, sides: t.sides, spec: t.spec, change_note: t.change_note, make_current: a.make_current }
+    : { ...reimportInput(cfg, t.kind, t.name, { make_current: a.make_current, change_note: t.change_note }), ...(t.spec ? { spec: { ...reimportInput(cfg, t.kind, t.name).spec, ...t.spec } } : {}) });
+  const results = await importManyFromFigma(cfg, inputs, lib);
+  const out: Content[] = [];
+  const summary = [];
+  for (const r of results) {
+    const failed = r.problems.some((p) => p.level === "error");
+    let preview: string | null = null;
+    if (!failed) {
+      preview = (await templatePreview(r.template, lib, path.join(r.template.dir, "preview.png"))).file;
+      out.push(await look(preview, 1000));
+    }
+    summary.push({ kind: r.template.kind, name: r.template.name, saved: !failed, version: failed ? null : r.template.version, preview, problems: r.problems, notes: r.notes });
+  }
+  return [text({ templates: summary, figma_reads_this_month: figmaReadsThisMonth(cfg), current: !!a.make_current }), ...out];
+});
+
+tool("figma_reimport", "Pull a Figma-made template again after it changed in Figma, as a new version (2 Figma API reads; for several, use figma_import_many). Slot settings tuned earlier (minimum text size, briefs) are kept.", {
   kind: z.string(),
   name: z.string(),
   change_note: z.string().optional(),
@@ -348,7 +391,7 @@ tool("figma_reimport", "Pull a Figma-made template again after she changed it in
   return previewAfterSave(res.template, res.problems, res.notes, lib, { figma_reads_this_month: res.figma_reads_this_month, current: !!a.make_current });
 });
 
-tool("figma_import_svg", "Make a template from frames she exported from Figma by hand (Export > SVG with 'Include id attribute' ticked). Costs no Figma reads. Slot layers must be rectangles named slot-...; set text fonts in spec.slots.", {
+tool("figma_import_svg", "Make a template from Figma frames she exported by hand (Export > SVG with 'Include id attribute' ticked), for when the Figma token is missing or Figma's API limit is reached. Costs no Figma API reads. Slot layers must be rectangles named slot-...; set text fonts in spec.slots.", {
   kind: z.string(),
   name: z.string().regex(/^[a-z0-9][a-z0-9-]*$/),
   files: z.record(z.string(), z.string()).describe("SVG file path per side id"),

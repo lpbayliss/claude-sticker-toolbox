@@ -24,7 +24,7 @@ const { encodePng, readPngRaw, hasTransparency } = await import("../src/raster/i
 const pet = path.join(pluginRoot(), "assets", "placeholder-pet.png");
 
 test("style presets keep every version", () => {
-  studioInit({ studio_dir: path.join(tmp, "studio") });
+  studioInit({ studio_dir: path.join(tmp, "studio"), samples: true });
   const cfg = loadConfig();
   saveStyle(cfg, { name: "watercolour", prompt: "Soft watercolour, loose wet edges, pastel colours, white paper texture.", example_files: [pet] });
   saveStyle(cfg, { name: "watercolour", prompt: "Soft watercolour with fine ink outlines, pastel colours.", change_note: "added outlines" });

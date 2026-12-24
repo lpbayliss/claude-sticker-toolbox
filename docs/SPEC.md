@@ -39,9 +39,17 @@ Slots are `<rect id="slot-...">` in the SVG plus an entry in `spec.slots`:
 
 ### From Figma
 
-`figma_import` takes a frame link per side. It makes two Figma API reads, whatever the number of sides: `GET /v1/files/:key/nodes` (layer names, boxes, text styles) and `GET /v1/images/:key?format=svg&svg_include_id=true&svg_outline_text=true` (the artwork). Layers named `slot-subject[-N]`, `slot-text-<field>` and `slot-art-<field>` become slot rectangles in place, so stacking order is kept; text slots take their font, weight, size, colour, alignment, line height and sample from the Figma text layer. The SVG stays in Figma's pixel units and the spec records `units_per_mm`; the frame must have the proportions of trim plus bleed. For cut-to-shape products the frame's own fill is removed. The spec records the file and node ids, and `figma_reimport` pulls the same frames again as a new version, keeping tuned slot settings.
+Every template is designed in her Figma file. Claude draws new designs there itself with the Figma connector (`use_figma`), following the `design-in-figma` skill:
 
-Figma's Starter plan, and View or Collab seats on any plan, allow about 20 reads a month of these endpoints (and of the Figma MCP server's read tools), so imports are only for new or changed templates. `figma_import_svg` takes hand-exported SVGs (with ids) and makes no reads. Each read is logged in `logs/api-calls.jsonl`, and the doctor shows the month's count.
+1. `figma_design_kit` returns the frame sizes in Figma pixels (4 px per mm, bleed included), the safe margin and fold, the studio's fonts, and two scripts from `figma-scripts/` with their config filled in.
+2. `place.js` (run with `use_figma`) finds the templates page (one named "Templates", else the first page), continues the section numbering, and adds a section `NN <Title> · <Style>` in the row of sections for the same product (found from the sections' `label / details` text; a new product starts a new row with a heading). It makes one frame per side named `<template-name> / <side>` with a safe-margin layout grid, and locked `label / ...` text around the frames: title, details (style, template, fonts), side and size, fold and panels. If frames with those names exist, it returns them instead.
+3. Claude draws in the frames. The kit's `one_call_script` wraps `place.js` and `check.js` around her drawing code, so a whole design is one `use_figma` call (the connector allows about 20 calls a month on Figma's free plan, `use_figma` included). `check.js` makes the import's checks inside Figma (sizes, slot names and export ids, fonts, Fixed size, safe zone, fold, fills, labels outside frames), updates the fonts on the label, and screenshots the section. It uses no REST reads.
+
+`figma_import` takes a frame link per side; `figma_import_many` takes several templates (new, or existing ones to pull again) from one file. Either makes two Figma API reads in all: `GET /v1/files/:key/nodes` (layer names, boxes, text styles) and `GET /v1/images/:key?format=svg&svg_include_id=true&svg_outline_text=true` (the artwork), each with every frame id. Layers named `slot-subject[-N]`, `slot-text-<field>` and `slot-art-<field>` become slot rectangles in place, so stacking order is kept; text slots take their font, weight, size, colour, alignment, line height and sample from the Figma text layer. A pet slot drawn to the frame's edge may run into the bleed. The SVG stays in Figma's pixel units and the spec records `units_per_mm`; the frame must have the proportions of trim plus bleed. For cut-to-shape products the frame's own fill is removed. The spec records the file and node ids, and `figma_reimport` pulls the same frames again as a new version, keeping tuned slot settings.
+
+Figma limits these endpoints on some plans (20 a month for View and Collab seats on the Starter plan), and limits the Figma MCP server's calls too, so Claude avoids its read tools and gets screenshots from the combined script. `figma_import_svg` takes hand-exported SVGs (with ids) and makes no reads, for when the token is missing or the limit is reached. Each read is logged in `logs/api-calls.jsonl`, and the doctor shows the month's count.
+
+The bundled `sample-templates/` are for tests and the setup check (`template_preview` with `bundled_sample`); `studio_init` copies them into a studio only with `samples: true`, and `template_list` marks any it finds as `source: sample`.
 
 ## Design generation
 
@@ -63,7 +71,7 @@ The OpenAI key, Figma token and fal key come from the plugin's `userConfig` (sen
 Setup: `studio_doctor`, `studio_init`, `studio_config_get`, `studio_page_save`, `studio_settings_save`, `fonts_list`, `fonts_add`.
 Orders: `order_schema`, `order_list`, `order_get`, `order_save`, `order_validate`, `order_add_photos`, `order_set_status`, `order_paths`.
 Design: `subject_prepare`, `subject_import`, `subject_approve`, `art_generate`, `art_approve`, `image_look`, `style_list`, `style_get`, `style_save`.
-Templates: `product_list`, `template_list`, `template_get`, `figma_import`, `figma_reimport`, `figma_import_svg`, `template_save`, `template_set_current`, `template_validate`, `template_preview`.
+Templates: `product_list`, `figma_design_kit`, `template_list`, `template_get`, `figma_import`, `figma_import_many`, `figma_reimport`, `figma_import_svg`, `template_save`, `template_set_current`, `template_validate`, `template_preview`.
 Output: `order_create`, `layout_sheet`, `preflight_order`, `preflight_file`, `proof_make`.
 
 ## Not in v1

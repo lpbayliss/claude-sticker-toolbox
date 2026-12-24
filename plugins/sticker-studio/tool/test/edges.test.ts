@@ -15,7 +15,7 @@ const { loadTemplate, saveTemplateVersion } = await import("../src/template/stor
 const { fillSide } = await import("../src/render/compose.js");
 const { blank, cutEdges, encodePng, trimToContent } = await import("../src/raster/image.js");
 
-studioInit({ studio_dir: path.join(tmp, "studio") });
+studioInit({ studio_dir: path.join(tmp, "studio"), samples: true });
 const cfg = loadConfig();
 const fonts = new FontLibrary(fontDirs(cfg));
 

@@ -6,7 +6,8 @@ You chat with Claude in the Claude desktop app. From a customer's order and thei
 
 - **draws the pet** in your style and the pose the order needs (sitting, sleeping, wearing a party hat), with an AI image model, checks it still looks like their pet, and refines the version you like until it's right;
 - **designs the backdrop or scene** a card needs, shaped to fit the card and keeping the areas for the pet and the words calm;
-- **puts it all into your Figma templates**: the layout, decorations and fonts come from your Figma design, and the customer's words are set as real type, so they're always spelled right;
+- **designs your templates in Figma**: tell Claude the card or sticker you want and it draws it in your Figma file, neatly organised and labelled, ready for you to look at and change;
+- **puts it all into those templates**: the layout, decorations and fonts come from the Figma design, and the customer's words are set as real type, so they're always spelled right;
 - **hands you finished files** at full resolution, ready to print or pass on however you like.
 
 The output is the design, not the printing: what happens to the files afterwards is up to you.
@@ -21,7 +22,7 @@ Do this once, on the computer that will run it. It takes about 15 minutes. You o
 
 - The [Claude desktop app](https://claude.ai/download), signed in.
 - An **OpenAI API key** (step 4). This is separate from a ChatGPT subscription and billed per image.
-- A **Figma personal access token** (step 4), so templates can come straight from Figma links. Optional: you can also export frames from Figma by hand.
+- A **Figma** account (the free plan is fine), connected to Claude (step 4), and a **Figma personal access token** (step 5), so the toolbox can bring your Figma designs in.
 
 ### Step 1. Install Node
 
@@ -56,7 +57,14 @@ Then, in the Claude chat in the Code tab, type these two lines one at a time, pr
 
 If the app doesn't recognise `/plugin`, do the same from Terminal with Claude Code: install it with `npm install -g @anthropic-ai/claude-code`, then run `claude plugin marketplace add lpbayliss/claude-sticker-toolbox` and `claude plugin install sticker-studio@sticker-toolbox`.
 
-### Step 4. Add the OpenAI key and the Figma token
+### Step 4. Connect Figma to Claude
+
+Claude draws and changes your designs in Figma through Figma's connector.
+
+1. In the Claude app, open **Settings > Connectors**, find **Figma**, click **Connect** and sign in to Figma in the browser.
+2. Also install Figma's own plugin, which brings Figma's design skills into the Code tab (and the connector, if the Code tab doesn't pick it up from step 1): type `/plugin install figma@claude-plugins-official` in the chat, then `/plugin`, pick **figma** on the Installed tab and sign in.
+
+### Step 5. Add the OpenAI key and the Figma token
 
 1. **OpenAI:** at [platform.openai.com](https://platform.openai.com), sign in, open **API keys** and create a secret key. While you're there, set a monthly spending limit under Billing.
 2. **Figma:** in Figma, open Settings > Security > Personal access tokens and create a token that can read files.
@@ -70,12 +78,12 @@ security add-generic-password -s sticker-studio -a openai -w
 
 For the Figma token, use `-a figma` instead of `-a openai`. A **fal** key is optional (cleaner cut-outs of fluffy pets, enlarging small photos): `-a fal`.
 
-### Step 5. Restart and run setup
+### Step 6. Restart and run setup
 
 1. Quit the Claude app completely and open it again, then open the Code tab in the StickerStudio folder.
 2. Type: **Set up the sticker studio**
 
-Claude checks everything, creates the folders, installs starter fonts and a sample template for every product, asks for the link to your Figma file of templates, and makes a test design to prove it works. If anything is missing, it tells you what to do in plain words.
+Claude checks everything, including that it can reach Figma, creates the folders, installs starter fonts, asks for the link to your Figma file of templates (or makes one), and renders a test design to prove it works. If anything is missing, it tells you what to do in plain words.
 
 You're done.
 
@@ -91,30 +99,35 @@ Open the Claude app, go to the Code tab, open the StickerStudio folder, and say 
 | *Draw Biscuit sleeping in a basket for the Smith order* | A new round for that pet in that pose |
 | *I like number 2, but make the hat red* | Refines just that version, keeping the rest |
 | *Design a snowy village backdrop for the Smith card* | A few backdrop options shaped to the card |
-| *Import my new birthday card from Figma* | Pulls your Figma frames in as a template and shows a preview |
-| *I changed the sticker sheet in Figma* | Pulls the new version in; old orders keep the old one |
+| *Make me a new thank you card, soft watercolour* | Claude draws it in your Figma file, in its own numbered, labelled section, shows you, changes what you ask, then brings it into the toolbox |
+| *Make a set: Christmas, get well soon and congratulations, each in a different style* | Several new designs in Figma, brought in together |
+| *Make the birthday card's title bigger* | Claude changes it in Figma and brings the new version in; old orders keep the old one |
+| *I changed the sticker sheet in Figma* | Pulls your change in as a new version |
 | *Make a new style: soft watercolour* | Saves a pet art style from your description and examples |
 | *Make a proof for the Smith order* | Small watermarked images to send the customer |
 | *Carry on with the Smith order* | Picks up wherever that order stopped |
 
 You can also start a step by name: type `/` in the chat and look for the `sticker-studio:` skills.
 
-### Designing templates in Figma
+### Templates in Figma
 
-Your templates live in Figma. Each product side is one frame:
+Every template is a design in your Figma file, and Claude draws new ones there itself from your description. You can also draw or change them yourself in Figma; Claude checks them before bringing them in.
 
-- **Size:** the frame has the proportions of the finished size **plus 3 mm bleed** on each side (cut-to-shape stickers have no bleed). For example a folded A6 card's outside is 216 x 154 mm, so a frame of 864 x 616 (4 pixels per mm). Claude tells you the size for any product.
-- **Safe zone:** keep words and faces 8 mm in from the frame's edge (3 mm bleed plus 5 mm safe), which is 32 px at 4 px per mm. On a folded card's outside the fold is the middle line (x = 432 on an 864 frame): back on the left, front on the right. A Figma layout grid of 32 px margins makes this easy to see.
-- **Slots:** name the layers that change for each order.
-  - `slot-subject` for the pet (`slot-subject-2`, `slot-subject-3`... for more pets).
-  - `slot-text-front`, `slot-text-inside`, `slot-text-name`... for the customer's words. Make these real text layers with sample text in the font, size, colour and alignment you want, and set the layer to **Fixed size**: the box you draw is the space the words get. Only open-licence fonts installed in the studio work (the starter fonts are all Google Fonts, so Figma has them).
-  - `slot-art-backdrop` (or any `slot-art-` name) for artwork designed for each order.
-- **Everything else** in the frame (shapes, patterns, your own illustrations, fixed words) is kept as you drew it.
-- **Stickers and other cut-to-shape pieces:** leave the frame's background empty, so the cut follows the artwork. A whole sheet of stickers can be designed as one A4 frame (the "sticker page" product).
+The file stays organised the same way for every design:
 
-To import, right-click the frame > Copy/Paste as > Copy link to selection, and paste the link into the chat.
+- Each template has its own **numbered section** (`07 Thank you · Soft watercolour`), in a row with the others of the same product (cards, postcards, stickers...).
+- Inside are its **frames**, one per side, named after the template (`thank-you-watercolour / outside`, `thank-you-watercolour / inside`), at the finished size plus 3 mm bleed: a folded A6 card's outside is 864 x 616 (4 pixels per mm).
+- **Locked labels** around the frames say what it is, the template name and fonts, which side is which, the size, and where the fold is. They're notes only and are never printed.
 
-**Figma's free plan** allows only about 20 reads a month through its API, and each import uses 2, so imports happen only when a template is new or changed, never per order. If you run out, export the frame by hand instead: select it, choose SVG in the Export panel, tick "Include id attribute" in the export settings, and drag the file into the chat. That uses no reads.
+What the frames follow:
+
+- **Safe zone:** words and faces stay 32 px in from the frame's edge (the blue layout grid); colour runs right to the edge. On a folded card's outside the fold is the middle line: back on the left, front on the right.
+- **Slots:** the layers that change for each order are named `slot-subject` (the pet), `slot-text-front`, `slot-text-inside`... (the customer's words: real text layers set to Fixed size, in a studio font) and `slot-art-...` (artwork designed for each order). Everything else is kept as drawn.
+- **Stickers and other cut-to-shape pieces:** the frame has no background, so the cut follows the artwork.
+
+**Figma's free plan limits Claude to about 20 Figma calls a month.** Claude does each new design in a single call, so that's several designs a month, but a design with a few rounds of changes uses more. When the limit is reached, Claude tells you; you can wait for it to reset, move to a paid Figma plan (which allows far more), or draw in Figma yourself and let Claude bring it in.
+
+Bringing designs in uses Figma's API, which some plans limit (about 20 reads a month on a free plan's view seats). Each import uses 2 reads however many templates it brings in, and orders never use any. If the limit is ever reached, you can export a frame by hand (Export panel, SVG, tick "Include id attribute") and drag the file into the chat.
 
 ### Finished files
 
@@ -142,11 +155,11 @@ Customer photos and orders stay in this folder. Photos are sent to OpenAI (and f
 
 ### Products included
 
-Each comes with a sample template to start from.
+Ask Claude for a design for any of them and it draws one in your Figma file.
 
 | Product | Size | Cut |
 |---|---|---|
-| Die-cut sticker | per design (sample 60 x 70 mm) | to shape |
+| Die-cut sticker | 60 x 60 mm by default | to shape |
 | Sticker sheet | one sticker per pet, about 50 mm, packed onto pages | to shape |
 | Sticker page | a whole A4 sheet designed in Figma | to shape |
 | Greeting card | folded A6 (A5 flat); 5 x 7 in by changing the size | straight |
@@ -167,8 +180,9 @@ When the plugin changes, type `/plugin marketplace update sticker-toolbox` in th
 - **Claude doesn't seem to know about orders or templates.** Check the plugin is installed (`/plugin`), then restart the app. Make sure you're in the Code tab.
 - **"The studio isn't set up yet"**: say *Set up the sticker studio*.
 - **The sticker tools don't start**: Node is probably missing, or the app was opened before Node was installed. Install Node (step 1) and restart the app.
-- **"No OpenAI API key found"** or **"No Figma personal access token found"**: see step 4, then restart the app.
-- **Figma says the limit on reads has been reached**: export the frame by hand as SVG (see above).
+- **"No OpenAI API key found"** or **"No Figma personal access token found"**: see step 5, then restart the app.
+- **Claude says it can't reach Figma**: see step 4, then start a new conversation.
+- **Figma says the limit on API reads has been reached**: export the frame by hand as SVG (see "Templates in Figma").
 - **A Figma import says the frame is the wrong size**: make the frame the proportions Claude gives (finished size plus bleed).
 - **A font is missing**: only open-licence fonts work. Say *add the font X* and Claude will install it with its licence, or pick one from *list the fonts*.
 
@@ -181,13 +195,14 @@ When the plugin changes, type `/plugin marketplace update sticker-toolbox` in th
 plugins/sticker-studio/
   .claude-plugin/plugin.json        manifest; asks for the OpenAI key, Figma token and optional fal key
   .mcp.json                         starts the sticker MCP server from tool/dist
-  skills/                           3 workflow skills + 9 task skills
+  skills/                           3 workflow skills + 10 task skills (design-in-figma draws designs in Figma)
+  figma-scripts/                    scripts Claude runs in Figma: set up a template's labelled section, check it before import
   tool/                             the sticker MCP server (TypeScript)
     src/                            orders, Figma import, templates, styles, pet and art generation, render, layout, preflight, proof
     dist/                           bundled server + renderer, committed so the computer needs only Node
     test/                           tests (Figma and OpenAI are stubbed)
   base-specs/                       product rules: size, bleed, safe zone, cut, sides, fold
-  sample-templates/                 one working template per product
+  sample-templates/                 example templates for tests and the setup check (not added to her studio)
   starter-fonts/                    open-licence fonts with their licence files (SIL OFL)
   assets/                           placeholder pet and art for previews and tests
 docs/SPEC.md                        how it fits together

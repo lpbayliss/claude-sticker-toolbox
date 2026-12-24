@@ -88,8 +88,18 @@ export function loadTemplate(cfg: Config, kind: string, name: string, version?: 
   return loadTemplateFromDir(dir, cfg);
 }
 
-export function listTemplates(cfg: Config, kind?: string): { kind: string; name: string; current: number; versions: number[]; description: string; preview: string | null }[] {
+/** Kind/name pairs of the samples bundled with the plugin (not her designs). */
+function bundledSamples(): Set<string> {
+  const root = path.join(pluginRoot(), "sample-templates");
+  const out = new Set<string>();
+  if (!fs.existsSync(root)) return out;
+  for (const k of fs.readdirSync(root)) for (const n of fs.readdirSync(path.join(root, k))) out.add(`${k}/${n}`);
+  return out;
+}
+
+export function listTemplates(cfg: Config, kind?: string): { kind: string; name: string; current: number; versions: number[]; description: string; preview: string | null; source: "figma" | "sample" | "svg"; figma?: { file_key: string; nodes: Record<string, string> } }[] {
   const root = studio.templates(cfg);
+  const samples = bundledSamples();
   const out = [];
   for (const k of fs.readdirSync(root)) {
     if (kind && k !== kind) continue;
@@ -101,9 +111,15 @@ export function listTemplates(cfg: Config, kind?: string): { kind: string; name:
       const current = currentVersion(cfg, k, n);
       const dir = path.join(kdir, n, `v${current}`);
       let description = "";
-      try { description = JSON.parse(fs.readFileSync(path.join(dir, "spec.json"), "utf8")).description ?? ""; } catch { /* ignore */ }
+      let figma: { file_key: string; nodes: Record<string, string> } | undefined;
+      try {
+        const raw = JSON.parse(fs.readFileSync(path.join(dir, "spec.json"), "utf8"));
+        description = raw.description ?? "";
+        if (raw.figma?.file_key) figma = { file_key: raw.figma.file_key, nodes: raw.figma.nodes ?? {} };
+      } catch { /* ignore */ }
       const preview = path.join(dir, "preview.png");
-      out.push({ kind: k, name: n, current, versions, description, preview: fs.existsSync(preview) ? preview : null });
+      const source: "figma" | "sample" | "svg" = figma ? "figma" : samples.has(`${k}/${n}`) ? "sample" : "svg";
+      out.push({ kind: k, name: n, current, versions, description, preview: fs.existsSync(preview) ? preview : null, source, ...(figma ? { figma } : {}) });
     }
   }
   return out;

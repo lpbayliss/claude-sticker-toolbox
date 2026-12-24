@@ -21,6 +21,7 @@ Read `status` and the order's items:
 
 | where it is | next step |
 |---|---|
+| an item with no template, or one that needs a new design | **new-template** (designed in her Figma file) |
 | a pet without `approved` | **prep-subject** for that pet |
 | an item whose template has an art slot and no `art` for it | **design-art** for that item |
 | everything designed, status before `created` | **create** |
@@ -55,4 +56,5 @@ When she says it's done, call `order_set_status` with `printed`.
 
 - The customer's text is set exactly as they wrote it. Never "fix" spelling in names or messages without asking her.
 - prep-subject and design-art spend money (OpenAI image calls). Before the first round for an order, tell her how many images you're about to make.
+- Designs and design changes are made in her Figma file (design-in-figma), never drawn another way.
 - Never paste or ask for API keys or tokens in the chat. If one is missing, run setup.

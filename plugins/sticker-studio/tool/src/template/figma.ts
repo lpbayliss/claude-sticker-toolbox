@@ -1,10 +1,10 @@
 /**
- * Templates live in Figma. A frame becomes a template side: everything she draws is kept as is,
+ * Templates live in Figma. A frame becomes a template side: everything drawn in it is kept as is,
  * and layers named slot-... become the places the pet, the customer's words and generated art go.
  *
- * Figma's free (Starter) plan allows only about 20 file reads a month through its API, so an import
- * makes exactly two reads (the frames' layers, then their SVG export) however many sides there are,
- * and orders never touch Figma. A frame exported by hand as SVG costs nothing.
+ * Figma limits API reads on some plans, so an import makes exactly two reads (the frames' layers,
+ * then their SVG export) however many sides and however many templates it brings in at once
+ * (figma_import_many), and orders never touch Figma.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -33,7 +33,7 @@ async function figmaGet(cfg: Config, apiPath: string, what: string): Promise<unk
   const text = await res.text();
   if (res.status === 429) {
     const retry = res.headers.get("retry-after");
-    throw new Error(`Figma's limit on reads has been reached${retry ? ` (it says to try again in ${Math.ceil(Number(retry) / 3600)} hours)` : ""}. On the free plan that's about 20 reads a month. Export the frames as SVG by hand instead (figma_import_svg), which doesn't count.`);
+    throw new Error(`Figma's limit on API reads has been reached${retry ? ` (it says to try again in ${Math.ceil(Number(retry) / 3600)} hours)` : ""}. Import several templates together next time (figma_import_many uses 2 reads for all of them). Until then she can export the frames from Figma by hand (figma_import_svg), which doesn't count.`);
   }
   if (res.status === 403) throw new Error("Figma refused the token. Check the personal access token, and that it can read this file.");
   if (res.status === 404) throw new Error("Figma couldn't find that file or frame. Check the link.");
@@ -238,52 +238,96 @@ async function saveFromSides(cfg: Config, fonts: FontLibrary, input: { kind: str
   return { ...res, notes };
 }
 
-/** Import (or re-import) a template from Figma frames: two Figma reads, whatever the number of sides. */
-export async function importFromFigma(cfg: Config, input: FigmaImportInput, fonts: FontLibrary): Promise<FigmaImportResult> {
+interface Fetched {
+  fileKey: string;
+  fileName: string;
+  lastModified: string;
+  frames: Record<string, FNode>;
+  svgs: Record<string, string>;
+}
+
+/** Two Figma reads for any number of frames in one file: their layers, then their SVG export. */
+async function fetchFrames(cfg: Config, fileKey: string, nodeIds: string[]): Promise<Fetched> {
+  const ids = [...new Set(nodeIds)];
+  const nodes = (await figmaGet(cfg, `files/${fileKey}/nodes?ids=${encodeURIComponent(ids.join(","))}`, "nodes")) as { name: string; lastModified: string; nodes: Record<string, { document: FNode } | null> };
+  const images = (await figmaGet(cfg, `images/${fileKey}?ids=${encodeURIComponent(ids.join(","))}&format=svg&svg_include_id=true&svg_outline_text=true&svg_simplify_stroke=true`, "images")) as { err?: string; images: Record<string, string | null> };
+  if (images.err) throw new Error(`Figma couldn't export the frames: ${images.err}`);
+  const frames: Record<string, FNode> = {};
+  const svgs: Record<string, string> = {};
+  for (const id of ids) {
+    const frame = nodes.nodes[id]?.document;
+    if (!frame?.absoluteBoundingBox) throw new Error(`Figma has no frame ${id} in this file`);
+    const url = images.images[id];
+    if (!url) throw new Error(`Figma didn't export frame "${frame.name}"; is it empty or hidden?`);
+    const r = await fetch(url, { signal: AbortSignal.timeout(120000) });
+    if (!r.ok) throw new Error(`Couldn't download the export of "${frame.name}" (${r.status})`);
+    frames[id] = frame;
+    svgs[id] = await r.text();
+  }
+  return { fileKey, fileName: nodes.name, lastModified: nodes.lastModified, frames, svgs };
+}
+
+interface Planned { input: FigmaImportInput; refs: Record<string, FigmaRef>; base: BaseSpec }
+
+function planImport(cfg: Config, input: FigmaImportInput): Planned {
   const base = { ...loadBaseSpec(input.kind, cfg), ...(input.spec ?? {}) } as BaseSpec;
   const wanted = base.sides.map((s) => s.id);
   const given = Object.keys(input.sides);
   const missing = wanted.filter((s) => !given.includes(s));
-  if (missing.length) throw new Error(`A ${base.label} has the sides ${wanted.join(" and ")}; give a Figma frame link for ${missing.join(" and ")}`);
+  if (missing.length) throw new Error(`${input.kind}/${input.name}: a ${base.label} has the sides ${wanted.join(" and ")}; give a Figma frame link for ${missing.join(" and ")}`);
   const refs = Object.fromEntries(given.map((s) => [s, parseFigmaUrl(input.sides[s])]));
-  const keys = new Set(Object.values(refs).map((r) => r.file_key));
-  if (keys.size !== 1) throw new Error("All sides must come from the same Figma file");
-  const fileKey = [...keys][0];
-  for (const [s, r] of Object.entries(refs)) if (!r.node_id) throw new Error(`The link for ${s} points at the file, not a frame. In Figma, right-click the frame > Copy link to selection`);
-  const nodeIds = Object.values(refs).map((r) => r.node_id!);
+  for (const [s, r] of Object.entries(refs)) if (!r.node_id) throw new Error(`${input.kind}/${input.name}: the link for ${s} points at the file, not a frame. In Figma, right-click the frame > Copy link to selection`);
+  return { input, refs, base };
+}
 
-  const nodes = (await figmaGet(cfg, `files/${fileKey}/nodes?ids=${encodeURIComponent(nodeIds.join(","))}`, "nodes")) as { name: string; lastModified: string; nodes: Record<string, { document: FNode } | null> };
-  const images = (await figmaGet(cfg, `images/${fileKey}?ids=${encodeURIComponent(nodeIds.join(","))}&format=svg&svg_include_id=true&svg_outline_text=true&svg_simplify_stroke=true`, "images")) as { err?: string; images: Record<string, string | null> };
-  if (images.err) throw new Error(`Figma couldn't export the frames: ${images.err}`);
-
+async function buildFromFetched(cfg: Config, p: Planned, f: Fetched, fonts: FontLibrary): Promise<FigmaImportResult> {
   const built: Record<string, SideBuild> = {};
   let upm = 0;
-  for (const [side, ref] of Object.entries(refs)) {
-    const frame = nodes.nodes[ref.node_id!]?.document;
-    if (!frame?.absoluteBoundingBox) throw new Error(`Figma has no frame ${ref.node_id} for ${side}`);
-    const url = images.images[ref.node_id!];
-    if (!url) throw new Error(`Figma didn't export ${side}; is the frame empty or hidden?`);
-    const r = await fetch(url, { signal: AbortSignal.timeout(120000) });
-    if (!r.ok) throw new Error(`Couldn't download the ${side} export (${r.status})`);
-    const svg = await r.text();
-    const u = unitsFor(base, frame.absoluteBoundingBox.width, frame.absoluteBoundingBox.height, `The ${side} frame "${frame.name}"`);
+  for (const [side, ref] of Object.entries(p.refs)) {
+    const frame = f.frames[ref.node_id!];
+    const u = unitsFor(p.base, frame.absoluteBoundingBox!.width, frame.absoluteBoundingBox!.height, `The ${side} frame "${frame.name}"`);
     if (upm && Math.abs(u - upm) / upm > 0.01) throw new Error("All sides must be drawn at the same scale (frames of the same size)");
     upm = u;
-    built[side] = buildSide(svg, frame, u, base.cut);
+    built[side] = buildSide(f.svgs[ref.node_id!], frame, u, p.base.cut);
   }
-  const figma = { file_key: fileKey, nodes: Object.fromEntries(Object.entries(refs).map(([s, r]) => [s, r.node_id!])), file_name: nodes.name, last_modified: nodes.lastModified, imported_at: new Date().toISOString() };
-  const res = await saveFromSides(cfg, fonts, input, built, upm, figma);
+  const figma = { file_key: f.fileKey, nodes: Object.fromEntries(Object.entries(p.refs).map(([s, r]) => [s, r.node_id!])), file_name: f.fileName, last_modified: f.lastModified, imported_at: new Date().toISOString() };
+  const res = await saveFromSides(cfg, fonts, p.input, built, upm, figma);
   return { ...res, figma_reads_this_month: figmaReadsThisMonth(cfg) };
 }
 
-/** Pull a template that came from Figma again after she changed it there (two Figma reads). */
-export async function reimportFromFigma(cfg: Config, kind: string, name: string, fonts: FontLibrary, opts: { make_current?: boolean; change_note?: string } = {}): Promise<FigmaImportResult> {
+/** Import (or re-import) a template from Figma frames: two Figma reads, whatever the number of sides. */
+export async function importFromFigma(cfg: Config, input: FigmaImportInput, fonts: FontLibrary): Promise<FigmaImportResult> {
+  return (await importManyFromFigma(cfg, [input], fonts))[0];
+}
+
+/**
+ * Import several templates from one Figma file with two reads in all. Each template is checked and
+ * saved on its own; one with errors comes back with its problems and isn't saved.
+ */
+export async function importManyFromFigma(cfg: Config, inputs: FigmaImportInput[], fonts: FontLibrary): Promise<FigmaImportResult[]> {
+  if (!inputs.length) throw new Error("Give at least one template to import");
+  const plans = inputs.map((i) => planImport(cfg, i));
+  const keys = new Set(plans.flatMap((p) => Object.values(p.refs).map((r) => r.file_key)));
+  if (keys.size !== 1) throw new Error("All frames must come from the same Figma file (import each file separately)");
+  const fetched = await fetchFrames(cfg, [...keys][0], plans.flatMap((p) => Object.values(p.refs).map((r) => r.node_id!)));
+  const out: FigmaImportResult[] = [];
+  for (const p of plans) out.push(await buildFromFetched(cfg, p, fetched, fonts));
+  return out;
+}
+
+/** The import input that pulls an existing Figma-made template again, keeping its settings. */
+export function reimportInput(cfg: Config, kind: string, name: string, opts: { make_current?: boolean; change_note?: string } = {}): FigmaImportInput {
   const t = loadTemplate(cfg, kind, name);
   if (!t.spec.figma) throw new Error(`${kind}/${name} didn't come from Figma`);
   const sides = Object.fromEntries(Object.entries(t.spec.figma.nodes).map(([s, id]) => [s, `https://www.figma.com/design/${t.spec.figma!.file_key}/x?node-id=${id.replace(":", "-")}`]));
   const raw = JSON.parse(fs.readFileSync(path.join(t.dir, "spec.json"), "utf8"));
   const keep = Object.fromEntries(Object.entries(raw).filter(([k]) => ["description", "label", "style", "trim_mm", "bleed_mm", "safe_mm", "border_mm", "border_color", "fold", "repeat", "layout", "cycle_subjects", "default_page"].includes(k)));
-  return importFromFigma(cfg, { kind, name, sides, spec: keep, make_current: opts.make_current, change_note: opts.change_note }, fonts);
+  return { kind, name, sides, spec: keep, make_current: opts.make_current, change_note: opts.change_note };
+}
+
+/** Pull a template that came from Figma again after it changed there (two Figma reads). */
+export async function reimportFromFigma(cfg: Config, kind: string, name: string, fonts: FontLibrary, opts: { make_current?: boolean; change_note?: string } = {}): Promise<FigmaImportResult> {
+  return importFromFigma(cfg, reimportInput(cfg, kind, name, opts), fonts);
 }
 
 /**

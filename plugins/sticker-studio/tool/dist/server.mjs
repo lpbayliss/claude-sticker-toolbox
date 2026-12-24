@@ -461,8 +461,8 @@ var init_parseUtil = __esm({
     init_errors();
     init_en();
     makeIssue = (params) => {
-      const { data, path: path22, errorMaps, issueData } = params;
-      const fullPath = [...path22, ...issueData.path || []];
+      const { data, path: path23, errorMaps, issueData } = params;
+      const fullPath = [...path23, ...issueData.path || []];
       const fullIssue = {
         ...issueData,
         path: fullPath
@@ -770,11 +770,11 @@ var init_types = __esm({
     init_parseUtil();
     init_util();
     ParseInputLazyPath = class {
-      constructor(parent, value, path22, key) {
+      constructor(parent, value, path23, key) {
         this._cachedPath = [];
         this.parent = parent;
         this.data = value;
-        this._path = path22;
+        this._path = path23;
         this._key = key;
       }
       get path() {
@@ -7376,8 +7376,8 @@ var require_utils = __commonJS({
       }
       return ind;
     }
-    function removeDotSegments(path22) {
-      let input = path22;
+    function removeDotSegments(path23) {
+      let input = path23;
       const output = [];
       let nextSlash = -1;
       let len = 0;
@@ -7451,11 +7451,11 @@ var require_utils = __commonJS({
       }
       return output.join("");
     }
-    function removeDotSegmentsRelative(path22) {
-      if (path22 === "" || path22[0] === "/") {
-        return removeDotSegments(path22);
+    function removeDotSegmentsRelative(path23) {
+      if (path23 === "" || path23[0] === "/") {
+        return removeDotSegments(path23);
       }
-      const segments = path22.split("/");
+      const segments = path23.split("/");
       const last = segments.length - 1;
       const output = [];
       let trailingDirectory = false;
@@ -7818,8 +7818,8 @@ var require_schemes = __commonJS({
       }
       if (wsComponent.resourceName) {
         const queryIndex = wsComponent.resourceName.indexOf("?");
-        const path22 = queryIndex === -1 ? wsComponent.resourceName : wsComponent.resourceName.slice(0, queryIndex);
-        wsComponent.path = path22 && path22 !== "/" ? path22 : void 0;
+        const path23 = queryIndex === -1 ? wsComponent.resourceName : wsComponent.resourceName.slice(0, queryIndex);
+        wsComponent.path = path23 && path23 !== "/" ? path23 : void 0;
         wsComponent.query = queryIndex === -1 ? void 0 : wsComponent.resourceName.slice(queryIndex + 1);
         wsComponent.resourceName = void 0;
       }
@@ -11356,12 +11356,12 @@ var require_dist = __commonJS({
         throw new Error(`Unknown format "${name2}"`);
       return f;
     };
-    function addFormats(ajv, list, fs22, exportName) {
+    function addFormats(ajv, list, fs23, exportName) {
       var _a;
       var _b;
       (_a = (_b = ajv.opts.code).formats) !== null && _a !== void 0 ? _a : _b.formats = (0, codegen_1._)`require("ajv-formats/dist/formats").${exportName}`;
       for (const f of list)
-        ajv.addFormat(f, fs22[f]);
+        ajv.addFormat(f, fs23[f]);
     }
     module.exports = exports = formatsPlugin;
     Object.defineProperty(exports, "__esModule", { value: true });
@@ -12027,9 +12027,9 @@ var require_opentype = __commonJS({
         }
         return this;
       };
-      Path.fromSVG = function(path22, options) {
+      Path.fromSVG = function(path23, options) {
         const newPath = new Path();
-        return newPath.fromSVG(path22, options);
+        return newPath.fromSVG(path23, options);
       };
       Path.prototype.moveTo = function(x, y) {
         this.commands.push({
@@ -17206,8 +17206,8 @@ var require_opentype = __commonJS({
         }
       }
       var cpal_default = { parse: parseCpalTable, make: makeCpalTable, getPaletteColor, parseColor, formatColor };
-      function getPathDefinition(glyph, path22) {
-        let _path = path22 || new path_default();
+      function getPathDefinition(glyph, path23) {
+        let _path = path23 || new path_default();
         return {
           configurable: true,
           get: function() {
@@ -17435,8 +17435,8 @@ var require_opentype = __commonJS({
       };
       Glyph.prototype.draw = function(ctx, x, y, fontSize, options, font) {
         options = Object.assign({}, font && font.defaultRenderOptions, options);
-        const path22 = this.getPath(x, y, fontSize, options, font);
-        path22.draw(ctx);
+        const path23 = this.getPath(x, y, fontSize, options, font);
+        path23.draw(ctx);
       };
       Glyph.prototype.drawPoints = function(ctx, x, y, fontSize, options, font) {
         options = Object.assign({}, font && font.defaultRenderOptions, options);
@@ -17465,8 +17465,8 @@ var require_opentype = __commonJS({
         const scale = 1 / this.path.unitsPerEm * fontSize;
         const blueCircles = [];
         const redCircles = [];
-        const path22 = this.path;
-        let commands = path22.commands;
+        const path23 = this.path;
+        let commands = path23.commands;
         if (font && font.variation) {
           commands = font.variation.getTransform(this, options.variation).path.commands;
         }
@@ -17613,9 +17613,9 @@ var require_opentype = __commonJS({
           const glyph = new glyph_default({ index, font });
           glyph.path = function() {
             parseGlyph2(glyph, data, position);
-            const path22 = buildPath2(font.glyphs, glyph);
-            path22.unitsPerEm = font.unitsPerEm;
-            return path22;
+            const path23 = buildPath2(font.glyphs, glyph);
+            path23.unitsPerEm = font.unitsPerEm;
+            return path23;
           };
           defineDependentProperty(glyph, "numberOfContours", "_numberOfContours");
           defineDependentProperty(glyph, "xMin", "_xMin");
@@ -17630,9 +17630,9 @@ var require_opentype = __commonJS({
         return function() {
           const glyph = new glyph_default({ index, font });
           glyph.path = function() {
-            const path22 = parseCFFCharstring2(font, glyph, charstring, version2);
-            path22.unitsPerEm = font.unitsPerEm;
-            return path22;
+            const path23 = parseCFFCharstring2(font, glyph, charstring, version2);
+            path23.unitsPerEm = font.unitsPerEm;
+            return path23;
           };
           return glyph;
         };
@@ -18105,12 +18105,12 @@ var require_opentype = __commonJS({
           operands.pop();
         }
       }
-      function applyPaintType(font, path22) {
+      function applyPaintType(font, path23) {
         const paintType = font.tables.cff && font.tables.cff.topDict && font.tables.cff.topDict.paintType || 0;
         if (paintType === 2) {
-          path22.fill = null;
-          path22.stroke = "black";
-          path22.strokeWidth = font.tables.cff.topDict.strokeWidth || 0;
+          path23.fill = null;
+          path23.stroke = "black";
+          path23.strokeWidth = font.tables.cff.topDict.strokeWidth || 0;
         }
         return paintType;
       }
@@ -18873,16 +18873,16 @@ var require_opentype = __commonJS({
       }
       function glyphToOps(glyph, version2) {
         const ops = [];
-        const path22 = glyph.path;
+        const path23 = glyph.path;
         if (version2 < 2) {
           ops.push({ name: "width", type: "NUMBER", value: glyph.advanceWidth });
         }
         let x = 0;
         let y = 0;
-        for (let i = 0; i < path22.commands.length; i += 1) {
+        for (let i = 0; i < path23.commands.length; i += 1) {
           let dx;
           let dy;
-          let cmd = path22.commands[i];
+          let cmd = path23.commands[i];
           if (cmd.type === "Q") {
             const _13 = 1 / 3;
             const _23 = 2 / 3;
@@ -27023,8 +27023,8 @@ var require_opentype = __commonJS({
         });
       };
       Font.prototype.draw = function(ctx, text2, x, y, fontSize, options) {
-        const path22 = this.getPath(text2, x, y, fontSize, options);
-        path22.draw(ctx);
+        const path23 = this.getPath(text2, x, y, fontSize, options);
+        path23.draw(ctx);
       };
       Font.prototype.drawPoints = function(ctx, text2, x, y, fontSize, options) {
         options = Object.assign({}, this.defaultRenderOptions, options);
@@ -31401,17 +31401,17 @@ var require_visit = __commonJS({
     visit.BREAK = BREAK;
     visit.SKIP = SKIP;
     visit.REMOVE = REMOVE;
-    function visit_(key, node, visitor, path22) {
-      const ctrl = callVisitor(key, node, visitor, path22);
+    function visit_(key, node, visitor, path23) {
+      const ctrl = callVisitor(key, node, visitor, path23);
       if (identity.isNode(ctrl) || identity.isPair(ctrl)) {
-        replaceNode(key, path22, ctrl);
-        return visit_(key, ctrl, visitor, path22);
+        replaceNode(key, path23, ctrl);
+        return visit_(key, ctrl, visitor, path23);
       }
       if (typeof ctrl !== "symbol") {
         if (identity.isCollection(node)) {
-          path22 = Object.freeze(path22.concat(node));
+          path23 = Object.freeze(path23.concat(node));
           for (let i = 0; i < node.items.length; ++i) {
-            const ci = visit_(i, node.items[i], visitor, path22);
+            const ci = visit_(i, node.items[i], visitor, path23);
             if (typeof ci === "number")
               i = ci - 1;
             else if (ci === BREAK)
@@ -31422,13 +31422,13 @@ var require_visit = __commonJS({
             }
           }
         } else if (identity.isPair(node)) {
-          path22 = Object.freeze(path22.concat(node));
-          const ck = visit_("key", node.key, visitor, path22);
+          path23 = Object.freeze(path23.concat(node));
+          const ck = visit_("key", node.key, visitor, path23);
           if (ck === BREAK)
             return BREAK;
           else if (ck === REMOVE)
             node.key = null;
-          const cv = visit_("value", node.value, visitor, path22);
+          const cv = visit_("value", node.value, visitor, path23);
           if (cv === BREAK)
             return BREAK;
           else if (cv === REMOVE)
@@ -31449,17 +31449,17 @@ var require_visit = __commonJS({
     visitAsync.BREAK = BREAK;
     visitAsync.SKIP = SKIP;
     visitAsync.REMOVE = REMOVE;
-    async function visitAsync_(key, node, visitor, path22) {
-      const ctrl = await callVisitor(key, node, visitor, path22);
+    async function visitAsync_(key, node, visitor, path23) {
+      const ctrl = await callVisitor(key, node, visitor, path23);
       if (identity.isNode(ctrl) || identity.isPair(ctrl)) {
-        replaceNode(key, path22, ctrl);
-        return visitAsync_(key, ctrl, visitor, path22);
+        replaceNode(key, path23, ctrl);
+        return visitAsync_(key, ctrl, visitor, path23);
       }
       if (typeof ctrl !== "symbol") {
         if (identity.isCollection(node)) {
-          path22 = Object.freeze(path22.concat(node));
+          path23 = Object.freeze(path23.concat(node));
           for (let i = 0; i < node.items.length; ++i) {
-            const ci = await visitAsync_(i, node.items[i], visitor, path22);
+            const ci = await visitAsync_(i, node.items[i], visitor, path23);
             if (typeof ci === "number")
               i = ci - 1;
             else if (ci === BREAK)
@@ -31470,13 +31470,13 @@ var require_visit = __commonJS({
             }
           }
         } else if (identity.isPair(node)) {
-          path22 = Object.freeze(path22.concat(node));
-          const ck = await visitAsync_("key", node.key, visitor, path22);
+          path23 = Object.freeze(path23.concat(node));
+          const ck = await visitAsync_("key", node.key, visitor, path23);
           if (ck === BREAK)
             return BREAK;
           else if (ck === REMOVE)
             node.key = null;
-          const cv = await visitAsync_("value", node.value, visitor, path22);
+          const cv = await visitAsync_("value", node.value, visitor, path23);
           if (cv === BREAK)
             return BREAK;
           else if (cv === REMOVE)
@@ -31503,23 +31503,23 @@ var require_visit = __commonJS({
       }
       return visitor;
     }
-    function callVisitor(key, node, visitor, path22) {
+    function callVisitor(key, node, visitor, path23) {
       if (typeof visitor === "function")
-        return visitor(key, node, path22);
+        return visitor(key, node, path23);
       if (identity.isMap(node))
-        return visitor.Map?.(key, node, path22);
+        return visitor.Map?.(key, node, path23);
       if (identity.isSeq(node))
-        return visitor.Seq?.(key, node, path22);
+        return visitor.Seq?.(key, node, path23);
       if (identity.isPair(node))
-        return visitor.Pair?.(key, node, path22);
+        return visitor.Pair?.(key, node, path23);
       if (identity.isScalar(node))
-        return visitor.Scalar?.(key, node, path22);
+        return visitor.Scalar?.(key, node, path23);
       if (identity.isAlias(node))
-        return visitor.Alias?.(key, node, path22);
+        return visitor.Alias?.(key, node, path23);
       return void 0;
     }
-    function replaceNode(key, path22, node) {
-      const parent = path22[path22.length - 1];
+    function replaceNode(key, path23, node) {
+      const parent = path23[path23.length - 1];
       if (identity.isCollection(parent)) {
         parent.items[key] = node;
       } else if (identity.isPair(parent)) {
@@ -32131,10 +32131,10 @@ var require_Collection = __commonJS({
     var createNode = require_createNode();
     var identity = require_identity();
     var Node = require_Node();
-    function collectionFromPath(schema, path22, value) {
+    function collectionFromPath(schema, path23, value) {
       let v = value;
-      for (let i = path22.length - 1; i >= 0; --i) {
-        const k = path22[i];
+      for (let i = path23.length - 1; i >= 0; --i) {
+        const k = path23[i];
         if (typeof k === "number" && Number.isInteger(k) && k >= 0) {
           const a = [];
           a[k] = v;
@@ -32153,7 +32153,7 @@ var require_Collection = __commonJS({
         sourceObjects: /* @__PURE__ */ new Map()
       });
     }
-    var isEmptyPath = (path22) => path22 == null || typeof path22 === "object" && !!path22[Symbol.iterator]().next().done;
+    var isEmptyPath = (path23) => path23 == null || typeof path23 === "object" && !!path23[Symbol.iterator]().next().done;
     var Collection = class extends Node.NodeBase {
       constructor(type, schema) {
         super(type);
@@ -32183,11 +32183,11 @@ var require_Collection = __commonJS({
        * be a Pair instance or a `{ key, value }` object, which may not have a key
        * that already exists in the map.
        */
-      addIn(path22, value) {
-        if (isEmptyPath(path22))
+      addIn(path23, value) {
+        if (isEmptyPath(path23))
           this.add(value);
         else {
-          const [key, ...rest] = path22;
+          const [key, ...rest] = path23;
           const node = this.get(key, true);
           if (identity.isCollection(node))
             node.addIn(rest, value);
@@ -32201,8 +32201,8 @@ var require_Collection = __commonJS({
        * Removes a value from the collection.
        * @returns `true` if the item was found and removed.
        */
-      deleteIn(path22) {
-        const [key, ...rest] = path22;
+      deleteIn(path23) {
+        const [key, ...rest] = path23;
         if (rest.length === 0)
           return this.delete(key);
         const node = this.get(key, true);
@@ -32216,8 +32216,8 @@ var require_Collection = __commonJS({
        * scalar values from their surrounding node; to disable set `keepScalar` to
        * `true` (collections are always returned intact).
        */
-      getIn(path22, keepScalar) {
-        const [key, ...rest] = path22;
+      getIn(path23, keepScalar) {
+        const [key, ...rest] = path23;
         const node = this.get(key, true);
         if (rest.length === 0)
           return !keepScalar && identity.isScalar(node) ? node.value : node;
@@ -32235,8 +32235,8 @@ var require_Collection = __commonJS({
       /**
        * Checks if the collection includes a value with the key `key`.
        */
-      hasIn(path22) {
-        const [key, ...rest] = path22;
+      hasIn(path23) {
+        const [key, ...rest] = path23;
         if (rest.length === 0)
           return this.has(key);
         const node = this.get(key, true);
@@ -32246,8 +32246,8 @@ var require_Collection = __commonJS({
        * Sets a value in this collection. For `!!set`, `value` needs to be a
        * boolean to add/remove the item from the set.
        */
-      setIn(path22, value) {
-        const [key, ...rest] = path22;
+      setIn(path23, value) {
+        const [key, ...rest] = path23;
         if (rest.length === 0) {
           this.set(key, value);
         } else {
@@ -34762,9 +34762,9 @@ var require_Document = __commonJS({
           this.contents.add(value);
       }
       /** Adds a value to the document. */
-      addIn(path22, value) {
+      addIn(path23, value) {
         if (assertCollection(this.contents))
-          this.contents.addIn(path22, value);
+          this.contents.addIn(path23, value);
       }
       /**
        * Create a new `Alias` node, ensuring that the target `node` has the required anchor.
@@ -34839,14 +34839,14 @@ var require_Document = __commonJS({
        * Removes a value from the document.
        * @returns `true` if the item was found and removed.
        */
-      deleteIn(path22) {
-        if (Collection.isEmptyPath(path22)) {
+      deleteIn(path23) {
+        if (Collection.isEmptyPath(path23)) {
           if (this.contents == null)
             return false;
           this.contents = null;
           return true;
         }
-        return assertCollection(this.contents) ? this.contents.deleteIn(path22) : false;
+        return assertCollection(this.contents) ? this.contents.deleteIn(path23) : false;
       }
       /**
        * Returns item at `key`, or `undefined` if not found. By default unwraps
@@ -34861,10 +34861,10 @@ var require_Document = __commonJS({
        * scalar values from their surrounding node; to disable set `keepScalar` to
        * `true` (collections are always returned intact).
        */
-      getIn(path22, keepScalar) {
-        if (Collection.isEmptyPath(path22))
+      getIn(path23, keepScalar) {
+        if (Collection.isEmptyPath(path23))
           return !keepScalar && identity.isScalar(this.contents) ? this.contents.value : this.contents;
-        return identity.isCollection(this.contents) ? this.contents.getIn(path22, keepScalar) : void 0;
+        return identity.isCollection(this.contents) ? this.contents.getIn(path23, keepScalar) : void 0;
       }
       /**
        * Checks if the document includes a value with the key `key`.
@@ -34875,10 +34875,10 @@ var require_Document = __commonJS({
       /**
        * Checks if the document includes a value at `path`.
        */
-      hasIn(path22) {
-        if (Collection.isEmptyPath(path22))
+      hasIn(path23) {
+        if (Collection.isEmptyPath(path23))
           return this.contents !== void 0;
-        return identity.isCollection(this.contents) ? this.contents.hasIn(path22) : false;
+        return identity.isCollection(this.contents) ? this.contents.hasIn(path23) : false;
       }
       /**
        * Sets a value in this document. For `!!set`, `value` needs to be a
@@ -34895,13 +34895,13 @@ var require_Document = __commonJS({
        * Sets a value in this document. For `!!set`, `value` needs to be a
        * boolean to add/remove the item from the set.
        */
-      setIn(path22, value) {
-        if (Collection.isEmptyPath(path22)) {
+      setIn(path23, value) {
+        if (Collection.isEmptyPath(path23)) {
           this.contents = value;
         } else if (this.contents == null) {
-          this.contents = Collection.collectionFromPath(this.schema, Array.from(path22), value);
+          this.contents = Collection.collectionFromPath(this.schema, Array.from(path23), value);
         } else if (assertCollection(this.contents)) {
-          this.contents.setIn(path22, value);
+          this.contents.setIn(path23, value);
         }
       }
       /**
@@ -36862,9 +36862,9 @@ var require_cst_visit = __commonJS({
     visit.BREAK = BREAK;
     visit.SKIP = SKIP;
     visit.REMOVE = REMOVE;
-    visit.itemAtPath = (cst, path22) => {
+    visit.itemAtPath = (cst, path23) => {
       let item = cst;
-      for (const [field, index] of path22) {
+      for (const [field, index] of path23) {
         const tok = item?.[field];
         if (tok && "items" in tok) {
           item = tok.items[index];
@@ -36873,23 +36873,23 @@ var require_cst_visit = __commonJS({
       }
       return item;
     };
-    visit.parentCollection = (cst, path22) => {
-      const parent = visit.itemAtPath(cst, path22.slice(0, -1));
-      const field = path22[path22.length - 1][0];
+    visit.parentCollection = (cst, path23) => {
+      const parent = visit.itemAtPath(cst, path23.slice(0, -1));
+      const field = path23[path23.length - 1][0];
       const coll = parent?.[field];
       if (coll && "items" in coll)
         return coll;
       throw new Error("Parent collection not found");
     };
-    function _visit(path22, item, visitor) {
-      let ctrl = visitor(item, path22);
+    function _visit(path23, item, visitor) {
+      let ctrl = visitor(item, path23);
       if (typeof ctrl === "symbol")
         return ctrl;
       for (const field of ["key", "value"]) {
         const token = item[field];
         if (token && "items" in token) {
           for (let i = 0; i < token.items.length; ++i) {
-            const ci = _visit(Object.freeze(path22.concat([[field, i]])), token.items[i], visitor);
+            const ci = _visit(Object.freeze(path23.concat([[field, i]])), token.items[i], visitor);
             if (typeof ci === "number")
               i = ci - 1;
             else if (ci === BREAK)
@@ -36900,10 +36900,10 @@ var require_cst_visit = __commonJS({
             }
           }
           if (typeof ctrl === "function" && field === "key")
-            ctrl = ctrl(item, path22);
+            ctrl = ctrl(item, path23);
         }
       }
-      return typeof ctrl === "function" ? ctrl(item, path22) : ctrl;
+      return typeof ctrl === "function" ? ctrl(item, path23) : ctrl;
     }
     exports.visit = visit;
   }
@@ -38205,14 +38205,14 @@ var require_parser2 = __commonJS({
             case "scalar":
             case "single-quoted-scalar":
             case "double-quoted-scalar": {
-              const fs22 = this.flowScalar(this.type);
+              const fs23 = this.flowScalar(this.type);
               if (atNextItem || it.value) {
-                map.items.push({ start, key: fs22, sep: [] });
+                map.items.push({ start, key: fs23, sep: [] });
                 this.onKeyLine = true;
               } else if (it.sep) {
-                this.stack.push(fs22);
+                this.stack.push(fs23);
               } else {
-                Object.assign(it, { key: fs22, sep: [] });
+                Object.assign(it, { key: fs23, sep: [] });
                 this.onKeyLine = true;
               }
               return;
@@ -38340,13 +38340,13 @@ var require_parser2 = __commonJS({
             case "scalar":
             case "single-quoted-scalar":
             case "double-quoted-scalar": {
-              const fs22 = this.flowScalar(this.type);
+              const fs23 = this.flowScalar(this.type);
               if (!it || it.value)
-                fc.items.push({ start: [], key: fs22, sep: [] });
+                fc.items.push({ start: [], key: fs23, sep: [] });
               else if (it.sep)
-                this.stack.push(fs22);
+                this.stack.push(fs23);
               else
-                Object.assign(it, { key: fs22, sep: [] });
+                Object.assign(it, { key: fs23, sep: [] });
               return;
             }
             case "flow-map-end":
@@ -55482,14 +55482,14 @@ var require_svgPath = __commonJS({
       ["Z", 0],
       ["z", 0]
     ]);
-    var parse3 = function(path22) {
+    var parse3 = function(path23) {
       var cmd;
       var ret = [];
       var args = [];
       var curArg = "";
       var foundDecimal = false;
       var params = 0;
-      for (var _i = 0, path_1 = path22; _i < path_1.length; _i++) {
+      for (var _i = 0, path_1 = path23; _i < path_1.length; _i++) {
         var c = path_1[_i];
         if (parameters.has(c)) {
           params = parameters.get(c);
@@ -55803,8 +55803,8 @@ var require_svgPath = __commonJS({
       ];
       return result;
     };
-    exports.svgPathToOperators = function(path22) {
-      return apply(parse3(path22));
+    exports.svgPathToOperators = function(path23) {
+      return apply(parse3(path23));
     };
   }
 });
@@ -55987,7 +55987,7 @@ var require_operations = __commonJS({
         operators_1.popGraphicsState()
       ]).filter(Boolean);
     };
-    exports.drawSvgPath = function(path22, options) {
+    exports.drawSvgPath = function(path23, options) {
       var _a, _b, _c;
       return tslib_1.__spreadArrays([
         operators_1.pushGraphicsState(),
@@ -56001,7 +56001,7 @@ var require_operations = __commonJS({
         options.borderWidth && operators_1.setLineWidth(options.borderWidth),
         options.borderLineCap && operators_1.setLineCap(options.borderLineCap),
         operators_1.setDashPattern((_b = options.borderDashArray) !== null && _b !== void 0 ? _b : [], (_c = options.borderDashPhase) !== null && _c !== void 0 ? _c : 0)
-      ], svgPath_1.svgPathToOperators(path22), [
+      ], svgPath_1.svgPathToOperators(path23), [
         // prettier-ignore
         options.color && options.borderWidth ? operators_1.fillAndStroke() : options.color ? operators_1.fill() : options.borderColor ? operators_1.stroke() : operators_1.closePath(),
         operators_1.popGraphicsState()
@@ -60299,12 +60299,12 @@ var require_PDFPage = __commonJS({
             graphicsState: graphicsStateKey
           }));
         };
-        PDFPage2.prototype.drawSvgPath = function(path22, options) {
+        PDFPage2.prototype.drawSvgPath = function(path23, options) {
           var _a, _b, _c, _d, _e, _f, _g, _h, _j;
           if (options === void 0) {
             options = {};
           }
-          utils_1.assertIs(path22, "path", ["string"]);
+          utils_1.assertIs(path23, "path", ["string"]);
           utils_1.assertOrUndefined(options.x, "options.x", ["number"]);
           utils_1.assertOrUndefined(options.y, "options.y", ["number"]);
           utils_1.assertOrUndefined(options.scale, "options.scale", ["number"]);
@@ -60333,7 +60333,7 @@ var require_PDFPage = __commonJS({
             options.borderColor = colors_1.rgb(0, 0, 0);
           }
           var contentStream = this.getContentStream();
-          contentStream.push.apply(contentStream, operations_1.drawSvgPath(path22, {
+          contentStream.push.apply(contentStream, operations_1.drawSvgPath(path23, {
             x: (_a = options.x) !== null && _a !== void 0 ? _a : this.x,
             y: (_b = options.y) !== null && _b !== void 0 ? _b : this.y,
             scale: options.scale,
@@ -60827,8 +60827,8 @@ var require_cjs = __commonJS({
 });
 
 // src/server.ts
-import fs21 from "node:fs";
-import path21 from "node:path";
+import fs22 from "node:fs";
+import path22 from "node:path";
 
 // node_modules/zod/v4/core/core.js
 var NEVER2 = Object.freeze({
@@ -61025,10 +61025,10 @@ function assignProp(target, prop, value) {
     configurable: true
   });
 }
-function getElementAtPath(obj, path22) {
-  if (!path22)
+function getElementAtPath(obj, path23) {
+  if (!path23)
     return obj;
-  return path22.reduce((acc, key) => acc?.[key], obj);
+  return path23.reduce((acc, key) => acc?.[key], obj);
 }
 function promiseAllObject(promisesObj) {
   const keys = Object.keys(promisesObj);
@@ -61348,11 +61348,11 @@ function aborted(x, startIndex = 0) {
   }
   return false;
 }
-function prefixIssues(path22, issues) {
+function prefixIssues(path23, issues) {
   return issues.map((iss) => {
     var _a;
     (_a = iss).path ?? (_a.path = []);
-    iss.path.unshift(path22);
+    iss.path.unshift(path23);
     return iss;
   });
 }
@@ -64763,11 +64763,11 @@ function normalizeObjectSchema(schema) {
   }
   return void 0;
 }
-function getDotPath(path22) {
-  if (path22.length === 0) {
+function getDotPath(path23) {
+  if (path23.length === 0) {
     return "object root";
   }
-  return path22.reduce((acc, seg, index) => {
+  return path23.reduce((acc, seg, index) => {
     if (index === 0) {
       return String(seg);
     }
@@ -71368,8 +71368,16 @@ function loadTemplate(cfg, kind, name2, version2) {
   if (!fs5.existsSync(dir)) throw new Error(`Template ${kind}/${name2} has no version ${v}`);
   return loadTemplateFromDir(dir, cfg);
 }
+function bundledSamples() {
+  const root2 = path5.join(pluginRoot(), "sample-templates");
+  const out = /* @__PURE__ */ new Set();
+  if (!fs5.existsSync(root2)) return out;
+  for (const k of fs5.readdirSync(root2)) for (const n of fs5.readdirSync(path5.join(root2, k))) out.add(`${k}/${n}`);
+  return out;
+}
 function listTemplates(cfg, kind) {
   const root2 = studio.templates(cfg);
+  const samples = bundledSamples();
   const out = [];
   for (const k of fs5.readdirSync(root2)) {
     if (kind && k !== kind) continue;
@@ -71381,12 +71389,16 @@ function listTemplates(cfg, kind) {
       const current2 = currentVersion(cfg, k, n);
       const dir = path5.join(kdir, n, `v${current2}`);
       let description = "";
+      let figma;
       try {
-        description = JSON.parse(fs5.readFileSync(path5.join(dir, "spec.json"), "utf8")).description ?? "";
+        const raw = JSON.parse(fs5.readFileSync(path5.join(dir, "spec.json"), "utf8"));
+        description = raw.description ?? "";
+        if (raw.figma?.file_key) figma = { file_key: raw.figma.file_key, nodes: raw.figma.nodes ?? {} };
       } catch {
       }
       const preview = path5.join(dir, "preview.png");
-      out.push({ kind: k, name: n, current: current2, versions: versions2, description, preview: fs5.existsSync(preview) ? preview : null });
+      const source = figma ? "figma" : samples.has(`${k}/${n}`) ? "sample" : "svg";
+      out.push({ kind: k, name: n, current: current2, versions: versions2, description, preview: fs5.existsSync(preview) ? preview : null, source, ...figma ? { figma } : {} });
     }
   }
   return out;
@@ -71779,7 +71791,7 @@ async function figmaGet(cfg, apiPath, what) {
   const text2 = await res.text();
   if (res.status === 429) {
     const retry = res.headers.get("retry-after");
-    throw new Error(`Figma's limit on reads has been reached${retry ? ` (it says to try again in ${Math.ceil(Number(retry) / 3600)} hours)` : ""}. On the free plan that's about 20 reads a month. Export the frames as SVG by hand instead (figma_import_svg), which doesn't count.`);
+    throw new Error(`Figma's limit on API reads has been reached${retry ? ` (it says to try again in ${Math.ceil(Number(retry) / 3600)} hours)` : ""}. Import several templates together next time (figma_import_many uses 2 reads for all of them). Until then she can export the frames from Figma by hand (figma_import_svg), which doesn't count.`);
   }
   if (res.status === 403) throw new Error("Figma refused the token. Check the personal access token, and that it can read this file.");
   if (res.status === 404) throw new Error("Figma couldn't find that file or frame. Check the link.");
@@ -71922,47 +71934,72 @@ async function saveFromSides(cfg, fonts2, input, built, upm, figma) {
   const res = saveTemplateVersion(cfg, { kind: input.kind, name: input.name, spec, svgs, change_note: input.change_note ?? (prev ? "updated from Figma" : "imported from Figma") }, fonts2, !!input.make_current);
   return { ...res, notes };
 }
-async function importFromFigma(cfg, input, fonts2) {
+async function fetchFrames(cfg, fileKey, nodeIds) {
+  const ids2 = [...new Set(nodeIds)];
+  const nodes = await figmaGet(cfg, `files/${fileKey}/nodes?ids=${encodeURIComponent(ids2.join(","))}`, "nodes");
+  const images = await figmaGet(cfg, `images/${fileKey}?ids=${encodeURIComponent(ids2.join(","))}&format=svg&svg_include_id=true&svg_outline_text=true&svg_simplify_stroke=true`, "images");
+  if (images.err) throw new Error(`Figma couldn't export the frames: ${images.err}`);
+  const frames = {};
+  const svgs = {};
+  for (const id of ids2) {
+    const frame = nodes.nodes[id]?.document;
+    if (!frame?.absoluteBoundingBox) throw new Error(`Figma has no frame ${id} in this file`);
+    const url = images.images[id];
+    if (!url) throw new Error(`Figma didn't export frame "${frame.name}"; is it empty or hidden?`);
+    const r = await fetch(url, { signal: AbortSignal.timeout(12e4) });
+    if (!r.ok) throw new Error(`Couldn't download the export of "${frame.name}" (${r.status})`);
+    frames[id] = frame;
+    svgs[id] = await r.text();
+  }
+  return { fileKey, fileName: nodes.name, lastModified: nodes.lastModified, frames, svgs };
+}
+function planImport(cfg, input) {
   const base = { ...loadBaseSpec(input.kind, cfg), ...input.spec ?? {} };
   const wanted = base.sides.map((s) => s.id);
   const given = Object.keys(input.sides);
   const missing = wanted.filter((s) => !given.includes(s));
-  if (missing.length) throw new Error(`A ${base.label} has the sides ${wanted.join(" and ")}; give a Figma frame link for ${missing.join(" and ")}`);
+  if (missing.length) throw new Error(`${input.kind}/${input.name}: a ${base.label} has the sides ${wanted.join(" and ")}; give a Figma frame link for ${missing.join(" and ")}`);
   const refs = Object.fromEntries(given.map((s) => [s, parseFigmaUrl(input.sides[s])]));
-  const keys = new Set(Object.values(refs).map((r) => r.file_key));
-  if (keys.size !== 1) throw new Error("All sides must come from the same Figma file");
-  const fileKey = [...keys][0];
-  for (const [s, r] of Object.entries(refs)) if (!r.node_id) throw new Error(`The link for ${s} points at the file, not a frame. In Figma, right-click the frame > Copy link to selection`);
-  const nodeIds = Object.values(refs).map((r) => r.node_id);
-  const nodes = await figmaGet(cfg, `files/${fileKey}/nodes?ids=${encodeURIComponent(nodeIds.join(","))}`, "nodes");
-  const images = await figmaGet(cfg, `images/${fileKey}?ids=${encodeURIComponent(nodeIds.join(","))}&format=svg&svg_include_id=true&svg_outline_text=true&svg_simplify_stroke=true`, "images");
-  if (images.err) throw new Error(`Figma couldn't export the frames: ${images.err}`);
+  for (const [s, r] of Object.entries(refs)) if (!r.node_id) throw new Error(`${input.kind}/${input.name}: the link for ${s} points at the file, not a frame. In Figma, right-click the frame > Copy link to selection`);
+  return { input, refs, base };
+}
+async function buildFromFetched(cfg, p, f, fonts2) {
   const built = {};
   let upm = 0;
-  for (const [side, ref] of Object.entries(refs)) {
-    const frame = nodes.nodes[ref.node_id]?.document;
-    if (!frame?.absoluteBoundingBox) throw new Error(`Figma has no frame ${ref.node_id} for ${side}`);
-    const url = images.images[ref.node_id];
-    if (!url) throw new Error(`Figma didn't export ${side}; is the frame empty or hidden?`);
-    const r = await fetch(url, { signal: AbortSignal.timeout(12e4) });
-    if (!r.ok) throw new Error(`Couldn't download the ${side} export (${r.status})`);
-    const svg = await r.text();
-    const u = unitsFor(base, frame.absoluteBoundingBox.width, frame.absoluteBoundingBox.height, `The ${side} frame "${frame.name}"`);
+  for (const [side, ref] of Object.entries(p.refs)) {
+    const frame = f.frames[ref.node_id];
+    const u = unitsFor(p.base, frame.absoluteBoundingBox.width, frame.absoluteBoundingBox.height, `The ${side} frame "${frame.name}"`);
     if (upm && Math.abs(u - upm) / upm > 0.01) throw new Error("All sides must be drawn at the same scale (frames of the same size)");
     upm = u;
-    built[side] = buildSide(svg, frame, u, base.cut);
+    built[side] = buildSide(f.svgs[ref.node_id], frame, u, p.base.cut);
   }
-  const figma = { file_key: fileKey, nodes: Object.fromEntries(Object.entries(refs).map(([s, r]) => [s, r.node_id])), file_name: nodes.name, last_modified: nodes.lastModified, imported_at: (/* @__PURE__ */ new Date()).toISOString() };
-  const res = await saveFromSides(cfg, fonts2, input, built, upm, figma);
+  const figma = { file_key: f.fileKey, nodes: Object.fromEntries(Object.entries(p.refs).map(([s, r]) => [s, r.node_id])), file_name: f.fileName, last_modified: f.lastModified, imported_at: (/* @__PURE__ */ new Date()).toISOString() };
+  const res = await saveFromSides(cfg, fonts2, p.input, built, upm, figma);
   return { ...res, figma_reads_this_month: figmaReadsThisMonth(cfg) };
 }
-async function reimportFromFigma(cfg, kind, name2, fonts2, opts = {}) {
+async function importFromFigma(cfg, input, fonts2) {
+  return (await importManyFromFigma(cfg, [input], fonts2))[0];
+}
+async function importManyFromFigma(cfg, inputs, fonts2) {
+  if (!inputs.length) throw new Error("Give at least one template to import");
+  const plans = inputs.map((i) => planImport(cfg, i));
+  const keys = new Set(plans.flatMap((p) => Object.values(p.refs).map((r) => r.file_key)));
+  if (keys.size !== 1) throw new Error("All frames must come from the same Figma file (import each file separately)");
+  const fetched = await fetchFrames(cfg, [...keys][0], plans.flatMap((p) => Object.values(p.refs).map((r) => r.node_id)));
+  const out = [];
+  for (const p of plans) out.push(await buildFromFetched(cfg, p, fetched, fonts2));
+  return out;
+}
+function reimportInput(cfg, kind, name2, opts = {}) {
   const t = loadTemplate(cfg, kind, name2);
   if (!t.spec.figma) throw new Error(`${kind}/${name2} didn't come from Figma`);
   const sides = Object.fromEntries(Object.entries(t.spec.figma.nodes).map(([s, id]) => [s, `https://www.figma.com/design/${t.spec.figma.file_key}/x?node-id=${id.replace(":", "-")}`]));
   const raw = JSON.parse(fs9.readFileSync(path9.join(t.dir, "spec.json"), "utf8"));
   const keep = Object.fromEntries(Object.entries(raw).filter(([k]) => ["description", "label", "style", "trim_mm", "bleed_mm", "safe_mm", "border_mm", "border_color", "fold", "repeat", "layout", "cycle_subjects", "default_page"].includes(k)));
-  return importFromFigma(cfg, { kind, name: name2, sides, spec: keep, make_current: opts.make_current, change_note: opts.change_note }, fonts2);
+  return { kind, name: name2, sides, spec: keep, make_current: opts.make_current, change_note: opts.change_note };
+}
+async function reimportFromFigma(cfg, kind, name2, fonts2, opts = {}) {
+  return importFromFigma(cfg, reimportInput(cfg, kind, name2, opts), fonts2);
 }
 async function importFigmaSvgFiles(cfg, input, fonts2) {
   const base = { ...loadBaseSpec(input.kind, cfg), ...input.spec ?? {} };
@@ -72038,7 +72075,8 @@ async function doctor(opts = {}) {
       fix: fams.length === 0 ? "Run studio_init to install the starter fonts" : unlicensed.length ? "Add each font's licence file (OFL.txt) beside it, or remove the font" : void 0
     });
     const templates = listTemplates(cfg);
-    checks.push({ name: "Templates", ok: templates.length > 0, detail: `${templates.length} templates`, fix: templates.length ? void 0 : "Run studio_init to add the sample templates" });
+    const hers = templates.filter((t) => t.source !== "sample");
+    checks.push({ name: "Templates", ok: true, optional: true, detail: hers.length ? `${hers.length} of her templates (${hers.filter((t) => t.source === "figma").length} from Figma)` : "None yet: new designs are drawn in her Figma file (design-in-figma)" });
     const styles = listStyles(cfg);
     checks.push({ name: "Styles", ok: true, optional: true, detail: styles.length ? `${styles.length} styles: ${styles.map((s) => s.name).join(", ")}` : "No styles yet; setup can make the first one with her" });
   }
@@ -72055,11 +72093,11 @@ async function doctor(opts = {}) {
   checks.push({ name: "fal key", ok: fal !== "missing", optional: true, detail: fal === "missing" ? "Not set (optional: better fur cut-outs and enlarging small photos)" : `Found (from ${fal})` });
   const figma = secretSource("figma");
   const reads = cfg ? figmaReadsThisMonth(cfg) : 0;
+  checks.push({ name: "Figma connector", ok: true, optional: true, detail: "Checked by Claude, not by this tool: the Figma connector's tools (use_figma, whoami) must be available in Claude to draw her designs" });
   checks.push({
     name: "Figma token",
     ok: figma !== "missing",
-    optional: true,
-    detail: figma === "missing" ? "Not set: needed to import templates straight from Figma links (hand-exported SVGs work without it)" : `Found (from ${figma}); ${reads} Figma read${reads === 1 ? "" : "s"} used this month (the free plan allows about 20)`,
+    detail: figma === "missing" ? "Not set: needed to bring templates in from her Figma file" : `Found (from ${figma}); ${reads} Figma API read${reads === 1 ? "" : "s"} used this month (each import uses 2, however many templates it brings in)`,
     fix: figma === "missing" ? "Make a personal access token in Figma (Settings > Security) and add it in the plugin settings; see the README" : void 0
   });
   return checks;
@@ -72110,7 +72148,7 @@ function studioInit(opts = {}) {
   for (const fam of fs10.readdirSync(starter)) copyDirNoOverwrite(path10.join(starter, fam), path10.join(cfg.studio_dir, "fonts", fam), fontsAdded, fam);
   const templatesAdded = [];
   const samples = path10.join(root2, "sample-templates");
-  for (const kind of fs10.readdirSync(samples)) {
+  for (const kind of opts.samples ? fs10.readdirSync(samples) : []) {
     for (const name2 of fs10.readdirSync(path10.join(samples, kind))) {
       copyDirNoOverwrite(path10.join(samples, kind, name2), path10.join(cfg.studio_dir, "templates", kind, name2), templatesAdded, `${kind}/${name2}`);
     }
@@ -73120,9 +73158,84 @@ async function makeProofs(cfg, orderId, fonts2, opts = {}) {
   return { files };
 }
 
-// src/subject/art.ts
+// src/template/figmakit.ts
+init_paths();
 import fs20 from "node:fs";
 import path20 from "node:path";
+init_spec();
+var FIGMA_PX_PER_MM = 4;
+function wrapped(file, variable, config2) {
+  const src = fs20.readFileSync(path20.join(pluginRoot(), "figma-scripts", file), "utf8").replace("__CONFIG__", JSON.stringify(config2));
+  return `const ${variable} = await (async () => {
+${src}
+})();
+`;
+}
+var DRAW_MARKER = "/* DRAW HERE */";
+function figmaDesignKit(cfg, fonts2, input) {
+  if (!/^[a-z0-9][a-z0-9-]*$/.test(input.name)) throw new Error("The template name must be lowercase letters, numbers and dashes, e.g. thank-you-watercolour");
+  const base = { ...loadBaseSpec(input.kind, cfg), ...input.trim_mm ? { trim_mm: input.trim_mm } : {} };
+  const u = FIGMA_PX_PER_MM;
+  const [cw, ch] = canvasMm(base);
+  const w = Math.round(cw * u), h = Math.round(ch * u);
+  const bleed = Math.round(base.bleed_mm * u);
+  const safe = Math.round((base.bleed_mm + base.safe_mm) * u);
+  const fold = base.fold && base.fold.axis === "x" ? Math.round((base.bleed_mm + base.fold.at_mm) * u) : null;
+  const panels = (id) => {
+    if (fold == null) return void 0;
+    if (id === "outside") return ["back", "front"];
+    if (id === "inside") return ["left", "right (message)"];
+    return ["left", "right"];
+  };
+  const sides = base.sides.map((s) => ({ id: s.id, label: s.label ?? s.id, w, h, panels: panels(s.id) }));
+  const fontMap = Object.fromEntries(fonts2.families().filter((f) => f.licensed).map((f) => [f.family, f.styles]));
+  let fileKey = "";
+  if (cfg.figma?.file_url) {
+    try {
+      fileKey = parseFigmaUrl(cfg.figma.file_url).file_key;
+    } catch {
+    }
+  }
+  const sizeLabel = base.cut === "contour" ? `${w} \xD7 ${h} px  \xB7  ${cw} \xD7 ${ch} mm, cut to shape (no bleed)` : `${w} \xD7 ${h} px  \xB7  ${cw} \xD7 ${ch} mm incl. ${base.bleed_mm} mm bleed`;
+  const common = { kind: input.kind, name: input.name, cut: base.cut, sides, safe_px: base.cut === "contour" ? Math.round(base.safe_mm * u) : safe, fold_px: fold, file_key: fileKey };
+  const place = wrapped("place.js", "placed", { ...common, title: input.title, style: input.style, product_label: base.label, size_label: sizeLabel });
+  const check2 = wrapped("check.js", "checked", { ...common, fonts: fontMap });
+  return {
+    figma_file: cfg.figma?.file_url ?? null,
+    product: base.label,
+    px_per_mm: u,
+    frames: sides.map((s) => ({ side: s.id, name: `${input.name} / ${s.id}`, width_px: s.w, height_px: s.h, what_it_is: s.label })),
+    bleed_px: base.cut === "contour" ? 0 : bleed,
+    safe_margin_px: common.safe_px,
+    fold_x_px: fold,
+    cut: base.cut,
+    rules: [
+      base.cut === "contour" ? "Cut to shape: leave the frame without a fill; the cut follows everything drawn, with a border added around it." : `Colour runs to the frame edge (the outer ${bleed} px is bleed, trimmed off). Words and faces stay ${safe} px in from the frame edge (the blue layout grid).`,
+      ...fold != null ? [`The fold is at x = ${fold} px. Outside: back panel on the left, front panel on the right. Inside: the message usually goes on the right panel. Nothing important across the fold.`] : [],
+      "Name the layers that change per order: slot-subject (the pet; slot-subject-2... for more), slot-text-<field> (the customer's words: a Fixed size text layer in a studio font, with sample text), slot-art-<field> (art generated per order). Everything else is kept as drawn, in layer order.",
+      "For a head-and-shoulders pet photo on a card or postcard, put the slot-subject box's bottom edge on the frame's bottom edge.",
+      "Draw only inside the frames; labels and notes go outside them."
+    ],
+    fonts_for_text_slots: fontMap,
+    one_call_script: `${place}
+// Draw the design here. The frames: ${sides.map((sd) => `placed.frames[${JSON.stringify(sd.id)}]`).join(", ")} (ids; get each with figma.getNodeByIdAsync).
+${DRAW_MARKER}
+
+${check2}return { placed, checked };
+`,
+    place_script: `${place}return placed;
+`,
+    check_script: `${check2}return checked;
+`
+  };
+}
+
+// src/server.ts
+init_paths();
+
+// src/subject/art.ts
+import fs21 from "node:fs";
+import path21 from "node:path";
 init_paths();
 init_svg();
 init_image();
@@ -73181,8 +73294,8 @@ function buildArtPrompt(opts) {
   return lines.join("\n");
 }
 function nextRound2(dir) {
-  if (!fs20.existsSync(dir)) return 1;
-  const r = fs20.readdirSync(dir).map((d) => /^round-(\d+)$/.exec(d)?.[1]).filter(Boolean).map(Number);
+  if (!fs21.existsSync(dir)) return 1;
+  const r = fs21.readdirSync(dir).map((d) => /^round-(\d+)$/.exec(d)?.[1]).filter(Boolean).map(Number);
   return (r.length ? Math.max(...r) : 0) + 1;
 }
 async function generateArt(cfg, input, fonts2) {
@@ -73199,10 +73312,10 @@ async function generateArt(cfg, input, fonts2) {
     if (!item.template) throw new Error(`Item ${idx + 1} has no template yet`);
     t = loadTemplate(cfg, item.product, item.template, item.template_version);
     theme = item.theme;
-    outRoot = path20.join(orderDir(cfg, order.id), "art", `item${idx + 1}-${input.field}`);
+    outRoot = path21.join(orderDir(cfg, order.id), "art", `item${idx + 1}-${input.field}`);
   } else if (input.kind && input.name) {
     t = loadTemplate(cfg, input.kind, input.name);
-    outRoot = path20.join(studio.scratch(cfg), "art", `${t.kind}-${t.name}-${input.field}`);
+    outRoot = path21.join(studio.scratch(cfg), "art", `${t.kind}-${t.name}-${input.field}`);
   } else {
     throw new Error("Give an order (order_id and item) or a template (kind and name)");
   }
@@ -73223,9 +73336,9 @@ async function generateArt(cfg, input, fonts2) {
     }
   })() : null;
   const refs = [];
-  if (input.from_variant) refs.push(fs20.readFileSync(input.from_variant));
+  if (input.from_variant) refs.push(fs21.readFileSync(input.from_variant));
   for (const f of input.reference_files ?? []) refs.push(toReadableImage(f));
-  if (!input.from_variant && style) for (const f of style.exampleFiles.slice(0, 3)) refs.push(fs20.readFileSync(f));
+  if (!input.from_variant && style) for (const f of style.exampleFiles.slice(0, 3)) refs.push(fs21.readFileSync(f));
   const label = loadBaseSpec(t.kind, cfg).label.toLowerCase();
   const prompt = buildArtPrompt({
     product: label,
@@ -73240,9 +73353,9 @@ async function generateArt(cfg, input, fonts2) {
     hasRefs: refs.length > (input.from_variant ? 1 : 0)
   });
   const round = nextRound2(outRoot);
-  const rdir = path20.join(outRoot, `round-${round}`);
-  fs20.mkdirSync(rdir, { recursive: true });
-  fs20.writeFileSync(path20.join(rdir, "prompt.txt"), prompt + "\n");
+  const rdir = path21.join(outRoot, `round-${round}`);
+  fs21.mkdirSync(rdir, { recursive: true });
+  fs21.writeFileSync(path21.join(rdir, "prompt.txt"), prompt + "\n");
   const n = input.variants ?? cfg.openai.variants;
   const model = style?.spec.model ?? cfg.openai.model;
   const quality = style?.spec.quality ?? cfg.openai.quality;
@@ -73258,12 +73371,12 @@ async function generateArt(cfg, input, fonts2) {
       notes.push(String(r.reason?.message ?? r.reason));
       continue;
     }
-    const out = path20.join(rdir, `variant-${variants.length + 1}.png`);
+    const out = path21.join(rdir, `variant-${variants.length + 1}.png`);
     writePng(out, await decodeImage(r.value, 4e3));
     variants.push(out);
   }
   if (!variants.length) throw new Error(`No artwork came back. ${notes.join(" ")}`);
-  const sheet = path20.join(rdir, "contact-sheet.png");
+  const sheet = path21.join(rdir, "contact-sheet.png");
   await contactSheet(variants, fonts2, sheet);
   return { round, size, variants, contact_sheet: sheet, prompt, notes };
 }
@@ -73272,13 +73385,13 @@ function approveArt(cfg, orderId, item, field, variant) {
   const it = order.items[item - 1];
   if (!it) throw new Error(`Order ${orderId} has no item ${item}`);
   const odir = orderDir(cfg, orderId);
-  const src = path20.isAbsolute(variant) ? variant : within(odir, variant);
-  if (!fs20.existsSync(src)) throw new Error(`No such file: ${variant}`);
-  const dir = path20.join(odir, "art", `item${item}-${field}`);
-  fs20.mkdirSync(dir, { recursive: true });
-  const dest = path20.join(dir, `approved${path20.extname(src).toLowerCase() || ".png"}`);
-  fs20.copyFileSync(src, dest);
-  it.art[field] = path20.relative(odir, dest);
+  const src = path21.isAbsolute(variant) ? variant : within(odir, variant);
+  if (!fs21.existsSync(src)) throw new Error(`No such file: ${variant}`);
+  const dir = path21.join(odir, "art", `item${item}-${field}`);
+  fs21.mkdirSync(dir, { recursive: true });
+  const dest = path21.join(dir, `approved${path21.extname(src).toLowerCase() || ".png"}`);
+  fs21.copyFileSync(src, dest);
+  it.art[field] = path21.relative(odir, dest);
   writeOrder(cfg, order);
   return { approved: dest };
 }
@@ -73288,7 +73401,7 @@ init_image();
 init_spec();
 
 // src/version.ts
-var VERSION = "0.1.0";
+var VERSION = "0.2.0";
 
 // src/server.ts
 var server = new McpServer({ name: "sticker", version: VERSION });
@@ -73315,15 +73428,16 @@ function tool(name2, description, shape, fn) {
 }
 async function previewAfterSave(template, problems, notes, lib, extra) {
   if (problems.some((p) => p.level === "error")) return [text({ saved: false, problems, notes, ...extra })];
-  const prev = await templatePreview(template, lib, path21.join(template.dir, "preview.png"));
+  const prev = await templatePreview(template, lib, path22.join(template.dir, "preview.png"));
   return [text({ saved: true, version: template.version, dir: template.dir, preview: prev.file, problems, notes, slots: Object.keys(template.spec.slots), ...extra }), await look(prev.file, 1400)];
 }
 tool("studio_doctor", "Check that everything the toolbox needs is in place: Node, the renderer, the studio folder, fonts, templates, styles, the OpenAI key, the Figma token and Figma reads used this month. Each check says how to fix it.", {
   check_key_online: external_exports.boolean().optional().describe("Also ask OpenAI whether the key works (free)")
 }, async ({ check_key_online }) => [text(await doctor({ check_key_online }))]);
-tool("studio_init", "Create or repair the studio folder (orders, templates, styles, fonts, archive), the config, the starter open-licence fonts and the sample templates. Never overwrites her files.", {
-  studio_dir: external_exports.string().optional().describe("Where the studio folder goes; default ~/StickerStudio")
-}, ({ studio_dir }) => [text(studioInit({ studio_dir }))]);
+tool("studio_init", "Create or repair the studio folder (orders, templates, styles, fonts, archive), the config and the starter open-licence fonts. Never overwrites her files. Her templates are designed in her Figma file (design-in-figma), so no sample templates are added unless she asks for them.", {
+  studio_dir: external_exports.string().optional().describe("Where the studio folder goes; default ~/StickerStudio"),
+  samples: external_exports.boolean().optional().describe("Also copy in the bundled sample templates (only if she asks for them)")
+}, ({ studio_dir, samples }) => [text(studioInit({ studio_dir, samples }))]);
 tool("studio_config_get", "Show the studio settings: folder, dpi, page presets, sheet and grid settings, image model, Figma file.", {}, () => [text(loadConfig())]);
 tool("studio_page_save", "Add or update a page preset for output files (page size, description, margins).", {
   name: external_exports.string().regex(/^[a-z0-9][a-z0-9-]*$/).describe("e.g. a4 or a3-wide-margin"),
@@ -73359,16 +73473,16 @@ tool("fonts_add", "Copy a font into the studio's fonts folder together with its 
   family_folder: external_exports.string().regex(/^[a-z0-9][a-z0-9-]*$/).describe("Folder name, e.g. patrick-hand")
 }, ({ font_files, licence_file, family_folder }) => {
   const cfg = loadConfig();
-  if (!fs21.existsSync(licence_file)) throw new Error("Licence file not found; only fonts with a licence file can be added");
-  const lic = fs21.readFileSync(licence_file, "utf8");
+  if (!fs22.existsSync(licence_file)) throw new Error("Licence file not found; only fonts with a licence file can be added");
+  const lic = fs22.readFileSync(licence_file, "utf8");
   if (!/open font license|apache license|ubuntu font licence/i.test(lic)) throw new Error("That licence doesn't look like the SIL Open Font License or Apache License; check the font is free to use commercially");
-  const dir = path21.join(cfg.studio_dir, "fonts", family_folder);
-  fs21.mkdirSync(dir, { recursive: true });
+  const dir = path22.join(cfg.studio_dir, "fonts", family_folder);
+  fs22.mkdirSync(dir, { recursive: true });
   for (const f of font_files) {
     if (!/\.(ttf|otf)$/i.test(f)) throw new Error(`${f} isn't a .ttf or .otf file`);
-    fs21.copyFileSync(f, path21.join(dir, path21.basename(f)));
+    fs22.copyFileSync(f, path22.join(dir, path22.basename(f)));
   }
-  fs21.copyFileSync(licence_file, path21.join(dir, path21.basename(licence_file)));
+  fs22.copyFileSync(licence_file, path22.join(dir, path22.basename(licence_file)));
   return [text({ added: dir, families: new FontLibrary([dir]).families() })];
 });
 tool("order_schema", "The order.yaml format as JSON Schema, plus the list of statuses.", {}, () => [text({ statuses: STATUSES, schema: zodToJsonSchema(Order, "Order") })]);
@@ -73379,10 +73493,10 @@ tool("order_get", "Read an order (order.yaml) and list the files in its folder."
   const dir = orderDir(cfg, order_id);
   const files = [];
   const walk2 = (d) => {
-    for (const e of fs21.readdirSync(d, { withFileTypes: true })) {
-      const p = path21.join(d, e.name);
+    for (const e of fs22.readdirSync(d, { withFileTypes: true })) {
+      const p = path22.join(d, e.name);
       if (e.isDirectory()) walk2(p);
-      else files.push(path21.relative(dir, p));
+      else files.push(path22.relative(dir, p));
     }
   };
   walk2(dir);
@@ -73394,7 +73508,7 @@ tool("order_save", "Create or replace an order from YAML (the order.yaml format)
 }, ({ yaml, overwrite }) => {
   const cfg = loadConfig();
   const order = parseOrder(yaml);
-  if (!overwrite && fs21.existsSync(path21.join(orderDir(cfg, order.id), "order.yaml"))) throw new Error(`Order ${order.id} already exists; pass overwrite to replace it`);
+  if (!overwrite && fs22.existsSync(path22.join(orderDir(cfg, order.id), "order.yaml"))) throw new Error(`Order ${order.id} already exists; pass overwrite to replace it`);
   const file = writeOrder(cfg, order);
   const check2 = validateOrder(cfg, order);
   return [text({ saved: file, ...check2 })];
@@ -73485,8 +73599,15 @@ tool("style_save", "Create a style preset, or save a changed one as a new versio
   quality: external_exports.enum(["auto", "low", "medium", "high", "xhigh", "max"]).optional(),
   change_note: external_exports.string().optional()
 }, (a) => [text(saveStyle(loadConfig(), a))]);
-tool("product_list", "List the product kinds (base specs): trim size, bleed, safe zone, cut (contour or straight), sides and fold. A Figma frame for a side must have the proportions of trim plus bleed.", {}, () => [text(listBaseSpecs(loadConfig()))]);
-tool("template_list", "List templates, optionally for one product kind, with their current version and preview.", { kind: external_exports.string().optional() }, ({ kind }) => [text(listTemplates(loadConfig(), kind))]);
+tool("product_list", "List the product kinds (base specs): trim size, bleed, safe zone, cut (contour or straight), sides and fold. To design a template for one, call figma_design_kit.", {}, () => [text(listBaseSpecs(loadConfig()))]);
+tool("figma_design_kit", "Start a new design (or a change) in her Figma file. Returns the exact frame sizes in Figma pixels (4 px per mm), the safe margin and fold, the fonts text slots may use, and scripts to run with the Figma connector's use_figma tool. one_call_script does a whole design in one Figma call: it sets up the template's numbered, labelled section with empty frames in the right row of her file, runs the drawing code put in place of its /* DRAW HERE */ line, checks the frames the way the import will, and returns a screenshot. place_script and check_script do those steps alone. The free Figma plan allows about 20 connector calls a month, so use one call per design.", {
+  kind: external_exports.string().describe("Product kind from product_list, e.g. greeting-card"),
+  name: external_exports.string().regex(/^[a-z0-9][a-z0-9-]*$/).describe("Template name, lowercase with dashes, e.g. thank-you-watercolour"),
+  title: external_exports.string().describe("What it's for, as a heading: 'Thank you', 'Merry Christmas'"),
+  style: external_exports.string().describe("The look in a few words: 'Soft watercolour', 'Pop art'"),
+  trim_mm: external_exports.tuple([external_exports.number(), external_exports.number()]).optional().describe("Size override, e.g. [254, 178] for a 5 x 7 inch card")
+}, (a) => [text(figmaDesignKit(loadConfig(), fonts(), a))]);
+tool("template_list", "List templates, optionally for one product kind, with their current version, preview and source (figma: from her Figma file; sample: a bundled example, never for a real order; svg: drawn without Figma).", { kind: external_exports.string().optional() }, ({ kind }) => [text(listTemplates(loadConfig(), kind))]);
 tool("template_get", "Read a template: its merged spec, SVG text per side and folder.", {
   kind: external_exports.string(),
   name: external_exports.string(),
@@ -73495,7 +73616,7 @@ tool("template_get", "Read a template: its merged spec, SVG text per side and fo
   const t = loadTemplate(loadConfig(), kind, name2, version2);
   return [text({ dir: t.dir, version: t.version, canvas_mm: canvasMm(t.spec), spec: t.spec, svgs: t.svgs })];
 });
-tool("template_save", "Save a template drawn as SVG in millimetres (when it isn't coming from Figma) as a new version (version 1 for a new one). Give the SVG per side as text or as files, and spec fields (anything left out comes from the product's base spec or the previous version). It is checked, and saved only if it has no errors. Set make_current once she approves the preview.", {
+tool("template_save", "Save a new version of a template with changed settings (slot settings, art briefs, sample art) and nothing else changed, e.g. after a Figma import. New designs and design changes are made in her Figma file instead (figma_design_kit, then figma_import); only save SVG drawn without Figma when she has explicitly asked for a template made without Figma. Spec fields left out come from the previous version; sides not given carry over. It is checked, and saved only if it has no errors.", {
   kind: external_exports.string(),
   name: external_exports.string().regex(/^[a-z0-9][a-z0-9-]*$/),
   spec: external_exports.record(external_exports.string(), external_exports.unknown()).describe("Spec fields: description, slots, style, and any size overrides"),
@@ -73532,19 +73653,20 @@ tool("template_preview", "Render a template with the placeholder pet and sample 
   version: external_exports.number().int().optional(),
   pet_image: external_exports.string().optional().describe("Full path of a pet image to use instead of the placeholder"),
   text: external_exports.record(external_exports.string(), external_exports.string()).optional().describe("Text by field to use instead of the samples"),
-  guides: external_exports.boolean().optional().describe("Draw the guide lines (default true)")
+  guides: external_exports.boolean().optional().describe("Draw the guide lines (default true)"),
+  bundled_sample: external_exports.boolean().optional().describe("Render one of the plugin's bundled samples (e.g. greeting-card/painted-backdrop) instead of her template, to prove rendering works")
 }, async (a) => {
   const cfg = loadConfig();
   const lib = fonts();
-  const t = loadTemplate(cfg, a.kind, a.name, a.version);
+  const t = a.bundled_sample ? loadTemplateFromDir(within(path22.join(pluginRoot(), "sample-templates"), path22.join(a.kind, a.name, "v1")), cfg) : loadTemplate(cfg, a.kind, a.name, a.version);
   const { sampleValues: sampleValues2 } = await Promise.resolve().then(() => (init_compose(), compose_exports));
-  const values = sampleValues2(t, a.pet_image ? fs21.readFileSync(a.pet_image) : void 0);
+  const values = sampleValues2(t, a.pet_image ? fs22.readFileSync(a.pet_image) : void 0);
   if (a.text) Object.assign(values.text, a.text);
-  const out = path21.join(cfg.studio_dir, "scratch", `${a.kind}-${a.name}-v${t.version}-preview.png`);
+  const out = path22.join(cfg.studio_dir, "scratch", `${a.kind}-${a.name}-v${t.version}-preview.png`);
   const res = await templatePreview(t, lib, out, { values, guides: a.guides });
   return [text(res), await look(res.file, 1400)];
 });
-tool("figma_import", "Make a template from Figma frames, one per side (e.g. a card's outside and inside). Everything drawn in the frame is kept; layers named slot-subject, slot-subject-2, slot-text-<field> and slot-art-<field> become the places for pets, the customer's words (font, size and colour come from the Figma text layer) and generated art. Uses 2 Figma reads (the free plan allows about 20 a month). Saves a new version and returns a preview.", {
+tool("figma_import", "Make a template from Figma frames, one per side (e.g. a card's outside and inside). Everything drawn in the frame is kept; layers named slot-subject, slot-subject-2, slot-text-<field> and slot-art-<field> become the places for pets, the customer's words (font, size and colour come from the Figma text layer) and generated art. Uses 2 Figma API reads; for several templates use figma_import_many, which uses 2 for all of them. Check the frames with the design kit's scripts first. Saves a new version and returns a preview.", {
   kind: external_exports.string(),
   name: external_exports.string().regex(/^[a-z0-9][a-z0-9-]*$/),
   sides: external_exports.record(external_exports.string(), external_exports.string()).describe("Figma frame link per side id, from Copy link to selection"),
@@ -73557,7 +73679,34 @@ tool("figma_import", "Make a template from Figma frames, one per side (e.g. a ca
   const res = await importFromFigma(cfg, a, lib);
   return previewAfterSave(res.template, res.problems, res.notes, lib, { figma_reads_this_month: res.figma_reads_this_month, current: !!a.make_current });
 });
-tool("figma_reimport", "Pull a Figma-made template again after she changed it in Figma, as a new version (2 Figma reads). Slot settings tuned earlier (minimum text size, briefs) are kept.", {
+tool("figma_import_many", "Import several templates from the same Figma file at once, with 2 Figma API reads in all (instead of 2 each). Each entry is a new template (kind, name, sides as frame links) or an existing Figma template to pull again after a change (kind and name only; its settings are kept). Each is checked and saved on its own; returns what was saved and any problems, with a preview of each.", {
+  templates: external_exports.array(external_exports.object({
+    kind: external_exports.string(),
+    name: external_exports.string().regex(/^[a-z0-9][a-z0-9-]*$/),
+    sides: external_exports.record(external_exports.string(), external_exports.string()).optional().describe("Figma frame link per side id; leave out to pull an existing Figma template again"),
+    spec: external_exports.record(external_exports.string(), external_exports.unknown()).optional(),
+    change_note: external_exports.string().optional()
+  })).min(1),
+  make_current: external_exports.boolean().optional()
+}, async (a) => {
+  const cfg = loadConfig();
+  const lib = fonts();
+  const inputs = a.templates.map((t) => t.sides ? { kind: t.kind, name: t.name, sides: t.sides, spec: t.spec, change_note: t.change_note, make_current: a.make_current } : { ...reimportInput(cfg, t.kind, t.name, { make_current: a.make_current, change_note: t.change_note }), ...t.spec ? { spec: { ...reimportInput(cfg, t.kind, t.name).spec, ...t.spec } } : {} });
+  const results = await importManyFromFigma(cfg, inputs, lib);
+  const out = [];
+  const summary = [];
+  for (const r of results) {
+    const failed = r.problems.some((p) => p.level === "error");
+    let preview = null;
+    if (!failed) {
+      preview = (await templatePreview(r.template, lib, path22.join(r.template.dir, "preview.png"))).file;
+      out.push(await look(preview, 1e3));
+    }
+    summary.push({ kind: r.template.kind, name: r.template.name, saved: !failed, version: failed ? null : r.template.version, preview, problems: r.problems, notes: r.notes });
+  }
+  return [text({ templates: summary, figma_reads_this_month: figmaReadsThisMonth(cfg), current: !!a.make_current }), ...out];
+});
+tool("figma_reimport", "Pull a Figma-made template again after it changed in Figma, as a new version (2 Figma API reads; for several, use figma_import_many). Slot settings tuned earlier (minimum text size, briefs) are kept.", {
   kind: external_exports.string(),
   name: external_exports.string(),
   change_note: external_exports.string().optional(),
@@ -73568,7 +73717,7 @@ tool("figma_reimport", "Pull a Figma-made template again after she changed it in
   const res = await reimportFromFigma(cfg, a.kind, a.name, lib, a);
   return previewAfterSave(res.template, res.problems, res.notes, lib, { figma_reads_this_month: res.figma_reads_this_month, current: !!a.make_current });
 });
-tool("figma_import_svg", "Make a template from frames she exported from Figma by hand (Export > SVG with 'Include id attribute' ticked). Costs no Figma reads. Slot layers must be rectangles named slot-...; set text fonts in spec.slots.", {
+tool("figma_import_svg", "Make a template from Figma frames she exported by hand (Export > SVG with 'Include id attribute' ticked), for when the Figma token is missing or Figma's API limit is reached. Costs no Figma API reads. Slot layers must be rectangles named slot-...; set text fonts in spec.slots.", {
   kind: external_exports.string(),
   name: external_exports.string().regex(/^[a-z0-9][a-z0-9-]*$/),
   files: external_exports.record(external_exports.string(), external_exports.string()).describe("SVG file path per side id"),
@@ -73597,7 +73746,7 @@ tool("layout_sheet", "Pack loose transparent PNGs (stickers with their cut borde
 }, async ({ files, page: page2, out_dir, name: name2 }) => {
   const cfg = loadConfig();
   const pp = page(cfg, page2);
-  const pieces = files.flatMap((f) => Array.from({ length: f.copies }, (_, i) => ({ file: f.file, label: `${path21.basename(f.file)} #${i + 1}`, ...pieceSize(f.file, cfg.dpi) })));
+  const pieces = files.flatMap((f) => Array.from({ length: f.copies }, (_, i) => ({ file: f.file, label: `${path22.basename(f.file)} #${i + 1}`, ...pieceSize(f.file, cfg.dpi) })));
   const { area, keepouts } = sheetArea(pp.page, pp.size_mm);
   const plan = packSheets(pieces, area, keepouts, cfg.sheet.gap_mm, pp.size_mm);
   const res = await writeSheets(plan, cfg.dpi, out_dir, name2);

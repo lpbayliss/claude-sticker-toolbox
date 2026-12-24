@@ -13,7 +13,8 @@ process.env.STICKER_OPENAI_API_KEY = "test-key";
 const { studioInit, fontDirs } = await import("../src/setup/setup.js");
 const { loadConfig } = await import("../src/core/config.js");
 const { FontLibrary } = await import("../src/text/fonts.js");
-const { importFromFigma, reimportFromFigma, importFigmaSvgFiles, parseFigmaUrl, figmaReadsThisMonth } = await import("../src/template/figma.js");
+const { importFromFigma, importManyFromFigma, reimportFromFigma, reimportInput, importFigmaSvgFiles, parseFigmaUrl, figmaReadsThisMonth } = await import("../src/template/figma.js");
+const { figmaDesignKit } = await import("../src/template/figmakit.js");
 const { loadTemplate } = await import("../src/template/store.js");
 const { templatePreview } = await import("../src/template/preview.js");
 const { generateArt, buildArtPrompt } = await import("../src/subject/art.js");
@@ -21,7 +22,7 @@ const { bestSize } = await import("../src/subject/apis.js");
 const { renderSvg } = await import("../src/raster/resvg.js");
 const { encodePng } = await import("../src/raster/image.js");
 
-studioInit({ studio_dir: path.join(tmp, "studio") });
+studioInit({ studio_dir: path.join(tmp, "studio"), samples: true });
 const cfg = loadConfig();
 const fonts = new FontLibrary(fontDirs(cfg));
 
@@ -136,6 +137,42 @@ test("rejects a frame in the wrong proportions", async () => {
   } finally {
     globalThis.fetch = real;
   }
+});
+
+test("imports several templates with two Figma reads in all", async () => {
+  const f = stubFetch();
+  try {
+    const before = figmaReadsThisMonth(cfg);
+    const res = await importManyFromFigma(cfg, [
+      { kind: "postcard", name: "batch-one", sides: { front: "https://www.figma.com/design/KEY1/Shop?node-id=1-2", back: "https://www.figma.com/design/KEY1/Shop?node-id=1-9" } },
+      { kind: "postcard", name: "batch-two", sides: { front: "https://www.figma.com/design/KEY1/Shop?node-id=1-2", back: "https://www.figma.com/design/KEY1/Shop?node-id=1-9" } },
+      reimportInput(cfg, "postcard", "figma-hello"),
+    ], fonts);
+    assert.equal(res.length, 3);
+    for (const r of res) assert.deepEqual(r.problems.filter((p) => p.level === "error"), []);
+    assert.equal(figmaReadsThisMonth(cfg) - before, 2);
+    assert.equal(f.calls.filter((c) => c.includes("api.figma.com")).length, 2);
+    assert.match(f.calls.find((c) => c.includes("/nodes?"))!, /ids=1%3A2%2C1%3A9$/, "each frame asked for once");
+  } finally {
+    f.restore();
+  }
+});
+
+test("the design kit gives Figma frame sizes and runnable scripts", () => {
+  const kit = figmaDesignKit(cfg, fonts, { kind: "greeting-card", name: "thank-you-test", title: "Thank you", style: "Soft watercolour" });
+  assert.deepEqual(kit.frames.map((fr) => [fr.name, fr.width_px, fr.height_px]), [["thank-you-test / outside", 864, 616], ["thank-you-test / inside", 864, 616]]);
+  assert.equal(kit.safe_margin_px, 32);
+  assert.equal(kit.fold_x_px, 432);
+  assert.ok(kit.fonts_for_text_slots["Lobster"]);
+  const AsyncFunction = Object.getPrototypeOf(async () => {}).constructor;
+  for (const code of [kit.place_script, kit.check_script]) {
+    assert.ok(!code.includes("__CONFIG__"));
+    assert.doesNotThrow(() => new AsyncFunction("figma", code), "script must be valid JavaScript");
+  }
+  const sticker = figmaDesignKit(cfg, fonts, { kind: "die-cut-sticker", name: "x", title: "Name badge", style: "Bold" });
+  assert.equal(sticker.cut, "contour");
+  assert.equal(sticker.bleed_px, 0);
+  assert.deepEqual([sticker.frames[0].width_px, sticker.frames[0].height_px], [240, 240]);
 });
 
 test("imports hand-exported SVGs without touching Figma", async () => {

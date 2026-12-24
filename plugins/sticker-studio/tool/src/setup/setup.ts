@@ -58,7 +58,8 @@ export async function doctor(opts: { check_key_online?: boolean } = {}): Promise
       fix: fams.length === 0 ? "Run studio_init to install the starter fonts" : unlicensed.length ? "Add each font's licence file (OFL.txt) beside it, or remove the font" : undefined,
     });
     const templates = listTemplates(cfg);
-    checks.push({ name: "Templates", ok: templates.length > 0, detail: `${templates.length} templates`, fix: templates.length ? undefined : "Run studio_init to add the sample templates" });
+    const hers = templates.filter((t) => t.source !== "sample");
+    checks.push({ name: "Templates", ok: true, optional: true, detail: hers.length ? `${hers.length} of her templates (${hers.filter((t) => t.source === "figma").length} from Figma)` : "None yet: new designs are drawn in her Figma file (design-in-figma)" });
     const styles = listStyles(cfg);
     checks.push({ name: "Styles", ok: true, optional: true, detail: styles.length ? `${styles.length} styles: ${styles.map((s) => s.name).join(", ")}` : "No styles yet; setup can make the first one with her" });
   }
@@ -77,11 +78,11 @@ export async function doctor(opts: { check_key_online?: boolean } = {}): Promise
 
   const figma = secretSource("figma");
   const reads = cfg ? figmaReadsThisMonth(cfg) : 0;
+  checks.push({ name: "Figma connector", ok: true, optional: true, detail: "Checked by Claude, not by this tool: the Figma connector's tools (use_figma, whoami) must be available in Claude to draw her designs" });
   checks.push({
     name: "Figma token",
     ok: figma !== "missing",
-    optional: true,
-    detail: figma === "missing" ? "Not set: needed to import templates straight from Figma links (hand-exported SVGs work without it)" : `Found (from ${figma}); ${reads} Figma read${reads === 1 ? "" : "s"} used this month (the free plan allows about 20)`,
+    detail: figma === "missing" ? "Not set: needed to bring templates in from her Figma file" : `Found (from ${figma}); ${reads} Figma API read${reads === 1 ? "" : "s"} used this month (each import uses 2, however many templates it brings in)`,
     fix: figma === "missing" ? "Make a personal access token in Figma (Settings > Security) and add it in the plugin settings; see the README" : undefined,
   });
   return checks;
@@ -102,7 +103,7 @@ function copyDirNoOverwrite(src: string, dest: string, added: string[], label: s
 }
 
 /** Create (or repair) the studio folder and config. Never deletes or overwrites her files. */
-export function studioInit(opts: { studio_dir?: string } = {}): InitResult {
+export function studioInit(opts: { studio_dir?: string; samples?: boolean } = {}): InitResult {
   let cfg: Config;
   if (configExists()) {
     cfg = loadConfig();
@@ -139,8 +140,9 @@ export function studioInit(opts: { studio_dir?: string } = {}): InitResult {
   const starter = path.join(root, "starter-fonts");
   for (const fam of fs.readdirSync(starter)) copyDirNoOverwrite(path.join(starter, fam), path.join(cfg.studio_dir, "fonts", fam), fontsAdded, fam);
   const templatesAdded: string[] = [];
+  // Her templates are designed in Figma. The bundled samples are only copied in when asked (tests, demos).
   const samples = path.join(root, "sample-templates");
-  for (const kind of fs.readdirSync(samples)) {
+  for (const kind of opts.samples ? fs.readdirSync(samples) : []) {
     for (const name of fs.readdirSync(path.join(samples, kind))) {
       copyDirNoOverwrite(path.join(samples, kind, name), path.join(cfg.studio_dir, "templates", kind, name), templatesAdded, `${kind}/${name}`);
     }

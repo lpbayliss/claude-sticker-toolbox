@@ -27,7 +27,7 @@ const pet = path.join(pluginRoot(), "assets", "placeholder-pet.png");
 export const OUT = process.env.STICKER_TEST_OUT;
 
 test("studio init creates folders, fonts and sample templates", () => {
-  const res = studioInit({ studio_dir: studioDir });
+  const res = studioInit({ studio_dir: studioDir, samples: true });
   assert.equal(res.studio_dir, studioDir);
   for (const d of ["orders", "templates", "styles", "fonts", "archive"]) assert.ok(fs.existsSync(path.join(studioDir, d)), d);
   assert.ok(res.fonts_added.length >= 5);
